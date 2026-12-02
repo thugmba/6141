@@ -86,19 +86,19 @@ def slide(kicker, title, body, cls="body"):
 
 # 1. Problem and result
 slide("The Problem and the Result", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
-      '<div class="card fitbox" data-start="23"><div class="tag">THE PROBLEM</div>'
-      + ul(["Every email service decides: inbox or spam folder?",
-            "Two ways to be wrong: **missed spam** (a scam in your inbox) and **false alarm** (a real email hidden in spam)",
-            "The team's old rule: **3 or more links = spam**. The number 3 was a guess",
-            "The manager asks: can a rule learned from our past emails do better, and can we trust its score?"])
-      + '<p class="flow">Today: the result first, then how machine learning got it</p></div>'
+      '<div class="card fitbox" data-start="23"><div class="tag">THE PROBLEM: IT HAPPENED TO YOU</div>'
+      + ul(["Your **flight booking confirmation** went to the spam folder. You never saw it",
+            "\"**Verify your bank account now**\" landed in your inbox. One click, and a scammer has your password",
+            "Why? The filter follows a rule: **3 or more links → spam**. Someone just guessed the 3",
+            "Today's question: can the computer **learn a better number** from past emails?"])
+      + '<p class="flow">Every business has rules like this: which card payment is fraud, which customer gets a coupon</p></div>'
       '<div class="card fitbox" data-start="23"><div class="tag">THE RESULT</div>'
-      + table([["Rule", "Mistakes (20 past emails)", "Accuracy, past", "Accuracy, 10 new"],
-               ["Old rule: `3` or more links → spam", "`4`", "`80%`", "`60%`"],
-               ["Learned rule: `4` or more links → spam", "`1`", "`95%`", "`80%`"]], rowcls=["old", "best"])
-      + '<p class="answer"><b>1.</b> The learned rule is better: it removes all 3 false alarms.</p>'
-        '<p class="answer"><b>2.</b> Report <b>80%</b>, not 95%: only new emails give an honest score.</p>'
-        '<p class="answer"><b>3.</b> Nobody guessed <code>4</code>: Python tried many thresholds and kept the one with the fewest mistakes.</p></div>',
+      + table([["Rule", "Wrong on 20 past emails", "Right on 10 new emails"],
+               ["Guessed: `3` or more links", "`4`", "`6`"],
+               ["Learned: `4` or more links", "`1`", "`8`"]], rowcls=["old", "best"])
+      + '<p class="answer"><b>1.</b> The flight confirmation and 2 more real emails now reach the inbox.</p>'
+        '<p class="answer"><b>2.</b> Nobody guessed <code>4</code>: Python tried the numbers 1 to 6 and kept the one with the fewest mistakes. That is <b>machine learning</b>.</p>'
+        '<p class="answer"><b>3.</b> Trust the score on <b>new</b> emails (8 of 10), not on the emails it learned from.</p></div>',
       "body grid2 overview")
 
 # 2. AI ML DL
