@@ -91,10 +91,10 @@ slide("The Problem", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
         'Can the computer <b>learn a better number</b> from past emails?</div></div>')
 
 # 1b. The result, as a picture
-slide("The Result", "The Result: Let the Computer Pick the Number",
+slide("The Result", "The Result: Let the Past Emails Pick the Number",
       '<div class="stack">' + fig("rule_learned", "Python tries 1 to 6 links on 20 past emails; 4 links gives the fewest wrong; with the learned rule the flight confirmation reaches the inbox and the bank scam is still missed")
-      + '<div class="check"><b>Machine learning:</b> the computer picks the number from past emails, '
-        'instead of a person guessing. Mistakes on the 20 past emails fall from <b>4 to 1</b>.</div></div>')
+      + '<div class="check"><b>The difference is the data, not who picks:</b> the 4 comes from checking past emails, not from a guess. '
+        'A person could check 20 emails by hand; <b>machine learning</b> does the same search automatically, for millions of emails and many clues.</div></div>')
 
 # 2. AI ML DL
 slide("Key Ideas", "AI, ML, and DL: Three Nested Ideas",
