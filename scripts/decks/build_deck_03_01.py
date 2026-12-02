@@ -99,7 +99,7 @@ slide("The Result", "The Result: Let the Past Emails Pick the Number",
 # 2. AI ML DL
 slide("Key Ideas", "AI, ML, and DL: Three Nested Ideas",
       '<div class="stack">' + fig("ai_ml_dl", "AI, ML, and DL nested; rule-based system compared with machine learning")
-      + '<div class="check"><b>The one difference today:</b> in a rule-based system a person writes the rule; in machine learning the computer finds it from past examples. An app sold as "AI" can still be rule-based: ask which examples it learned from.</div></div>')
+      + '<div class="check"><b>The one difference today:</b> a rule-based system follows a rule a person set; machine learning sets the rule by checking past examples with known answers, automatically and at any scale. An app sold as "AI" can still be rule-based: ask which examples it learned from.</div></div>')
 
 # 3. Four cases and accuracy
 slide("Key Ideas", "How to Judge a Rule: Four Cases and Accuracy",

@@ -157,18 +157,18 @@ def ai_ml_dl():
         "#FFFFFF", INK, size=15)
 
     b.set_xlim(-0.15, 10.45)
-    b.set_title("Who writes the rule?", fontsize=19, weight="bold", color=INK)
-    rows = [("Rule-based system", INK, MUTED, "#F1F5F9", 3.45,
-             ["A person writes:\n\"3 or more links\"", "Computer\napplies it", "Inbox or\nspam folder"]),
-            ("Machine learning", SPAM, SPAM, "#FEF2F2", 0.6,
-             ["20 past emails\n+ known answers", "Computer tries\nmany rules", "Best rule:\n\"4 or more links\""])]
+    b.set_title("Where does the rule come from?", fontsize=19, weight="bold", color=INK)
+    rows = [("Rule-based system: a person sets it", INK, MUTED, "#F1F5F9", 3.45,
+             ["A person decides:\n\"3 or more links\"", "Computer\napplies it", "Inbox or\nspam folder"]),
+            ("Machine learning: the data sets it", SPAM, SPAM, "#FEF2F2", 0.6,
+             ["20 past emails\n+ known answers", "Computer checks\nevery number", "Best rule:\n\"4 or more links\""])]
     for title, tc, ec, fc, y, texts in rows:
         b.text(0, y + 1.85, title, fontsize=17, weight="bold", color=tc, va="center")
-        xs = [(0, 3.3), (3.85, 2.6), (7.0, 3.3)]
+        xs = [(0, 3.2), (3.65, 2.95), (7.05, 3.25)]
         for i, ((x, w), t) in enumerate(zip(xs, texts)):
             box(b, x, y, w, 1.45, t, fc if i != 1 else "#FFFFFF", ec, size=14.5,
                 weight="bold" if (i == 2 and tc == SPAM) else "normal")
-        arrow(b, 3.3, y + 0.72, 3.85, y + 0.72, ec); arrow(b, 6.45, y + 0.72, 7.0, y + 0.72, ec)
+        arrow(b, 3.2, y + 0.72, 3.65, y + 0.72, ec); arrow(b, 6.6, y + 0.72, 7.05, y + 0.72, ec)
     fig.tight_layout(w_pad=2)
     save(fig, "ai_ml_dl")
 
