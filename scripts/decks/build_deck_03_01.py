@@ -89,7 +89,7 @@ slide("The Problem and the Result", "Session 3.1: Can a Spam Filter Learn a Bett
       '<div class="card fitbox" data-start="23"><div class="tag">THE PROBLEM: IT HAPPENED TO YOU</div>'
       + ul(["Your **flight booking confirmation** went to the spam folder. You never saw it",
             "\"**Verify your bank account now**\" landed in your inbox. One click, and a scammer has your password",
-            "Why? The filter follows a rule: **3 or more links → spam**. Someone just guessed the 3",
+            "Why? The filter follows a rule: **3 or more links → spam**. A person picked the 3 by feel, without checking any past emails",
             "Today's question: can the computer **learn a better number** from past emails?"])
       + '<p class="flow">Every business has rules like this: which card payment is fraud, which customer gets a coupon</p></div>'
       '<div class="card fitbox" data-start="23"><div class="tag">THE RESULT</div>'
