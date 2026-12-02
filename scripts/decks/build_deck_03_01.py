@@ -35,11 +35,22 @@ EXTRA = """
 .figrow { display: grid; gap: .22in; width: 100%; min-height: 0; }
 .figrow > .figbox { height: 100%; }
 .figrow > .card { align-self: center; }
+.matrix { display:grid; grid-template-columns: 1.1in 1fr 1fr; grid-template-rows: .55in 2.05in 2.05in; gap: .1in; width:100%; }
+.matrix .axis { display:flex; align-items:center; justify-content:center; text-align:center; font-size:20pt; font-weight:bold; color:#475569; }
+.matrix .cell { border:2px solid #CBD5E1; border-radius:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-size:21pt; line-height:1.25; }
+.matrix .correct { background:#DCFCE7; border-color:#86B99D; }
+.matrix .error { background:#FEF2F2; border-color:#E6A1A1; }
+.matrix .count { font-size:42pt; font-weight:bold; }
+.matrix.compact { grid-template-columns: .8in 1fr 1fr; grid-template-rows: .5in 1.8in 1.8in; }
+.matrix.compact .axis { font-size:16pt; }
+.matrix.compact .cell { font-size:17pt; }
+.matrix.compact .count { font-size:32pt; }
+.metrics p { font-size:19pt; line-height:1.28; margin:.08in 0 .18in; }
 """
 md = (ROOT / "6141.md").read_text()
 sec = md[md.index('<a id="session-03-01"></a>'): md.index('<a id="session-03-02"></a>')]
 codes = [re.sub(r"(?m)^    ", "", c) for c in re.findall(r"```python\n(.*?)```", sec, re.S)]
-outs = [re.sub(r"(?m)^    ", "", c) for c in re.findall(r"```text\n(.*?)```", sec, re.S)]
+outs = [re.sub(r"(?m)^    ", "", c) for c in re.findall(r"```text\n(.*?)```", sec, re.S) if not c.lstrip().startswith("course-folder/")]
 
 e = html.escape
 
@@ -84,6 +95,10 @@ def slide(kicker, title, body, cls="body"):
     slides.append((kicker, title, body, cls))
 
 
+# Opening discussion
+slide("Opening Question", "",
+      '<div style="flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:54pt; font-weight:bold; line-height:1.2; color:#991B1B;">What are the signs<br>of a spam email?</div>')
+
 # 1. The problem, as a picture
 slide("The Problem", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
       '<div class="stack">' + fig("rule_problem", "The filter's makers write the rule 3 or more links means spam; the filter sends a flight confirmation to the spam folder and lets a bank scam into the inbox")
@@ -99,19 +114,55 @@ slide("The Result", "The Result: Let the Past Emails Pick the Number",
 # 2. AI ML DL
 slide("Key Ideas", "AI, ML, and DL: Three Nested Ideas",
       '<div class="stack">' + fig("ai_ml_dl", "AI, ML, and DL nested; rule-based system compared with machine learning")
-      + '<div class="check"><b>The one difference today:</b> a rule-based system follows a rule a person set; machine learning sets the rule by checking past examples with known answers, automatically and at any scale. An app sold as "AI" can still be rule-based: ask which examples it learned from.</div></div>')
+      + '<div class="check"><b>Today: supervised learning.</b> The computer learns a rule from examples with known answers. Other kinds of machine learning can learn without known answers.</div></div>')
 
 # 3. Four cases and accuracy
 slide("Key Ideas", "How to Judge a Rule: Four Cases and Accuracy",
       '<div class="figrow" style="grid-template-columns: 1.55fr 1fr;">' + fig("four_cases", "The four cases of the old rule on 20 past emails")
       + '<div class="card fitbox" data-start="22"><div class="tag">ONE EMAIL IN EACH BOX</div>'
-      + ul(["**Threshold** = the cut-off value: 3 or more links → spam folder",
+      + ul(["**20 past emails:** 9 spam and 11 real; the four examples below are part of this set.",
+            "**Threshold** = the cut-off value: 3 or more links → spam folder",
             "\"You won a free iPhone!\" (`5` links): spam caught",
             "\"Lunch on Friday?\" (`0`): real email delivered",
             "\"Weekly news from the campus\" (`3`): **false alarm**",
-            "\"Verify your bank account now\" (`2`): **missed spam**",
-            "**Accuracy** = correct / all = `16 / 20` = 80%"])
+            "\"Verify your bank account now\" (`2`): **missed spam**"])
       + "</div></div>")
+
+# Confusion matrix: same 20 emails and the old 3-link rule as the previous slide.
+slide("Key Ideas", "Confusion Matrix: See Both Kinds of Mistakes",
+      '<div class="stack"><div class="tag">OLD RULE: 3 OR MORE LINKS GO TO SPAM | 20 PAST EMAILS</div>'
+      '<div class="grid2"><div class="matrix compact"><div class="axis">Actual<br>↓</div><div class="axis">Predicted spam</div><div class="axis">Predicted real</div>'
+      '<div class="axis">Spam</div><div class="cell correct"><span class="count">8</span>True positive (TP)<br>Spam caught</div><div class="cell error"><span class="count">1</span>False negative (FN)<br>Missed spam</div>'
+      '<div class="axis">Real email</div><div class="cell error"><span class="count">3</span>False positive (FP)<br>False alarm</div><div class="cell correct"><span class="count">8</span>True negative (TN)<br>Real email delivered</div></div>'
+      '<div class="card metrics fitbox" data-start="21"><div class="tag">PERFORMANCE MEASURES</div>'
+      '<p><b>Accuracy:</b> correct / all<br>(TP + TN) / 20 = <b>80%</b></p>'
+      '<p><b>Precision:</b> spam among flagged<br>TP / (TP + FP) = 8 / 11 = <b>72.7%</b></p>'
+      '<p><b>Recall:</b> spam caught / actual spam<br>TP / (TP + FN) = 8 / 9 = <b>88.9%</b></p>'
+      '<p><b>F1:</b> balance of precision and recall<br>2TP / (2TP + FP + FN) = <b>80%</b></p></div></div>'
+      '<div class="check"><b>Read it:</b> rows are actual answers; columns are predictions. Positive means spam. Green = correct; red = mistake.</div></div>')
+
+slide("Key Ideas", "Why One Score Is Not Enough",
+      '<div class="stack"><div class="card fitbox" data-start="22"><div class="tag">SAME EXAMPLE FOR ALL THREE FILTERS: 100 EMAILS, 10 SPAM AND 90 REAL</div>'
+      + table([["Filter", "Accuracy", "Precision", "Recall", "What the score hides"],
+               ["Send all to inbox", "90%", "Undefined", "0%", "Misses all 10 spam emails"],
+               ["Send all to spam", "10%", "10%", "100%", "Hides all 90 real emails"],
+               ["Flag only 1 spam", "91%", "100%", "10%", "Misses 9 of 10 spam emails"]])
+      + '</div><div class="check"><b>Compare measures and mistakes together.</b> Precision is undefined when nothing is flagged. Pick measures that reflect the cost of each mistake.</div></div>')
+
+slide("Practice 1", "Practice: Calculate the Scores",
+      '<div class="stack"><div class="card fitbox" data-start="24"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div>'
+      + ul(["A filter catches **8 spam** emails and misses **2**.",
+            "It flags **4 real emails** as spam and delivers **86** real emails.",
+            "Fill in TP, FP, FN, and TN. Then calculate **accuracy, precision, recall, and F1**.",
+            "Which score answers: of the emails flagged as spam, how many really were spam?"])
+      + '</div><div class="check"><b>Self-check:</b> TP = 8, FP = 4, FN = 2, TN = 86. Accuracy = 94%; precision = 66.7%; recall = 80%; F1 = 72.7%. The question asks for precision.</div></div>')
+
+slide("Practice 2", "Practice: Choose a Filter",
+      '<div class="stack"><div class="card fitbox" data-start="23"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div>'
+      + table([["Filter", "Spam caught", "Real emails flagged"], ["A", "10 of 10", "30 of 90"], ["B", "8 of 10", "2 of 90"]])
+      + ul(["Calculate **precision and recall** for both filters.",
+            "Which filter would you choose if missing a scam is especially costly? Which if hiding real mail is especially costly? Explain your choices."])
+      + '</div><div class="check"><b>Self-check:</b> A: precision 25%, recall 100%; B: precision 80%, recall 80%. A catches every scam but hides 30 real emails; B misses 2 scams but hides only 2 real emails.</div></div>')
 
 # 4. Data
 slide("The Data", "Three Small Files (Fictional Teaching Data)",
@@ -211,7 +262,7 @@ slide("Exercise 1: Guided", "Exercise 1: Missed Spam or False Alarm?",
       '<div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">TYPE, RUN, INTERPRET</div>'
       + ul(["`(flagged == False) & is_spam` = spam that reached the inbox",
             "`df.loc[missed, \"Subject\"]` lists those emails",
-            "In two comment lines: which mistake did the learned rule remove? Why can no link threshold catch \"Verify your bank account now\"?"])
+            "In two comment lines: which mistake did the learned rule remove? Why does catching the 2-link scam also increase false alarms?"])
       + '</div><div class="check fitbox" data-start="20"><p><b>Check:</b> old rule: missed spam <code>1</code>, false alarms <code>3</code>; learned rule: missed spam <code>1</code>, false alarms <code>0</code></p></div></div>')
 ex_slide(2, "Applied", "Who Will Cancel the Music App?",
          "the app sends a \"come back\" discount to users inactive for `2`+ weeks. Is there a better threshold?",
