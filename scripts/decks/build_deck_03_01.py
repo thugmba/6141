@@ -171,11 +171,12 @@ code_slide("Step 3", "Step 3: Test Both Rules on New Emails", "YourName_S31_step
 
 slide("Step 3", "Step 3: Why the Score Drops on New Emails",
       '<div class="figrow" style="grid-template-columns: 1.75fr 1fr;">' + fig("past_vs_new", "Accuracy on past and new emails for both rules")
-      + '<div class="card fitbox" data-start="22"><div class="tag">NEW CASES THE PAST DID NOT SHOW</div>'
-      + ul(["\"Online course newsletter\" (`4` links, real): false alarm",
-            "\"Reset your password here\" (`2` links, spam): missed spam",
-            "Links alone cannot catch every scam; real filters use many clues"])
-      + '<p><b>Common mistake:</b> reporting the past score ("95%"). Compare rules by the red bars.</p></div></div>')
+      + '<div class="card fitbox" data-start="22"><div class="tag">WHY TEST ON NEW EMAILS?</div>'
+      + ul(["The 4-link rule was chosen to fit the **20 past emails**: 95% correct.",
+            "New emails can differ: the same rule gets **8 of 10** right (80%).",
+            "A real newsletter with 4 links is flagged; a scam with 2 links is missed.",
+            "Links alone cannot catch every scam; real filters use many clues."])
+      + '<p><b>Takeaway:</b> Test on emails not used to choose the rule to see how well it works on new cases.</p></div></div>')
 
 slide("Summary", "What Machine Learning Did",
       '<div class="stack">' + fig("ml_steps", "Collect examples, search for the best rule, test on new data")
