@@ -55,6 +55,50 @@ def accuracy(data, t):
     return 1 - (m + f) / len(data)
 
 
+# 0. A person writes the rule; the filter follows it; two emails go the wrong way
+def rule_problem():
+    t = 3
+    rows_by_id = past.set_index("Message_ID")
+    flight, bank = rows_by_id.loc["MSG-118"], rows_by_id.loc["MSG-105"]
+    fig, ax = plt.subplots(figsize=(14, 5.5))
+    ax.set_xlim(0, 14); ax.set_ylim(0, 5.5); ax.axis("off")
+
+    # the person and the rule they write
+    ax.add_patch(plt.Circle((0.95, 5.15), 0.3, fc="#E2E8F0", ec=MUTED, lw=2))
+    ax.add_patch(FancyBboxPatch((0.47, 4.15), 0.96, 0.62, boxstyle="round,pad=0.02,rounding_size=0.3",
+                                fc="#E2E8F0", ec=MUTED, lw=2))
+    ax.text(0.95, 3.7, "the filter's\nmakers", ha="center", va="center", fontsize=18, linespacing=1.1, color=MUTED)
+    box(ax, 2.1, 3.55, 6.0, 1.9, "", "#FEF3C7", MISTAKE)
+    ax.text(5.1, 5.0, f"Rule: {t} or more links \u2192 spam", ha="center", va="center",
+            fontsize=25, weight="bold", color=INK)
+    ax.text(5.1, 4.1, f"\"Spam has many links. Let's say {t}.\"\n(picked by feel, no past emails checked)",
+            ha="center", va="center", fontsize=18, color=INK, style="italic", linespacing=1.3)
+    arrow(ax, 8.15, 4.3, 8.6, 3.2)
+    ax.text(8.75, 4.25, "written into\nthe filter", ha="left", va="center", fontsize=19, color=MUTED)
+
+    # the filter
+    box(ax, 6.55, 0.05, 3.15, 3.1, "", "#F1F5F9", INK)
+    ax.text(8.12, 2.6, "Spam filter", ha="center", va="center", fontsize=24, weight="bold")
+    ax.text(8.12, 1.35, f"{t} or more links?\nyes \u2192 spam folder\nno \u2192 inbox",
+            ha="center", va="center", fontsize=20, linespacing=1.45)
+
+    # two emails in, two wrong results out
+    rows = [(1.85, flight["Subject"], "a real email", int(flight["Link_Count"]), "Spam\nfolder",
+             "You never\nsee it", REAL),
+            (0.05, bank["Subject"], "a scam", int(bank["Link_Count"]), "Inbox",
+             "You might\nclick it", SPAM)]
+    for y, subj, kind, links, dest, harm, col in rows:
+        box(ax, 0.05, y, 5.6, 1.25, "", "white", col)
+        ax.text(0.25, y + 0.85, f"\"{subj}\"", ha="left", va="center", fontsize=21, weight="bold", color=INK)
+        ax.text(0.25, y + 0.33, f"{kind}, {links} links", ha="left", va="center", fontsize=20, color=col)
+        arrow(ax, 5.7, y + 0.62, 6.5, y + 0.62)
+        arrow(ax, 9.75, y + 0.62, 10.1, y + 0.62)
+        box(ax, 10.15, y, 1.5, 1.25, dest, "#F8FAFC", MUTED, size=20, weight="bold")
+        arrow(ax, 11.7, y + 0.62, 12.0, y + 0.62, SPAM)
+        box(ax, 12.05, y, 1.9, 1.25, harm, "#FEE2E2", SPAM, size=20, weight="bold", color=SPAM)
+    save(fig, "rule_problem")
+
+
 # 1. AI > ML > DL, and how a rule-based system differs from machine learning
 def ai_ml_dl():
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.7), gridspec_kw={"width_ratios": [1, 1.3]})
@@ -223,5 +267,5 @@ def ml_steps():
 
 
 if __name__ == "__main__":
-    ai_ml_dl(); four_cases(); thresholds(); mistake_bars(); past_vs_new(); ml_steps()
+    rule_problem(); ai_ml_dl(); four_cases(); thresholds(); mistake_bars(); past_vs_new(); ml_steps()
     print("Wrote", len(list(OUT.glob("session_03_01_fig_*.png"))), "figures to assets/")

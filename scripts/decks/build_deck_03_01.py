@@ -84,23 +84,22 @@ def slide(kicker, title, body, cls="body"):
     slides.append((kicker, title, body, cls))
 
 
-# 1. Problem and result
-slide("The Problem and the Result", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
-      '<div class="card fitbox" data-start="23"><div class="tag">THE PROBLEM: IT HAPPENED TO YOU</div>'
-      + ul(["Your **flight booking confirmation** went to the spam folder. You never saw it",
-            "\"**Verify your bank account now**\" landed in your inbox. One click, and a scammer has your password",
-            "Why? The spam filter only follows a rule its makers wrote: **3 or more links → spam**. The flight email had 3 links; the scam had only 2",
-            "The makers picked the 3 by feel, without checking past emails",
-            "Today's question: can the computer **learn a better number** from past emails?"])
-      + '<p class="flow">Every business has rules like this: which card payment is fraud, which customer gets a coupon</p></div>'
-      '<div class="card fitbox" data-start="23"><div class="tag">THE RESULT</div>'
+# 1. The problem, as a picture
+slide("The Problem", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
+      '<div class="stack">' + fig("rule_problem", "The filter's makers write the rule 3 or more links means spam; the filter sends a flight confirmation to the spam folder and lets a bank scam into the inbox")
+      + '<div class="check"><b>Today\'s question:</b> the filter only follows the rule its makers wrote. '
+        'Can the computer <b>learn a better number</b> from past emails?</div></div>')
+
+# 1b. The result
+slide("The Result", "The Result: A Rule Learned from the Data Makes Fewer Mistakes",
+      '<div class="stack"><div class="card fitbox" data-start="26">'
       + table([["Rule", "Wrong on 20 past emails", "Right on 10 new emails"],
-               ["Guessed: `3` or more links", "`4`", "`6`"],
-               ["Learned: `4` or more links", "`1`", "`8`"]], rowcls=["old", "best"])
+               ["Guessed by the makers: `3` or more links → spam", "`4`", "`6`"],
+               ["Learned from the data: `4` or more links → spam", "`1`", "`8`"]], rowcls=["old", "best"])
       + '<p class="answer"><b>1.</b> The flight confirmation and 2 more real emails now reach the inbox.</p>'
         '<p class="answer"><b>2.</b> Nobody guessed <code>4</code>: Python tried the numbers 1 to 6 and kept the one with the fewest mistakes. That is <b>machine learning</b>.</p>'
-        '<p class="answer"><b>3.</b> Trust the score on <b>new</b> emails (8 of 10), not on the emails it learned from.</p></div>',
-      "body grid2 overview")
+        '<p class="answer"><b>3.</b> Trust the score on <b>new</b> emails (8 of 10), not on the emails it learned from.</p>'
+        '<p class="answer"><b>4.</b> The bank scam (2 links) still gets through: counting links alone cannot catch it.</p></div></div>')
 
 # 2. AI ML DL
 slide("Key Ideas", "AI, ML, and DL: Three Nested Ideas",
