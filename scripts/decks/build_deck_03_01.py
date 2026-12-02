@@ -46,6 +46,23 @@ EXTRA = """
 .matrix.compact .cell { font-size:17pt; }
 .matrix.compact .count { font-size:32pt; }
 .metrics p { font-size:19pt; line-height:1.28; margin:.08in 0 .18in; }
+.mini-matrix { display:grid; grid-template-columns: 1.05in 1fr 1fr; grid-template-rows: .48in 1.15in 1.15in; gap:.07in; }
+.mini-matrix .axis { display:flex; align-items:center; justify-content:center; text-align:center; font-size:15pt; font-weight:bold; color:#475569; }
+.mini-matrix .cell { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; border:1px solid #CBD5E1; border-radius:8px; background:#F8FAFC; color:#64748B; font-size:18pt; }
+.mini-matrix .selected { background:#DBEAFE; border:2px solid #2563EB; color:#172554; }
+.mini-matrix .numerator { background:#DCFCE7; border:2px solid #15803D; color:#14532D; }
+.mini-matrix b { font-size:30pt; }
+.flowsteps { display:flex; align-items:stretch; gap:.1in; flex:1; min-height:0; }
+.flowstep { flex:1; border:1px solid #CBD5E1; border-radius:10px; padding:.18in; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:20pt; line-height:1.25; }
+.flowstep b { color:#991B1B; font-size:23pt; }
+.flowarrow { align-self:center; font-size:30pt; color:#64748B; }
+.email-grid { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; width:3.6in; }
+.email-grid span { aspect-ratio:1; border-radius:3px; background:#BBF7D0; border:1px solid #86B99D; }
+.email-grid span.spam { background:#FECACA; border-color:#DC7D7D; }
+.barrow { display:flex; align-items:center; gap:.15in; margin:.18in 0; font-size:19pt; }
+.barlabel { width:1.3in; flex-shrink:0; font-weight:bold; }
+.bartrack { width:7in; height:.46in; background:#F1F5F9; display:flex; border-radius:4px; overflow:hidden; }
+.barseg { display:flex; align-items:center; justify-content:center; font-size:16pt; font-weight:bold; white-space:nowrap; }
 """
 md = (ROOT / "6141.md").read_text()
 sec = md[md.index('<a id="session-03-01"></a>'): md.index('<a id="session-03-02"></a>')]
@@ -141,13 +158,35 @@ slide("Key Ideas", "Confusion Matrix: See Both Kinds of Mistakes",
       '<p><b>F1:</b> balance of precision and recall<br>2TP / (2TP + FP + FN) = <b>80%</b></p></div></div>'
       '<div class="check"><b>Read it:</b> rows are actual answers; columns are predictions. Positive means spam. Green = correct; red = mistake.</div></div>')
 
+def denominator_matrix(highlight):
+    labels = [("8", "TP"), ("1", "FN"), ("3", "FP"), ("8", "TN")]
+    cells = []
+    for i, (count, name) in enumerate(labels):
+        cls = "numerator" if i == 0 else "selected" if i == highlight else ""
+        cells.append(f'<div class="cell {cls}"><b>{count}</b>{name}</div>')
+    return ('<div class="mini-matrix"><div class="axis">Actual ↓</div><div class="axis">Predicted<br>spam</div><div class="axis">Predicted<br>real</div>'
+            '<div class="axis">Spam</div>' + cells[0] + cells[1] + '<div class="axis">Real</div>' + cells[2] + cells[3] + '</div>')
+
+slide("Key Ideas", "Precision and Recall: Different Denominators",
+      '<div class="stack"><div class="grid2"><div class="card"><div class="tag">PRECISION: PREDICTED SPAM COLUMN</div>'
+      + denominator_matrix(2)
+      + '<p><b>8 / (8 + 3) = 72.7%</b><br>Of 11 flagged emails, 8 were spam.</p></div>'
+      + '<div class="card"><div class="tag">RECALL: ACTUAL SPAM ROW</div>'
+      + denominator_matrix(1)
+      + '<p><b>8 / (8 + 1) = 88.9%</b><br>Of 9 actual spam emails, 8 were caught.</p></div></div>'
+      + '<div class="check"><b>Green:</b> spam caught (numerator). <b>Green + blue:</b> the group being measured (denominator).</div></div>')
+
 slide("Key Ideas", "Why One Score Is Not Enough",
-      '<div class="stack"><div class="card fitbox" data-start="22"><div class="tag">SAME EXAMPLE FOR ALL THREE FILTERS: 100 EMAILS, 10 SPAM AND 90 REAL</div>'
-      + table([["Filter", "Accuracy", "Precision", "Recall", "What the score hides"],
-               ["Send all to inbox", "90%", "Undefined", "0%", "Misses all 10 spam emails"],
-               ["Send all to spam", "10%", "10%", "100%", "Hides all 90 real emails"],
-               ["Flag only 1 spam", "91%", "100%", "10%", "Misses 9 of 10 spam emails"]])
-      + '</div><div class="check"><b>Compare measures and mistakes together.</b> Precision is undefined when nothing is flagged. Pick measures that reflect the cost of each mistake.</div></div>')
+      '<div class="stack"><div class="grid2"><div class="card"><div class="tag">100 EMAILS: SEND ALL TO INBOX</div>'
+      '<div class="email-grid" aria-label="90 real emails correctly delivered and 10 spam emails missed">'
+      + ''.join('<span class="spam"></span>' if i < 10 else '<span></span>' for i in range(100))
+      + '</div><p><b>Green:</b> 90 real emails delivered<br><b>Red:</b> 10 spam emails missed</p></div>'
+      + '<div class="card fitbox" data-start="22"><div class="tag">THE SAME FILTER, DIFFERENT SCORES</div>'
+      + ul(["**Accuracy: 90%** - 90 of 100 decisions are correct.",
+            "**Recall: 0%** - none of the 10 spam emails is caught.",
+            "**Precision: undefined** - no emails were flagged as spam.",
+            "A high accuracy can hide a complete failure to catch spam."])
+      + '</div></div><div class="check"><b>Compare measures and mistakes together.</b> Class balance and the cost of each error matter.</div></div>')
 
 slide("Practice 1", "Practice: Calculate the Scores",
       '<div class="stack"><div class="card fitbox" data-start="24"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div>'
@@ -162,7 +201,16 @@ slide("Practice 2", "Practice: Choose a Filter",
       + table([["Filter", "Spam caught", "Real emails flagged"], ["A", "10 of 10", "30 of 90"], ["B", "8 of 10", "2 of 90"]])
       + ul(["Calculate **precision and recall** for both filters.",
             "Which filter would you choose if missing a scam is especially costly? Which if hiding real mail is especially costly? Explain your choices."])
-      + '</div><div class="check"><b>Self-check:</b> A: precision 25%, recall 100%; B: precision 80%, recall 80%. A catches every scam but hides 30 real emails; B misses 2 scams but hides only 2 real emails.</div></div>')
+      + '</div><div class="check"><b>Discuss:</b> calculate first, then compare your reasoning with the next slide.</div></div>')
+
+slide("Practice 2", "Filter Comparison: What Each Filter Misses",
+      '<div class="stack"><div class="card"><div class="tag">SAME 100 EMAILS: 10 SPAM AND 90 REAL</div>'
+      '<div class="barrow"><span class="barlabel">A: spam</span><div class="bartrack"><span class="barseg" style="width:100%;background:#86EFAC;">10 caught, 0 missed</span></div><span>10 total</span></div>'
+      '<div class="barrow"><span class="barlabel">B: spam</span><div class="bartrack"><span class="barseg" style="width:80%;background:#86EFAC;">8 caught</span><span class="barseg" style="width:20%;background:#FCA5A5;">2 missed</span></div><span>10 total</span></div>'
+      '<div class="barrow"><span class="barlabel">A: real</span><div class="bartrack"><span class="barseg" style="width:33.333%;background:#FCA5A5;">30 flagged</span><span class="barseg" style="width:66.667%;background:#86EFAC;">60 delivered</span></div><span>90 total</span></div>'
+      '<div class="barrow"><span class="barlabel">B: real</span><div class="bartrack"><span class="barseg" style="width:2.222%;background:#EF4444;"></span><span class="barseg" style="width:97.778%;background:#86EFAC;">88 delivered; 2 flagged</span></div><span>90 total</span></div>'
+      '<p><b>Precision / recall:</b> A = 25% / 100%; B = 80% / 80%.</p></div>'
+      '<div class="check"><b>Trade-off:</b> A misses no spam but hides 30 real emails. B misses 2 spam emails but hides only 2 real emails.</div></div>')
 
 # 4. Data
 slide("The Data", "Three Small Files (Fictional Teaching Data)",
@@ -190,6 +238,19 @@ code_slide("Step 1", "Step 1: Count the Old Rule's Mistakes", "YourName_S31_step
             "`!=` marks a mistake: the rule and the real answer disagree",
             "`.sum()` counts the `True` values"],
            outs[0], "add `df[\"Flagged\"].mean()`: the share sent to spam is `0.55`")
+
+slide("Step 1", "How the Code Marks Each Email",
+      '<div class="stack"><div class="card fitbox" data-start="22"><div class="tag">FOUR ROWS FROM THE PAST EMAIL DATA | OLD RULE: 3 OR MORE LINKS</div>'
+      + table([["Email", "Links", "Actual spam?", "Flagged: links ≥ 3", "Is_Mistake: disagrees?"],
+               ["MSG-101", "0", "False (0)", "False", "False"],
+               ["MSG-102", "5", "True (1)", "True", "False"],
+               ["MSG-104", "3", "False (0)", "True", "True"],
+               ["MSG-105", "2", "True (1)", "False", "True"]])
+      + '</div><div class="card fitbox" data-start="22">'
+      + ul(["First compare **every link count** with 3 to make `Flagged`.",
+            "Then compare `Flagged` with the actual answer: different values make `Is_Mistake` true.",
+            "For example, `MSG-104`: 3 links → flagged, but it is real → mistake."])
+      + '</div><div class="check"><b>Remember:</b> pandas applies each comparison to each row; <code>.sum()</code> counts the true mistakes.</div></div>')
 
 slide("Step 1", "Step 1: What the Mistakes Tell Us",
       '<div class="stack">' + fig("old_rule_line", "The 20 past emails by link count with the old rule's threshold and its 4 mistakes ringed")
@@ -219,6 +280,14 @@ code_slide("Step 3", "Step 3: Test Both Rules on New Emails", "YourName_S31_step
             "`==` marks correct decisions; `.mean()` turns them into accuracy",
             "`:.0%` prints `0.95` as `95%`"],
            outs[2], "add `(\"Strict rule\", 6)`: past `80%`, new `80%`")
+
+slide("Step 3", "Choose a Rule First, Then Test It",
+      '<div class="stack"><div class="flowsteps">'
+      '<div class="flowstep"><b>1. Past emails</b><p>20 labeled emails</p><p>Try thresholds 1 to 6.</p></div><div class="flowarrow">→</div>'
+      '<div class="flowstep"><b>2. Choose</b><p>4 or more links</p><p>Fewest past mistakes: 1.</p></div><div class="flowarrow">→</div>'
+      '<div class="flowstep"><b>3. Keep fixed</b><p>Do not choose the threshold using the test emails.</p></div><div class="flowarrow">→</div>'
+      '<div class="flowstep"><b>4. New emails</b><p>10 held-out emails</p><p>8 correct: 80%.</p></div></div>'
+      '<div class="check"><b>If you use the test results to choose or revise a rule,</b> evaluate the chosen rule on another held-out set. Ten emails give only a small test.</div></div>')
 
 slide("Step 3", "Step 3: Why the Score Drops on New Emails",
       '<div class="figrow" style="grid-template-columns: 1.75fr 1fr;">' + fig("past_vs_new", "Accuracy on past and new emails for both rules")

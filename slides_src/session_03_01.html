@@ -360,6 +360,23 @@ ol.ex3 li { font-size: 18pt; line-height: 1.25; margin: .06in 0; }
 .matrix.compact .cell { font-size:17pt; }
 .matrix.compact .count { font-size:32pt; }
 .metrics p { font-size:19pt; line-height:1.28; margin:.08in 0 .18in; }
+.mini-matrix { display:grid; grid-template-columns: 1.05in 1fr 1fr; grid-template-rows: .48in 1.15in 1.15in; gap:.07in; }
+.mini-matrix .axis { display:flex; align-items:center; justify-content:center; text-align:center; font-size:15pt; font-weight:bold; color:#475569; }
+.mini-matrix .cell { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; border:1px solid #CBD5E1; border-radius:8px; background:#F8FAFC; color:#64748B; font-size:18pt; }
+.mini-matrix .selected { background:#DBEAFE; border:2px solid #2563EB; color:#172554; }
+.mini-matrix .numerator { background:#DCFCE7; border:2px solid #15803D; color:#14532D; }
+.mini-matrix b { font-size:30pt; }
+.flowsteps { display:flex; align-items:stretch; gap:.1in; flex:1; min-height:0; }
+.flowstep { flex:1; border:1px solid #CBD5E1; border-radius:10px; padding:.18in; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:20pt; line-height:1.25; }
+.flowstep b { color:#991B1B; font-size:23pt; }
+.flowarrow { align-self:center; font-size:30pt; color:#64748B; }
+.email-grid { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; width:3.6in; }
+.email-grid span { aspect-ratio:1; border-radius:3px; background:#BBF7D0; border:1px solid #86B99D; }
+.email-grid span.spam { background:#FECACA; border-color:#DC7D7D; }
+.barrow { display:flex; align-items:center; gap:.15in; margin:.18in 0; font-size:19pt; }
+.barlabel { width:1.3in; flex-shrink:0; font-weight:bold; }
+.bartrack { width:7in; height:.46in; background:#F1F5F9; display:flex; border-radius:4px; overflow:hidden; }
+.barseg { display:flex; align-items:center; justify-content:center; font-size:16pt; font-weight:bold; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -367,70 +384,84 @@ ol.ex3 li { font-size: 18pt; line-height: 1.25; margin: .06in 0; }
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Opening Question</span></div>
   <div class="title"></div><div class="rule"></div>
   <div class="body"><div style="flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:54pt; font-weight:bold; line-height:1.2; color:#991B1B;">What are the signs<br>of a spam email?</div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">The Problem</span></div>
   <div class="title">Session 3.1: Can a Spam Filter Learn a Better Rule?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_rule_problem.png" alt="The filter&#x27;s makers write the rule 3 or more links means spam; the filter sends a flight confirmation to the spam folder and lets a bank scam into the inbox"></div><div class="check"><b>Today's question:</b> the filter only follows the rule its makers wrote. Can the computer <b>learn a better number</b> from past emails?</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">The Result</span></div>
   <div class="title">The Result: Let the Past Emails Pick the Number</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_rule_learned.png" alt="Python tries 1 to 6 links on 20 past emails; 4 links gives the fewest wrong; with the learned rule the flight confirmation reaches the inbox and the bank scam is still missed"></div><div class="check"><b>The difference is the data, not who picks:</b> the 4 comes from checking past emails, not from a guess. A person could check 20 emails by hand; <b>machine learning</b> does the same search automatically, for millions of emails and many clues.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Key Ideas</span></div>
   <div class="title">AI, ML, and DL: Three Nested Ideas</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_ai_ml_dl.png" alt="AI, ML, and DL nested; rule-based system compared with machine learning"></div><div class="check"><b>Today: supervised learning.</b> The computer learns a rule from examples with known answers. Other kinds of machine learning can learn without known answers.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Key Ideas</span></div>
   <div class="title">How to Judge a Rule: Four Cases and Accuracy</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.55fr 1fr;"><div class="figbox"><img src="../assets/session_03_01_fig_four_cases.png" alt="The four cases of the old rule on 20 past emails"></div><div class="card fitbox" data-start="22"><div class="tag">ONE EMAIL IN EACH BOX</div><ul class="tight"><li><b>20 past emails:</b> 9 spam and 11 real; the four examples below are part of this set.</li><li><b>Threshold</b> = the cut-off value: 3 or more links → spam folder</li><li>&quot;You won a free iPhone!&quot; (<code>5</code> links): spam caught</li><li>&quot;Lunch on Friday?&quot; (<code>0</code>): real email delivered</li><li>&quot;Weekly news from the campus&quot; (<code>3</code>): <b>false alarm</b></li><li>&quot;Verify your bank account now&quot; (<code>2</code>): <b>missed spam</b></li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Key Ideas</span></div>
   <div class="title">Confusion Matrix: See Both Kinds of Mistakes</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="tag">OLD RULE: 3 OR MORE LINKS GO TO SPAM | 20 PAST EMAILS</div><div class="grid2"><div class="matrix compact"><div class="axis">Actual<br>↓</div><div class="axis">Predicted spam</div><div class="axis">Predicted real</div><div class="axis">Spam</div><div class="cell correct"><span class="count">8</span>True positive (TP)<br>Spam caught</div><div class="cell error"><span class="count">1</span>False negative (FN)<br>Missed spam</div><div class="axis">Real email</div><div class="cell error"><span class="count">3</span>False positive (FP)<br>False alarm</div><div class="cell correct"><span class="count">8</span>True negative (TN)<br>Real email delivered</div></div><div class="card metrics fitbox" data-start="21"><div class="tag">PERFORMANCE MEASURES</div><p><b>Accuracy:</b> correct / all<br>(TP + TN) / 20 = <b>80%</b></p><p><b>Precision:</b> spam among flagged<br>TP / (TP + FP) = 8 / 11 = <b>72.7%</b></p><p><b>Recall:</b> spam caught / actual spam<br>TP / (TP + FN) = 8 / 9 = <b>88.9%</b></p><p><b>F1:</b> balance of precision and recall<br>2TP / (2TP + FP + FN) = <b>80%</b></p></div></div><div class="check"><b>Read it:</b> rows are actual answers; columns are predictions. Positive means spam. Green = correct; red = mistake.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 26</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 3</span><span class="kicker">Key Ideas</span></div>
+  <div class="title">Precision and Recall: Different Denominators</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="grid2"><div class="card"><div class="tag">PRECISION: PREDICTED SPAM COLUMN</div><div class="mini-matrix"><div class="axis">Actual ↓</div><div class="axis">Predicted<br>spam</div><div class="axis">Predicted<br>real</div><div class="axis">Spam</div><div class="cell numerator"><b>8</b>TP</div><div class="cell "><b>1</b>FN</div><div class="axis">Real</div><div class="cell selected"><b>3</b>FP</div><div class="cell "><b>8</b>TN</div></div><p><b>8 / (8 + 3) = 72.7%</b><br>Of 11 flagged emails, 8 were spam.</p></div><div class="card"><div class="tag">RECALL: ACTUAL SPAM ROW</div><div class="mini-matrix"><div class="axis">Actual ↓</div><div class="axis">Predicted<br>spam</div><div class="axis">Predicted<br>real</div><div class="axis">Spam</div><div class="cell numerator"><b>8</b>TP</div><div class="cell selected"><b>1</b>FN</div><div class="axis">Real</div><div class="cell "><b>3</b>FP</div><div class="cell "><b>8</b>TN</div></div><p><b>8 / (8 + 1) = 88.9%</b><br>Of 9 actual spam emails, 8 were caught.</p></div></div><div class="check"><b>Green:</b> spam caught (numerator). <b>Green + blue:</b> the group being measured (denominator).</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Key Ideas</span></div>
   <div class="title">Why One Score Is Not Enough</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="22"><div class="tag">SAME EXAMPLE FOR ALL THREE FILTERS: 100 EMAILS, 10 SPAM AND 90 REAL</div><table class="mdtable"><thead><tr><th>Filter</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>What the score hides</th></tr></thead><tbody><tr><td>Send all to inbox</td><td>90%</td><td>Undefined</td><td>0%</td><td>Misses all 10 spam emails</td></tr><tr><td>Send all to spam</td><td>10%</td><td>10%</td><td>100%</td><td>Hides all 90 real emails</td></tr><tr><td>Flag only 1 spam</td><td>91%</td><td>100%</td><td>10%</td><td>Misses 9 of 10 spam emails</td></tr></tbody></table></div><div class="check"><b>Compare measures and mistakes together.</b> Precision is undefined when nothing is flagged. Pick measures that reflect the cost of each mistake.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 22</span></div>
+  <div class="body"><div class="stack"><div class="grid2"><div class="card"><div class="tag">100 EMAILS: SEND ALL TO INBOX</div><div class="email-grid" aria-label="90 real emails correctly delivered and 10 spam emails missed"><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span class="spam"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p><b>Green:</b> 90 real emails delivered<br><b>Red:</b> 10 spam emails missed</p></div><div class="card fitbox" data-start="22"><div class="tag">THE SAME FILTER, DIFFERENT SCORES</div><ul class="tight"><li><b>Accuracy: 90%</b> - 90 of 100 decisions are correct.</li><li><b>Recall: 0%</b> - none of the 10 spam emails is caught.</li><li><b>Precision: undefined</b> - no emails were flagged as spam.</li><li>A high accuracy can hide a complete failure to catch spam.</li></ul></div></div><div class="check"><b>Compare measures and mistakes together.</b> Class balance and the cost of each error matter.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Practice 1</span></div>
   <div class="title">Practice: Calculate the Scores</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div><ul class="tight"><li>A filter catches <b>8 spam</b> emails and misses <b>2</b>.</li><li>It flags <b>4 real emails</b> as spam and delivers <b>86</b> real emails.</li><li>Fill in TP, FP, FN, and TN. Then calculate <b>accuracy, precision, recall, and F1</b>.</li><li>Which score answers: of the emails flagged as spam, how many really were spam?</li></ul></div><div class="check"><b>Self-check:</b> TP = 8, FP = 4, FN = 2, TN = 86. Accuracy = 94%; precision = 66.7%; recall = 80%; F1 = 72.7%. The question asks for precision.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Practice 2</span></div>
   <div class="title">Practice: Choose a Filter</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="23"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div><table class="mdtable"><thead><tr><th>Filter</th><th>Spam caught</th><th>Real emails flagged</th></tr></thead><tbody><tr><td>A</td><td>10 of 10</td><td>30 of 90</td></tr><tr><td>B</td><td>8 of 10</td><td>2 of 90</td></tr></tbody></table><ul class="tight"><li>Calculate <b>precision and recall</b> for both filters.</li><li>Which filter would you choose if missing a scam is especially costly? Which if hiding real mail is especially costly? Explain your choices.</li></ul></div><div class="check"><b>Self-check:</b> A: precision 25%, recall 100%; B: precision 80%, recall 80%. A catches every scam but hides 30 real emails; B misses 2 scams but hides only 2 real emails.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 22</span></div>
+  <div class="body"><div class="stack"><div class="card fitbox" data-start="23"><div class="tag">100 EMAILS: 10 SPAM AND 90 REAL</div><table class="mdtable"><thead><tr><th>Filter</th><th>Spam caught</th><th>Real emails flagged</th></tr></thead><tbody><tr><td>A</td><td>10 of 10</td><td>30 of 90</td></tr><tr><td>B</td><td>8 of 10</td><td>2 of 90</td></tr></tbody></table><ul class="tight"><li>Calculate <b>precision and recall</b> for both filters.</li><li>Which filter would you choose if missing a scam is especially costly? Which if hiding real mail is especially costly? Explain your choices.</li></ul></div><div class="check"><b>Discuss:</b> calculate first, then compare your reasoning with the next slide.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 26</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 3</span><span class="kicker">Practice 2</span></div>
+  <div class="title">Filter Comparison: What Each Filter Misses</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card"><div class="tag">SAME 100 EMAILS: 10 SPAM AND 90 REAL</div><div class="barrow"><span class="barlabel">A: spam</span><div class="bartrack"><span class="barseg" style="width:100%;background:#86EFAC;">10 caught, 0 missed</span></div><span>10 total</span></div><div class="barrow"><span class="barlabel">B: spam</span><div class="bartrack"><span class="barseg" style="width:80%;background:#86EFAC;">8 caught</span><span class="barseg" style="width:20%;background:#FCA5A5;">2 missed</span></div><span>10 total</span></div><div class="barrow"><span class="barlabel">A: real</span><div class="bartrack"><span class="barseg" style="width:33.333%;background:#FCA5A5;">30 flagged</span><span class="barseg" style="width:66.667%;background:#86EFAC;">60 delivered</span></div><span>90 total</span></div><div class="barrow"><span class="barlabel">B: real</span><div class="bartrack"><span class="barseg" style="width:2.222%;background:#EF4444;"></span><span class="barseg" style="width:97.778%;background:#86EFAC;">88 delivered; 2 flagged</span></div><span>90 total</span></div><p><b>Precision / recall:</b> A = 25% / 100%; B = 80% / 80%.</p></div><div class="check"><b>Trade-off:</b> A misses no spam but hides 30 real emails. B misses 2 spam emails but hides only 2 real emails.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">The Data</span></div>
   <div class="title">Three Small Files (Fictional Teaching Data)</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><ul class="tight"><li><code>session_03_01_dataset.csv</code>: <b>20 past emails</b> (9 spam), for Steps 1-3. Columns: <code>Message_ID</code>, <code>Subject</code>, <code>Link_Count</code>, <code>Is_Spam_Binary</code></li><li><code>session_03_01_new_messages.csv</code>: <b>10 emails from next month</b>, the same 4 columns. Step 3 uses them as &quot;the future&quot;</li><li><code>session_03_01_churn.csv</code>: <b>16 music app users</b> (7 cancelled), for Exercises 2-3. Columns: <code>User_ID</code>, <code>Weeks_Inactive_Count</code>, <code>Cancelled_Binary</code></li></ul></div><div class="check"><code>Is_Spam_Binary</code>: <code>1</code> = spam, <code>0</code> = real email. These known answers are what the computer learns from.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 26</span></div>
 </section>
 
 <section class="slide">
@@ -453,14 +484,21 @@ print(&quot;Mistakes:&quot;, df[&quot;Is_Mistake&quot;].sum(), &quot;of&quot;, l
 9             Club dinner photos           3               0
 17   Flight booking confirmation           3               0
 Mistakes: 4 of 20</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> add <code>df[&quot;Flagged&quot;].mean()</code>: the share sent to spam is <code>0.55</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 26</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 1</span></div>
+  <div class="title">How the Code Marks Each Email</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card fitbox" data-start="22"><div class="tag">FOUR ROWS FROM THE PAST EMAIL DATA | OLD RULE: 3 OR MORE LINKS</div><table class="mdtable"><thead><tr><th>Email</th><th>Links</th><th>Actual spam?</th><th>Flagged: links ≥ 3</th><th>Is_Mistake: disagrees?</th></tr></thead><tbody><tr><td>MSG-101</td><td>0</td><td>False (0)</td><td>False</td><td>False</td></tr><tr><td>MSG-102</td><td>5</td><td>True (1)</td><td>True</td><td>False</td></tr><tr><td>MSG-104</td><td>3</td><td>False (0)</td><td>True</td><td>True</td></tr><tr><td>MSG-105</td><td>2</td><td>True (1)</td><td>False</td><td>True</td></tr></tbody></table></div><div class="card fitbox" data-start="22"><ul class="tight"><li>First compare <b>every link count</b> with 3 to make <code>Flagged</code>.</li><li>Then compare <code>Flagged</code> with the actual answer: different values make <code>Is_Mistake</code> true.</li><li>For example, <code>MSG-104</code>: 3 links → flagged, but it is real → mistake.</li></ul></div><div class="check"><b>Remember:</b> pandas applies each comparison to each row; <code>.sum()</code> counts the true mistakes.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 1</span></div>
   <div class="title">Step 1: What the Mistakes Tell Us</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_old_rule_line.png" alt="The 20 past emails by link count with the old rule&#x27;s threshold and its 4 mistakes ringed"></div><div class="check"><b>False alarms:</b> 3 real emails with exactly 3 links (newsletter, photos, booking). <b>Missed spam:</b> "Verify your bank account now" (2 links). 4 of 20 wrong = <b>80%</b>.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 26</span></div>
 </section>
 
 <section class="slide">
@@ -484,21 +522,21 @@ for threshold in [1, 2, 3, 4, 5, 6]:
 4+ links: mistakes 1
 5+ links: mistakes 2
 6+ links: mistakes 4</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> use <code>range(1, 10, 2)</code>: the best of <code>1, 3, 5, 7, 9</code> is <code>5</code>; the step skipped <code>4</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 2</span></div>
   <div class="title">Step 2: Why 4 Links Is the Best Balance</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.6fr 1fr;"><div class="figbox"><img src="../assets/session_03_01_fig_mistakes_by_threshold.png" alt="False alarms and missed spam for thresholds 1 to 6"></div><div class="card fitbox" data-start="22"><ul class="tight"><li><b>Too low</b> (1 or 2 links): many real emails go to spam (blue)</li><li><b>Too high</b> (5 or 6 links): spam gets through (red)</li><li><b>4 links</b> has the fewest mistakes: <code>1</code></li><li>The computer does not &quot;understand&quot; spam; it finds the rule that best matches the known answers</li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 2</span></div>
   <div class="title">Step 2: Move the Line from 3 to 4 Links</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_learned_rule_line.png" alt="The learned rule at 4 links on the 20 past emails, with its 1 mistake ringed"></div><div class="check">Compare with Step 1: one step to the right, the three real emails with 3 links return to the inbox, and the same spam is still caught. Only the 2-link scam is left.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 18 / 26</span></div>
 </section>
 
 <section class="slide">
@@ -519,28 +557,35 @@ for name, threshold in [(&quot;Old rule&quot;, 3), (&quot;Learned rule&quot;, 4)
     print(f&quot;{name} ({threshold}+ links): past {accuracy(past, threshold):.0%}, &quot;
           f&quot;new {accuracy(new, threshold):.0%}&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li>The function takes the table too, so one function scores past and new emails</li><li><code>==</code> marks correct decisions; <code>.mean()</code> turns them into accuracy</li><li><code>:.0%</code> prints <code>0.95</code> as <code>95%</code></li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox">Old rule (3+ links): past 80%, new 60%
 Learned rule (4+ links): past 95%, new 80%</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> add <code>(&quot;Strict rule&quot;, 6)</code>: past <code>80%</code>, new <code>80%</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 19 / 26</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 3</span></div>
+  <div class="title">Choose a Rule First, Then Test It</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="flowsteps"><div class="flowstep"><b>1. Past emails</b><p>20 labeled emails</p><p>Try thresholds 1 to 6.</p></div><div class="flowarrow">→</div><div class="flowstep"><b>2. Choose</b><p>4 or more links</p><p>Fewest past mistakes: 1.</p></div><div class="flowarrow">→</div><div class="flowstep"><b>3. Keep fixed</b><p>Do not choose the threshold using the test emails.</p></div><div class="flowarrow">→</div><div class="flowstep"><b>4. New emails</b><p>10 held-out emails</p><p>8 correct: 80%.</p></div></div><div class="check"><b>If you use the test results to choose or revise a rule,</b> evaluate the chosen rule on another held-out set. Ten emails give only a small test.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 20 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Step 3</span></div>
   <div class="title">Step 3: Why the Score Drops on New Emails</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.75fr 1fr;"><div class="figbox"><img src="../assets/session_03_01_fig_past_vs_new.png" alt="Accuracy on past and new emails for both rules"></div><div class="card fitbox" data-start="22"><div class="tag">WHY TEST ON NEW EMAILS?</div><ul class="tight"><li>The 4-link rule was chosen to fit the <b>20 past emails</b>: 95% correct.</li><li>New emails can differ: the same rule gets <b>8 of 10</b> right (80%).</li><li>A real newsletter with 4 links is flagged; a scam with 2 links is missed.</li><li>Links alone cannot catch every scam; real filters use many clues.</li></ul><p><b>Takeaway:</b> Test on emails not used to choose the rule to see how well it works on new cases.</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 21 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Summary</span></div>
   <div class="title">What Machine Learning Did</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_ml_steps.png" alt="Collect examples, search for the best rule, test on new data"></div><div class="card fitbox" data-start="22"><ul class="tight"><li>Later in Module 3: music app users (3.2) and used phone sales (3.3) as examples</li><li>Scikit-Learn&#x27;s <code>.fit()</code> does the search for you (3.3); the train/test split keeps new data aside (3.2)</li></ul></div><div class="check"><b>Remember:</b> try many rules on past examples, keep the one with the fewest mistakes, then judge it only on new examples.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 18 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 22 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Summary</span></div>
   <div class="title">When Is a Written Rule Enough?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><table class="mdtable"><thead><tr><th>Decision</th><th>Rule or ML?</th><th>Why</th></tr></thead><tbody><tr><td>Student discount with a valid student ID</td><td>rule</td><td>the policy is clear and never guesses</td></tr><tr><td>Free delivery for orders over $30</td><td>rule</td><td>a fixed, written shop policy</td></tr><tr><td>Which emails are spam?</td><td>ML</td><td>spammers keep changing their tricks</td></tr><tr><td>Which songs will you like next?</td><td>ML</td><td>many signals combine in ways no one can write down</td></tr><tr><td>Unlocking a phone with your face</td><td>ML (deep learning)</td><td>images need many-layered models</td></tr></tbody></table></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 19 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 23 / 26</span></div>
 </section>
 
 <section class="slide">
@@ -563,21 +608,21 @@ def mistake_report(threshold):
 <span class="sec"># 3. Output: the old rule and the learned rule</span>
 mistake_report(3)
 mistake_report(4)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">TYPE, RUN, INTERPRET</div><ul class="tight"><li><code>(flagged == False) &amp; is_spam</code> = spam that reached the inbox</li><li><code>df.loc[missed, &quot;Subject&quot;]</code> lists those emails</li><li>In two comment lines: which mistake did the learned rule remove? Why does catching the 2-link scam also increase false alarms?</li></ul></div><div class="check fitbox" data-start="20"><p><b>Check:</b> old rule: missed spam <code>1</code>, false alarms <code>3</code>; learned rule: missed spam <code>1</code>, false alarms <code>0</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 20 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 24 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Exercise 2: Applied</span></div>
   <div class="title">Exercise 2: Who Will Cancel the Music App?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> the app sends a &quot;come back&quot; discount to users inactive for <code>2</code>+ weeks. Is there a better threshold?</p><p><b>Script:</b> <code>YourName_S31_cancel.py</code></p><ul class="tight"><li>Load <code>data/session_03_01_churn.csv</code>; print the cancel share with <code>.mean()</code></li><li>Write <code>count_mistakes(threshold)</code> on <code>Weeks_Inactive_Count</code>, as in Step 2</li><li>Try <code>range(1, 7)</code> and print the accuracy of the best threshold and of <code>2</code> weeks</li></ul></div><div class="check"><b>Check:</b> best <code>3</code> weeks: accuracy <code>0.875</code> vs <code>0.8125</code></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 21 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 25 / 26</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">Exercise 3: Advanced</span></div>
   <div class="title">Exercise 3: Let the Computer Search</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> write <code>find_best_threshold(data, feature, target)</code> that tries every value in a column and keeps the best</p><p><b>Script:</b> <code>YourName_S31_search.py</code></p><ul class="tight"><li>Run it on the emails and on the music app users</li><li>Apply the best email threshold to the 10 new emails</li><li>Requirements and hints: section 13 of the reading</li></ul></div><div class="check"><b>Check:</b> emails: best <code>4</code> links, <code>1</code> mistake (<code>20</code> tried); users: best <code>3</code> weeks (<code>16</code> tried); new emails: <code>8</code> of <code>10</code> correct</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 22 / 22</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 26 / 26</span></div>
 </section>
 
 <script>
