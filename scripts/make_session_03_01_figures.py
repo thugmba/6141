@@ -99,6 +99,50 @@ def rule_problem():
     save(fig, "rule_problem")
 
 
+# 0b. Python tries each number on the past emails, keeps the best, and the same two emails go again
+def rule_learned():
+    guess = 3
+    rows_by_id = past.set_index("Message_ID")
+    flight, bank = rows_by_id.loc["MSG-118"], rows_by_id.loc["MSG-105"]
+    wrong = {t: sum(mistakes(past, t)) for t in range(1, 7)}
+    best = min(wrong, key=wrong.get)
+    fig, ax = plt.subplots(figsize=(14, 5.5))
+    ax.set_xlim(0, 14); ax.set_ylim(0, 5.5); ax.axis("off")
+
+    ax.text(0.05, 5.2, f"Python tries each number on {len(past)} past emails and counts the wrong ones:",
+            ha="left", va="center", fontsize=20, color=INK)
+    for i, t in enumerate(wrong):
+        x = 0.05 + i * 1.62
+        fc, ec = ("#DCFCE7", GOOD) if t == best else (("#FEF3C7", MISTAKE) if t == guess else ("white", MUTED))
+        box(ax, x, 3.75, 1.45, 1.05, f"{t} {'link' if t == 1 else 'links'}\n{wrong[t]} wrong", fc, ec,
+            size=19, weight="bold" if t in (best, guess) else "normal")
+    ax.text(0.05 + (guess - 1) * 1.62 + 0.72, 3.5, "the guess", ha="center", va="center", fontsize=17, color="#B45309")
+    ax.text(0.05 + (best - 1) * 1.62 + 0.72, 3.5, "the fewest", ha="center", va="center", fontsize=17, color=GOOD, weight="bold")
+    ax.text(10.0, 4.3, f"\u2192 Learned rule:\n{best} or more links \u2192 spam", ha="left", va="center",
+            fontsize=21, weight="bold", color=GOOD, linespacing=1.3)
+    arrow(ax, 10.6, 3.65, 9.3, 3.2, GOOD)
+
+    box(ax, 6.55, 0.05, 3.15, 3.1, "", "#F0FDF4", GOOD)
+    ax.text(8.12, 2.6, "Spam filter", ha="center", va="center", fontsize=24, weight="bold")
+    ax.text(8.12, 1.35, f"{best} or more links?\nyes \u2192 spam folder\nno \u2192 inbox",
+            ha="center", va="center", fontsize=20, linespacing=1.45)
+
+    rows = [(1.85, flight, "a real email", "You see it\nnow", "#DCFCE7", GOOD, REAL),
+            (0.05, bank, "a scam", "Still\nmissed", "#FEE2E2", SPAM, SPAM)]
+    for y, r, kind, result, rfc, rec, col in rows:
+        links = int(r["Link_Count"])
+        dest = "Spam\nfolder" if links >= best else "Inbox"
+        box(ax, 0.05, y, 5.6, 1.25, "", "white", col)
+        ax.text(0.25, y + 0.85, f"\"{r['Subject']}\"", ha="left", va="center", fontsize=21, weight="bold", color=INK)
+        ax.text(0.25, y + 0.33, f"{kind}, {links} links", ha="left", va="center", fontsize=20, color=col)
+        arrow(ax, 5.7, y + 0.62, 6.5, y + 0.62)
+        arrow(ax, 9.75, y + 0.62, 10.1, y + 0.62)
+        box(ax, 10.15, y, 1.5, 1.25, dest, "#F8FAFC", MUTED, size=20, weight="bold")
+        arrow(ax, 11.7, y + 0.62, 12.0, y + 0.62, rec)
+        box(ax, 12.05, y, 1.9, 1.25, result, rfc, rec, size=20, weight="bold", color=rec)
+    save(fig, "rule_learned")
+
+
 # 1. AI > ML > DL, and how a rule-based system differs from machine learning
 def ai_ml_dl():
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.7), gridspec_kw={"width_ratios": [1, 1.3]})
@@ -267,5 +311,5 @@ def ml_steps():
 
 
 if __name__ == "__main__":
-    rule_problem(); ai_ml_dl(); four_cases(); thresholds(); mistake_bars(); past_vs_new(); ml_steps()
+    rule_problem(); rule_learned(); ai_ml_dl(); four_cases(); thresholds(); mistake_bars(); past_vs_new(); ml_steps()
     print("Wrote", len(list(OUT.glob("session_03_01_fig_*.png"))), "figures to assets/")

@@ -361,8 +361,8 @@ ol.ex3 li { font-size: 18pt; line-height: 1.25; margin: .06in 0; }
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 3</span><span class="kicker">The Result</span></div>
-  <div class="title">The Result: A Rule Learned from the Data Makes Fewer Mistakes</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="26"><table class="mdtable"><thead><tr><th>Rule</th><th>Wrong on 20 past emails</th><th>Right on 10 new emails</th></tr></thead><tbody><tr class="old"><td>Guessed by the makers: <code>3</code> or more links → spam</td><td><code>4</code></td><td><code>6</code></td></tr><tr class="best"><td>Learned from the data: <code>4</code> or more links → spam</td><td><code>1</code></td><td><code>8</code></td></tr></tbody></table><p class="answer"><b>1.</b> The flight confirmation and 2 more real emails now reach the inbox.</p><p class="answer"><b>2.</b> Nobody guessed <code>4</code>: Python tried the numbers 1 to 6 and kept the one with the fewest mistakes. That is <b>machine learning</b>.</p><p class="answer"><b>3.</b> Trust the score on <b>new</b> emails (8 of 10), not on the emails it learned from.</p><p class="answer"><b>4.</b> The bank scam (2 links) still gets through: counting links alone cannot catch it.</p></div></div></div>
+  <div class="title">The Result: Let the Computer Pick the Number</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_03_01_fig_rule_learned.png" alt="Python tries 1 to 6 links on 20 past emails; 4 links gives the fewest wrong; with the learned rule the flight confirmation reaches the inbox and the bank scam is still missed"></div><div class="check"><b>Machine learning:</b> the computer picks the number from past emails, instead of a person guessing. Mistakes on the 20 past emails fall from <b>4 to 1</b>.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 17</span></div>
 </section>
 

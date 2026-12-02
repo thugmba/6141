@@ -90,16 +90,11 @@ slide("The Problem", "Session 3.1: Can a Spam Filter Learn a Better Rule?",
       + '<div class="check"><b>Today\'s question:</b> the filter only follows the rule its makers wrote. '
         'Can the computer <b>learn a better number</b> from past emails?</div></div>')
 
-# 1b. The result
-slide("The Result", "The Result: A Rule Learned from the Data Makes Fewer Mistakes",
-      '<div class="stack"><div class="card fitbox" data-start="26">'
-      + table([["Rule", "Wrong on 20 past emails", "Right on 10 new emails"],
-               ["Guessed by the makers: `3` or more links → spam", "`4`", "`6`"],
-               ["Learned from the data: `4` or more links → spam", "`1`", "`8`"]], rowcls=["old", "best"])
-      + '<p class="answer"><b>1.</b> The flight confirmation and 2 more real emails now reach the inbox.</p>'
-        '<p class="answer"><b>2.</b> Nobody guessed <code>4</code>: Python tried the numbers 1 to 6 and kept the one with the fewest mistakes. That is <b>machine learning</b>.</p>'
-        '<p class="answer"><b>3.</b> Trust the score on <b>new</b> emails (8 of 10), not on the emails it learned from.</p>'
-        '<p class="answer"><b>4.</b> The bank scam (2 links) still gets through: counting links alone cannot catch it.</p></div></div>')
+# 1b. The result, as a picture
+slide("The Result", "The Result: Let the Computer Pick the Number",
+      '<div class="stack">' + fig("rule_learned", "Python tries 1 to 6 links on 20 past emails; 4 links gives the fewest wrong; with the learned rule the flight confirmation reaches the inbox and the bank scam is still missed")
+      + '<div class="check"><b>Machine learning:</b> the computer picks the number from past emails, '
+        'instead of a person guessing. Mistakes on the 20 past emails fall from <b>4 to 1</b>.</div></div>')
 
 # 2. AI ML DL
 slide("Key Ideas", "AI, ML, and DL: Three Nested Ideas",
