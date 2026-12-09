@@ -354,6 +354,8 @@ ol.ex3 li { font-size: 18pt; line-height: 1.25; margin: .06in 0; }
 .figrow > .card { align-self: center; }
 pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 6px; padding: .06in .14in; margin: .04in 0 .12in; white-space: pre; }
 .card p { margin: .04in 0; }
+.task .mdtable th, .task .mdtable td { font-size: 21pt !important; padding: .09in .12in; vertical-align: middle; }
+.task .mdtable td:first-child { font-weight: bold; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -361,49 +363,105 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Problem</span></div>
   <div class="title">Session 5.1: Can I Write a Program That Counts the Cars?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_problem.png" alt="Eight of Taichung&#x27;s live traffic cameras"></div><div class="check"><b>The problem:</b> Taichung has 300+ live traffic cameras, but a camera shows a picture, not a number. Nobody can count the cars on every screen all day.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Result</span></div>
   <div class="title">The Result: About 25 Lines of Python</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_count.png" alt="The camera picture with a box around each car and Cars: 11"></div><div class="card fitbox" data-start="22"><div class="tag">WHAT YOU WILL BUILD</div><ul class="tight"><li>Opens the live camera, boxes every car, writes the count</li><li>Uses what you know: variables, <code>while</code>, <code>if</code>, <code>len()</code>, f-strings</li><li>A ready-made AI model (<b>YOLO</b>) finds the cars; your code uses its answer</li><li>The hard part is the <b>plan</b>, not the code</li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
   <div class="title">Plan First: Split the Problem into Tasks</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_tasks.png" alt="Four tasks in order, each with its package and command"></div><div class="check">Ask: what must happen, in what order, for <b>one</b> picture? Then repeat it for every picture (a video is a series of <b>frames</b>, 2 to 4 per second).</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 24</span></div>
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
-  <div class="title">Basics: A Video Is Pictures; a Picture Is Pixels</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pixels.png" alt="Frames one after another; a grid of pixels; an address (x, y) from the top-left corner"></div><div class="check">A frame from this camera: 640 x 360 pixels, each a color <b>(Blue, Green, Red)</b>. Addresses start at <code>(0, 0)</code>, top-left; <b>y grows down</b>. The code uses them: <code>frame.shape</code>, YOLO boxes, <code>putText</code> positions.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 16</span></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Task 1</span></div>
+  <div class="title">Task 1: Get the Video</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card task"><table class="mdtable"><thead><tr><th>Question</th><th>Possible answers</th><th>This project</th></tr></thead><tbody><tr><td>Where from?</td><td>a live camera (URL), a video file, the webcam</td><td>live city camera: <code>cv2.VideoCapture(URL)</code></td></tr><tr><td>Format?</td><td>MJPEG, HLS (<code>.m3u8</code>), RTSP, MP4 file</td><td>MJPEG over <code>https://</code>; OpenCV reads all four</td></tr><tr><td>Resolution?</td><td>640 x 360, 1280 x 720 (HD), 1920 x 1080</td><td><b>640 x 360</b>: more pixels = more detail, slower</td></tr><tr><td>Frames per second?</td><td>2 to 60</td><td><b>2 to 4</b>: enough to count cars</td></tr><tr><td>May we use it?</td><td>open data, own camera, private (ask first)</td><td>open government data: free</td></tr><tr><td>What can go wrong?</td><td>no internet, the stream stops</td><td>closes every ~30 s: open it again</td></tr></tbody></table></div><div class="check">A file would be <code>cv2.VideoCapture("traffic.mp4")</code>, the webcam <code>cv2.VideoCapture(0)</code>: same code after that.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Task 2</span></div>
+  <div class="title">Task 2: Find the Cars</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card task"><table class="mdtable"><thead><tr><th>Question</th><th>Possible answers</th><th>This project</th></tr></thead><tbody><tr><td>What to find?</td><td>80 kinds: people, cars, buses, scooters, ...</td><td>cars only: <code>classes=[2]</code></td></tr><tr><td>Which model?</td><td>five sizes: <code>n</code> (fastest) to <code>x</code> (most accurate)</td><td><code>yolo11n.pt</code>: 5.4 MB, fast on a laptop</td></tr><tr><td>Fast enough?</td><td>done before the next frame arrives</td><td>under <b>250 ms</b> per frame</td></tr><tr><td>Accurate enough?</td><td>misses small, far, hidden cars</td><td>fine for &quot;how busy is the road?&quot;</td></tr><tr><td>Train our own?</td><td>label thousands of photos, then train</td><td>no: use the ready-made model</td></tr></tbody></table></div><div class="check">Choosing a model is a trade-off: a bigger model sees more, but more slowly.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Task 3</span></div>
+  <div class="title">Task 3: Write a Number</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card task"><table class="mdtable"><thead><tr><th>Question</th><th>Possible answers</th><th>This project</th></tr></thead><tbody><tr><td>Which number?</td><td>frame number, car count, a status word</td><td>Step 3: frame; Exercise 1: cars</td></tr><tr><td>Where?</td><td>a pixel address (x, y)</td><td><code>(20, 60)</code>: top-left, away from the road</td></tr><tr><td>How should it look?</td><td>font, size, color (B, G, R), thickness</td><td>red <code>(0, 0, 255)</code>, size <code>2</code>, thickness <code>4</code></td></tr><tr><td>When updated?</td><td>once, or every frame</td><td>every frame, before it is shown</td></tr></tbody></table></div><div class="check">The answers become the inputs of one command: <code>cv2.putText()</code>.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Task 4</span></div>
+  <div class="title">Task 4: Show It, Again and Again</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card task"><table class="mdtable"><thead><tr><th>Question</th><th>Possible answers</th><th>This project</th></tr></thead><tbody><tr><td>Where shown?</td><td>a window, a saved file, a web page</td><td>a window: <code>cv2.imshow()</code></td></tr><tr><td>How often?</td><td>once, or every frame</td><td>every frame: <code>while True:</code></td></tr><tr><td>How to stop?</td><td>a key, a time limit</td><td>press <code>q</code>: <code>cv2.waitKey(1)</code></td></tr><tr><td>No frame arrives?</td><td>crash, or try again</td><td>open the camera again, <code>continue</code></td></tr><tr><td>Close at the end?</td><td>the camera and the window</td><td><code>camera.release()</code>, <code>cv2.destroyAllWindows()</code></td></tr></tbody></table></div><div class="check">Planning the loop first tells you which Python you need: <code>while</code>, <code>if</code>, <code>break</code>, <code>continue</code>.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Basics</span></div>
+  <div class="title">Basic 1: A Video Is Pictures, One After Another</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_video_frames.png" alt="Three frames 0.6 seconds apart"></div><div class="check">Each picture is a <b>frame</b>: this camera sends 2 to 4 a second. A program reads one frame at a time, so tasks 1 to 3 sit inside a <b>loop</b>.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Basics</span></div>
+  <div class="title">Basic 2: A Picture Is a Grid of Pixels</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pixel_grid.png" alt="A frame and a zoom into its pixels"></div><div class="check">A <b>pixel</b> is one tiny square of one color: three numbers <b>(Blue, Green, Red)</b>, 0 to 255. <code>frame.shape</code> = <code>(360, 640, 3)</code>: 360 high, 640 wide, 3 colors.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Basics</span></div>
+  <div class="title">Basic 3: Each Pixel Has an Address (x, y)</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pixel_xy.png" alt="Pixel addresses on the frame"></div><div class="check"><code>(0, 0)</code> is the <b>top-left</b> corner; <code>x</code> counts pixels from the left, <code>y</code> from the top: <b>y grows down</b>. YOLO boxes and <code>putText</code> positions are pixel addresses.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
   <div class="title">Find a Package for Each Task</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div><ol class="tight"><li>Describe the task in plain words</li><li>Search, or ask the AI Agent Chat: <i>"Which Python package can read a live video stream from a URL? Show a 5-line example."</i></li><li>Open its page on <b>PyPI</b> (pypi.org), the free online store of Python packages where <code>pip</code> downloads from: recently updated? clear examples?</li><li>Install with <code>pip</code>, then test it on one small job (the computer check)</li></ol></div><div class="card fitbox" data-start="23"><div class="tag">TODAY&#39;S TWO PACKAGES</div><ul class="tight"><li><b>OpenCV</b> (<code>cv2</code>): reads video, draws text, shows a window: tasks 1, 3, 4</li><li><b>Ultralytics YOLO</b>: an AI model already trained by others to find cars, buses, people: task 2</li><li>We use YOLO like a calculator: give it a picture, read its answer</li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Packages</span></div>
+  <div class="title">OpenCV: Read Video, Draw, Show</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_opencv.png" alt="OpenCV reads, draws, and shows pictures"></div><div class="check">OpenCV (<code>cv2</code>) does tasks 1, 3, and 4. To OpenCV, a frame is just numbers: the pixels' colors.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 24</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Packages</span></div>
+  <div class="title">YOLO: Picture In, Boxes Out</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_yolo.png" alt="YOLO takes a frame and returns boxes"></div><div class="check">YOLO does task 2. We do not teach it what a car is: others already trained it. We only read its answer.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
   <div class="title">What YOLO Gives Back for Each Car</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_one_box.png" alt="A box, a name, and a confidence"></div><div class="check">One box per car, so <b>the number of boxes is the number of cars</b>. Cameras also film people and plates: keep only the numbers, never the pictures.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Setup</span></div>
   <div class="title">Before Class: Install; In Class: Open a Live Camera</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1.25fr;"><div class="card fitbox" data-start="22"><div class="tag">INSTALL AT HOME: ANTIGRAVITY TERMINAL</div><p><b>Mac:</b></p><pre class="cmd">python3 -m pip install ultralytics pandas</pre><p><b>Windows (Command Prompt):</b></p><pre class="cmd">python -m pip install ultralytics pandas</pre><ul class="tight"><li><code>ultralytics</code> brings OpenCV (<code>cv2</code>) with it</li><li><code>yolo11n.pt</code> (5.4 MB) downloads on first use</li></ul></div><div class="card fitbox" data-start="22"><div class="tag">LIVE TAICHUNG CAMERAS (session_05_01_cameras.csv)</div><table class="mdtable"><thead><tr><th>Camera</th><th>Location</th></tr></thead><tbody><tr class="best"><td><code>C000060</code></td><td>Taiwan Blvd / Liming Rd: <b>Steps 1 to 3</b></td></tr><tr><td><code>C000026</code></td><td>Taiwan Blvd / Minquan Rd</td></tr><tr><td><code>C000027</code></td><td>Wuquan W. Rd / Wuquan Rd</td></tr><tr><td><code>C000015</code></td><td>Daya Interchange / Huanzhong Rd</td></tr></tbody></table><p>Plus <code>session_05_01_frame.jpg</code>: one saved frame, the same for everyone.</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 24</span></div>
 </section>
 
 <section class="slide">
@@ -433,7 +491,7 @@ print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quo
 OpenCV 5.1.0 | ultralytics 8.4.231 | pandas 3.1.2
 GPU: NVIDIA False | Apple True
 One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> uses the saved frame, so it works without the camera</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 24</span></div>
 </section>
 
 <section class="slide">
@@ -460,7 +518,7 @@ cv2.imshow(&quot;One frame&quot;, result.plot())
 cv2.waitKey(0)
 cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>camera.read()</code> gives <code>ok</code> and one <code>frame</code>: task 1</li><li><code>model(frame, classes=[2])[0]</code>: the cars: task 2</li><li><code>waitKey(0)</code> waits for any key</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Frame arrived: True | size: (360, 640, 3)
 A window shows the frame with a box around each car.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>model.names[2]</code> is <code>car</code>; the model knows <code>80</code> classes</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 24</span></div>
 </section>
 
 <section class="slide">
@@ -492,7 +550,7 @@ while True:
 camera.release()
 cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>while True:</code> read, find, show; <code>q</code> stops (<code>break</code>)</li><li>No frame: open the camera again (the stream closes about every 30 s)</li><li><code>[0]</code>: the result for this frame; <code>result.plot()</code> draws the boxes</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">A window opens: the live camera with a box around each car.
 Click the window, then press q to stop.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>classes=[2, 3, 5]</code>: scooters and buses get their own boxes</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 18 / 24</span></div>
 </section>
 
 <section class="slide">
@@ -529,42 +587,42 @@ while True:
 camera.release()
 cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>count = 0</code> once, before the loop</li><li><code>count = count + 1</code> for every frame</li><li><code>cv2.putText()</code> writes <code>f&quot;Frame: {count}&quot;</code>, then <code>imshow()</code> shows it</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">The same window, with Frame: 1, 2, 3, ... in red,
 going up 2 to 4 times a second.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>(0, 255, 0)</code> makes the number green</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 19 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 3</span></div>
   <div class="title">Step 3: The Seven Inputs of cv2.putText()</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1fr 1.1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_frame_number.png" alt="The frame with Frame: 15 in red"></div><div class="card fitbox" data-start="22"><table class="mdtable"><thead><tr><th>Input</th><th>In the code</th></tr></thead><tbody><tr><td>picture</td><td><code>picture</code></td></tr><tr><td>text</td><td><code>f&quot;Frame: {count}&quot;</code></td></tr><tr><td>position</td><td><code>(20, 60)</code>: left, top</td></tr><tr><td>font</td><td><code>cv2.FONT_HERSHEY_SIMPLEX</code></td></tr><tr><td>size</td><td><code>2</code></td></tr><tr><td>color</td><td><code>(0, 0, 255)</code>: <b>(Blue, Green, Red)</b> = red</td></tr><tr><td>thickness</td><td><code>4</code></td></tr></tbody></table></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 20 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Summary</span></div>
   <div class="title">From Problem to Program</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pipeline.png" alt="Read a frame, find the cars, write a number, show it, repeat"></div><div class="check"><b>Remember:</b> problem &#8594; tasks in order &#8594; a package for each task &#8594; test each tool &#8594; build one small step at a time.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 21 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 1: Guided</span></div>
   <div class="title">Exercise 1: Count the Cars</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> write the number of cars on the screen</p><p><b>Script:</b> <code>YourName_S51_cars.py</code></p><ul class="tight"><li>On the saved frame: <code>cars = len(result.boxes)</code>, then <code>putText</code> and <code>imwrite</code></li><li>Go live: in your Step 3 script, write <code>f&quot;Cars: {cars}&quot;</code> instead of the frame number</li><li>Why does the live number change when no car leaves?</li></ul></div><div class="check"><b>Check:</b> <code>Cars: 11</code> and <code>Saved: cars_count.jpg</code> for the saved frame</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 22 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 2: Applied</span></div>
   <div class="title">Exercise 2: Busy or OK?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> let the program decide: BUSY in red for 8 or more cars, OK in green otherwise</p><p><b>Script:</b> <code>YourName_S51_busy.py</code></p><ul class="tight"><li><code>traffic_status(cars)</code> returns two values: a word and a color</li><li>Test it on <code>3</code>, <code>8</code>, and <code>11</code> before using the camera</li><li>Write <code>f&quot;{status}: {cars} cars&quot;</code> in that color; then go live</li></ul></div><div class="check"><b>Check:</b> <code>3</code> OK, <code>8</code> BUSY, <code>11</code> BUSY; the saved frame shows <code>BUSY: 11 cars</code> in red</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 23 / 24</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 3: Advanced</span></div>
   <div class="title">Exercise 3: Traffic Log</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> turn the live counts into a table and summarize it</p><p><b>Script:</b> <code>YourName_S51_log.py</code></p><ul class="tight"><li>Loop for 60 seconds; one row per frame: <code>Second</code>, <code>Cars</code></li><li>Save <code>data/traffic_log.csv</code>; print frames, average, and maximum</li><li>Average cars per 10-second block; requirements in section 13</li></ul></div><div class="check"><b>Check:</b> about 100 to 250 rows; blocks <code>0</code> to <code>50</code>; your numbers are live</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 16</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 24 / 24</span></div>
 </section>
 
 <script>

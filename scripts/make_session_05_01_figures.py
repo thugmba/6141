@@ -186,67 +186,130 @@ def pipeline():
     save(fig, "pipeline")
 
 
-# 9. Basics: a video is frames, a frame is pixels, a pixel has an address (x, y)
-def pixels():
-    seq = cv2.imread(str(ROOT / "data" / "session_05_01_sequence.jpg"))
-    frames = [seq[:, i * 640:(i + 1) * 640] for i in range(3)]
-    fig, axes = plt.subplots(1, 3, figsize=(17, 5.6), gridspec_kw={"width_ratios": [1.05, 1, 1.05], "wspace": 0.16})
+# 9 to 11. Basics: a video is frames, a frame is pixels, a pixel has an address (x, y)
+seq = cv2.imread(str(ROOT / "data" / "session_05_01_sequence.jpg"))
+frames = [seq[:, i * 640:(i + 1) * 640] for i in range(3)]
+LAB = dict(fc="white", ec="none", pad=2)
 
-    # 1. a video = frames, one after another
-    ax = axes[0]; ax.set_xlim(0, 10); ax.set_ylim(0, 7.2); ax.axis("off")
+
+def video_frames():
+    fig, ax = plt.subplots(figsize=(15, 5.2))
+    ax.set_xlim(0, 15); ax.set_ylim(0, 5.2); ax.axis("off")
     for k, f in enumerate(frames):
-        x, y = 0.2 + k * 1.75, 3.9 - k * 1.25
-        ax.imshow(rgb(f), extent=(x, x + 5.6, y, y + 3.15), zorder=k + 1)
-        ax.add_patch(plt.Rectangle((x, y), 5.6, 3.15, fill=False, ec=INK, lw=1.5, zorder=k + 1))
-        ax.text(x + 5.75, y + 2.9 if k < 2 else y + 1.6, f"Frame {k + 1}", fontsize=17, weight="bold", color=BLUE, va="center", zorder=5)
-    arrow(ax, 0.6, 0.75, 8.6, 0.75, RED)
-    ax.text(4.6, 0.25, "time: about 4 frames each second", ha="center", fontsize=17, color=RED, weight="bold")
-    ax.set_title("1. A video = pictures (frames)\none after another", fontsize=20, weight="bold", color=INK)
+        x = 0.2 + k * 5.0
+        ax.imshow(rgb(f), extent=(x, x + 4.6, 1.3, 1.3 + 2.5875))
+        ax.add_patch(plt.Rectangle((x, 1.3), 4.6, 2.5875, fill=False, ec=INK, lw=1.5))
+        ax.text(x + 2.3, 4.3, f"Frame {k + 1}", ha="center", fontsize=22, weight="bold", color=BLUE)
+        ax.text(x + 2.3, 0.95, f"time: {k * 0.6:.1f} seconds", ha="center", fontsize=17, color=MUTED)
+    arrow(ax, 0.3, 0.35, 14.7, 0.35, RED)
+    ax.text(7.5, 4.95, "the white car moves a little from frame to frame", ha="center", fontsize=19, color=RED, weight="bold")
+    save(fig, "video_frames")
 
-    # 2. a frame = a grid of pixels, each one color (zoom into the orange shop sign)
-    ax = axes[1]; ax.axis("off")
+
+def pixel_grid():
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.4), gridspec_kw={"width_ratios": [1.15, 1], "wspace": 0.08})
     x0, y0, w, h = 118, 8, 14, 9
+    ax = axes[0]
+    ax.imshow(rgb(frames[2]), extent=(0, 640, 360, 0)); ax.axis("off")
+    ax.add_patch(plt.Rectangle((x0 - 4, y0 - 4), w + 8, h + 8, fill=False, ec=BLUE, lw=4))
+    ax.annotate("zoom in", xy=(x0 + w + 6, y0 + 10), xytext=(300, 150), fontsize=20, weight="bold", color=BLUE,
+                arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=3, mutation_scale=24), bbox=LAB)
+    ax.set_title("one frame: 640 x 360 = 230,400 pixels", fontsize=20, weight="bold", color=INK)
+    ax = axes[1]
     crop = frames[2][y0:y0 + h, x0:x0 + w]
     ax.imshow(rgb(crop), interpolation="nearest", extent=(0, w, h, 0))
     for i in range(w + 1):
-        ax.plot([i, i], [0, h], color="white", lw=1.2)
+        ax.plot([i, i], [0, h], color="white", lw=1.3)
     for j in range(h + 1):
-        ax.plot([0, w], [j, j], color="white", lw=1.2)
+        ax.plot([0, w], [j, j], color="white", lw=1.3)
     px, py = 3, 2
     ax.add_patch(plt.Rectangle((px, py), 1, 1, fill=False, ec=BLUE, lw=4))
     b, g, r = [int(v) for v in crop[py, px]]
-    ax.set_xlim(-0.3, w + 0.3); ax.set_ylim(h + 5.3, -0.3)
-    thumb = rgb(frames[2])
-    ax.imshow(thumb, extent=(0, 6.4, h + 5.1, h + 1.5))
-    sx, sy = 6.4 / 640, 3.6 / 360
-    ax.add_patch(plt.Rectangle((x0 * sx - 0.2, h + 1.5 + y0 * sy - 0.05), 0.55, 0.45, fill=False, ec=RED, lw=3.5, zorder=6, clip_on=False))
-    ax.text(6.9, h + 2.2, "zoomed from the\nred square", fontsize=16, color=RED, va="center", linespacing=1.2)
-    ax.text(6.9, h + 4.2, f"blue pixel: (B, G, R)\n= ({b}, {g}, {r})", fontsize=16, color=BLUE, weight="bold", va="center", linespacing=1.2)
-    ax.set_title("2. A frame = a grid of pixels\neach pixel is one color", fontsize=20, weight="bold", color=INK)
+    ax.set_xlim(-0.2, w + 0.2); ax.set_ylim(h + 2.6, -0.2); ax.axis("off")
+    ax.text(w / 2, h + 0.5, f"one pixel = one color: (Blue, Green, Red) = ({b}, {g}, {r})", ha="center", va="top",
+            fontsize=18, color=BLUE, weight="bold")
+    ax.set_title(f"zoomed: {w} x {h} pixels of the shop sign", fontsize=20, weight="bold", color=INK)
+    save(fig, "pixel_grid")
 
-    # 3. each pixel has an address (x, y), counted from the top-left corner
-    ax = axes[2]
+
+def pixel_xy():
+    fig, ax = plt.subplots(figsize=(13, 7.6))
     ax.imshow(rgb(frame), extent=(0, 640, 360, 0))
     ax.set_xlim(0, 640); ax.set_ylim(360, 0)
     ax.xaxis.tick_top(); ax.set_xticks([0, 160, 320, 480, 640]); ax.set_yticks([0, 90, 180, 270, 360])
-    ax.tick_params(labelsize=14)
+    ax.tick_params(labelsize=21)
+    ax.set_xlabel("x: pixels from the left edge", fontsize=24, weight="bold", color=RED, labelpad=12); ax.xaxis.set_label_position("top")
+    ax.set_ylabel("y: pixels from the top edge", fontsize=24, weight="bold", color=RED, labelpad=10)
     ax.add_patch(plt.Rectangle((188, 113), 86, 59, fill=False, ec=BLUE, lw=3))
-    lab = dict(fc="white", ec="none", pad=2)
-    ax.plot([188, 274], [113, 172], "o", color=BLUE, ms=8, ls="none")
-    ax.text(196, 100, "(188, 113)", fontsize=16, weight="bold", color=BLUE, va="center", bbox=lab)
-    ax.text(282, 190, "(274, 172)", fontsize=16, weight="bold", color=BLUE, va="center", bbox=lab)
-    ax.plot(20, 60, "o", color=RED, ms=9)
-    ax.text(30, 42, "(20, 60)", fontsize=16, weight="bold", color=RED, va="center", bbox=lab)
-    ax.annotate("", xy=(200, 330), xytext=(15, 330), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3, mutation_scale=22))
-    ax.text(210, 330, "x grows to the right", color=RED, fontsize=15, weight="bold", va="center", bbox=lab)
-    ax.annotate("", xy=(618, 300), xytext=(618, 110), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3, mutation_scale=22))
-    ax.text(600, 205, "y grows\ndown", color=RED, fontsize=15, weight="bold", ha="right", va="center", bbox=lab)
-    ax.set_title("3. Each pixel has an address (x, y)\n(0, 0) is the top-left corner", fontsize=20, weight="bold", color=INK, pad=30)
-    save(fig, "pixels")
+    ax.plot([188, 274], [113, 172], "o", color=BLUE, ms=10, ls="none")
+    ax.text(196, 96, "(188, 113): box top-left", fontsize=24, weight="bold", color=BLUE, va="center", bbox=LAB)
+    ax.text(282, 192, "(274, 172): box bottom-right", fontsize=24, weight="bold", color=BLUE, va="center", bbox=LAB)
+    ax.plot(20, 60, "o", color=RED, ms=11)
+    ax.text(30, 42, "(20, 60): where putText writes", fontsize=24, weight="bold", color=RED, va="center", bbox=LAB)
+    ax.plot(0, 0, "o", color=RED, ms=14, clip_on=False)
+    ax.annotate("", xy=(220, 335), xytext=(15, 335), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3.5, mutation_scale=26))
+    ax.text(230, 333, "x grows to the right", color=RED, fontsize=24, weight="bold", va="center", bbox=LAB)
+    ax.annotate("", xy=(618, 320), xytext=(618, 120), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3.5, mutation_scale=26))
+    ax.text(600, 220, "y grows\ndown", color=RED, fontsize=24, weight="bold", ha="right", va="center", bbox=LAB)
+    save(fig, "pixel_xy")
+
+
+# 12. OpenCV: the toolbox for video and pictures
+def opencv_tools():
+    _, large = count([2])
+    raw = rgb(cv2.resize(frame, (320, 180)))
+    txt = rgb(cv2.resize(label(big.copy(), "Frame: 15"), (320, 180)))
+    fig, ax = plt.subplots(figsize=(16, 5.3))
+    ax.set_xlim(0, 16); ax.set_ylim(0, 5.3); ax.axis("off")
+    box(ax, 0.1, 2.3, 2.6, 1.9, "camera URL\nvideo file\nwebcam", "#F8FAFC", MUTED, size=22)
+    arrow(ax, 2.75, 3.25, 3.7, 3.25)
+    ax.text(3.22, 4.7, "cv2.VideoCapture()\ncamera.read()", ha="center", fontsize=19, family="DejaVu Sans Mono", color=BLUE, weight="bold")
+    ax.imshow(raw, extent=(3.8, 7.0, 2.35, 4.15))
+    ax.text(5.4, 1.85, "a frame (numbers)", ha="center", fontsize=20)
+    arrow(ax, 7.05, 3.25, 8.1, 3.25)
+    ax.text(7.6, 4.7, "cv2.putText()", ha="center", fontsize=19, family="DejaVu Sans Mono", color=BLUE, weight="bold")
+    ax.imshow(txt, extent=(8.15, 11.35, 2.35, 4.15))
+    ax.text(9.75, 1.85, "text drawn on it", ha="center", fontsize=20)
+    arrow(ax, 11.4, 3.25, 12.4, 3.25)
+    ax.text(11.9, 4.7, "cv2.imshow()", ha="center", fontsize=19, family="DejaVu Sans Mono", color=BLUE, weight="bold")
+    ax.add_patch(plt.Rectangle((12.45, 2.15), 3.45, 2.45, fc="#E2E8F0", ec=INK, lw=1.5, zorder=0.5))
+    ax.text(12.6, 4.38, "Taichung traffic camera", fontsize=14, va="center")
+    ax.imshow(txt, extent=(12.55, 15.8, 2.25, 4.13), zorder=1)
+    ax.text(14.17, 1.85, "a window on screen", ha="center", fontsize=20)
+    box(ax, 2.2, 0.15, 11.6, 1.0, "also:  cv2.imread(\"photo.jpg\") reads a picture file;  cv2.imwrite(\"out.jpg\", picture) saves one",
+        "#FEF3C7", AMBER, size=20)
+    save(fig, "opencv")
+
+
+# 13. YOLO: picture in, list of boxes out
+def yolo_tool():
+    small, large = count([2])
+    raw = rgb(cv2.resize(frame, (320, 180)))
+    out = rgb(cv2.resize(large.plot(line_width=3, font_size=26), (640, 360)))
+    order = small.boxes.conf.argsort(descending=True)[:3]
+    fig, ax = plt.subplots(figsize=(16.5, 5.2))
+    ax.set_xlim(0, 16.5); ax.set_ylim(0, 5.2); ax.axis("off")
+    ax.imshow(raw, extent=(0.1, 3.5, 2.3, 4.2125))
+    ax.text(1.8, 1.9, "in: one frame", ha="center", fontsize=22)
+    arrow(ax, 3.55, 3.25, 4.4, 3.25)
+    box(ax, 4.45, 2.5, 3.1, 1.6, "YOLO model\nyolo11n.pt", "#EFF6FF", BLUE, size=25, weight="bold")
+    ax.text(6.0, 2.35, "already trained by others\non many labeled photos;\nknows 80 kinds of objects", ha="center", va="top", fontsize=19, color=MUTED, linespacing=1.25)
+    arrow(ax, 7.6, 3.25, 8.45, 3.25)
+    ax.imshow(out, extent=(8.5, 12.1, 2.25, 4.275))
+    ax.text(10.3, 1.9, "out: the boxes", ha="center", fontsize=22)
+    lines = [f"car {float(small.boxes.conf[i]):.2f} at {tuple(int(v) for v in small.boxes.xyxy[i][:2].tolist())}" for i in order]
+    box(ax, 12.3, 1.6, 4.1, 3.3, "", "#F8FAFC", MUTED)
+    ax.text(12.5, 4.6, f"{len(small.boxes)} answers, e.g.:", fontsize=20, weight="bold", color=RED, va="center")
+    for k, t in enumerate(lines):
+        ax.text(12.45, 4.0 - k * 0.6, t, fontsize=17, family="DejaVu Sans Mono", va="center")
+    ax.text(12.5, 2.2, "...", fontsize=22, va="center")
+    box(ax, 2.2, 0.1, 11.6, 0.85, "model(frame, classes=[2]): ask for cars only (class 2 = car)", "#FEF3C7", AMBER, size=20)
+    save(fig, "yolo")
 
 
 if __name__ == "__main__":
-    for old in ["scooters", "confidence"]:
+    for old in ["scooters", "confidence", "pixels"]:
         (OUT / f"session_05_01_fig_{old}.png").unlink(missing_ok=True)
-    problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline(); pixels()
+    problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline()
+    video_frames(); pixel_grid(); pixel_xy(); opencv_tools(); yolo_tool()
     print("Wrote", len(list(OUT.glob("session_05_01_fig_*.png"))), "figures to assets/")

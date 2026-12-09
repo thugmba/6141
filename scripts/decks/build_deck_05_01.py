@@ -40,6 +40,8 @@ EXTRA = """
 .figrow > .card { align-self: center; }
 pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 6px; padding: .06in .14in; margin: .04in 0 .12in; white-space: pre; }
 .card p { margin: .04in 0; }
+.task .mdtable th, .task .mdtable td { font-size: 21pt !important; padding: .09in .12in; vertical-align: middle; }
+.task .mdtable td:first-child { font-weight: bold; white-space: nowrap; }
 """
 md = (ROOT / "6141.md").read_text()
 sec = md[md.index('<a id="session-05-01"></a>'):]
@@ -124,10 +126,40 @@ slide("Plan", "Plan First: Split the Problem into Tasks",
       + '<div class="check">Ask: what must happen, in what order, for <b>one</b> picture? Then repeat it for every picture '
         '(a video is a series of <b>frames</b>, 2 to 4 per second).</div></div>')
 
-slide("Plan", "Basics: A Video Is Pictures; a Picture Is Pixels",
-      '<div class="stack">' + fig("pixels", "Frames one after another; a grid of pixels; an address (x, y) from the top-left corner")
-      + '<div class="check">A frame from this camera: 640 x 360 pixels, each a color <b>(Blue, Green, Red)</b>. '
-        'Addresses start at <code>(0, 0)</code>, top-left; <b>y grows down</b>. The code uses them: <code>frame.shape</code>, YOLO boxes, <code>putText</code> positions.</div></div>')
+slide("Task 1", "Task 1: Get the Video",
+      '<div class="stack"><div class="card task">'
+      + table([['Question', 'Possible answers', 'This project'], ['Where from?', 'a live camera (URL), a video file, the webcam', 'live city camera: `cv2.VideoCapture(URL)`'], ['Format?', 'MJPEG, HLS (`.m3u8`), RTSP, MP4 file', 'MJPEG over `https://`; OpenCV reads all four'], ['Resolution?', '640 x 360, 1280 x 720 (HD), 1920 x 1080', '**640 x 360**: more pixels = more detail, slower'], ['Frames per second?', '2 to 60', '**2 to 4**: enough to count cars'], ['May we use it?', 'open data, own camera, private (ask first)', 'open government data: free'], ['What can go wrong?', 'no internet, the stream stops', 'closes every ~30 s: open it again']])
+      + '</div><div class="check">A file would be <code>cv2.VideoCapture("traffic.mp4")</code>, the webcam <code>cv2.VideoCapture(0)</code>: same code after that.</div></div>')
+
+slide("Task 2", "Task 2: Find the Cars",
+      '<div class="stack"><div class="card task">'
+      + table([['Question', 'Possible answers', 'This project'], ['What to find?', '80 kinds: people, cars, buses, scooters, ...', 'cars only: `classes=[2]`'], ['Which model?', 'five sizes: `n` (fastest) to `x` (most accurate)', '`yolo11n.pt`: 5.4 MB, fast on a laptop'], ['Fast enough?', 'done before the next frame arrives', 'under **250 ms** per frame'], ['Accurate enough?', 'misses small, far, hidden cars', 'fine for "how busy is the road?"'], ['Train our own?', 'label thousands of photos, then train', 'no: use the ready-made model']])
+      + '</div><div class="check">Choosing a model is a trade-off: a bigger model sees more, but more slowly.</div></div>')
+
+slide("Task 3", "Task 3: Write a Number",
+      '<div class="stack"><div class="card task">'
+      + table([['Question', 'Possible answers', 'This project'], ['Which number?', 'frame number, car count, a status word', 'Step 3: frame; Exercise 1: cars'], ['Where?', 'a pixel address (x, y)', '`(20, 60)`: top-left, away from the road'], ['How should it look?', 'font, size, color (B, G, R), thickness', 'red `(0, 0, 255)`, size `2`, thickness `4`'], ['When updated?', 'once, or every frame', 'every frame, before it is shown']])
+      + '</div><div class="check">The answers become the inputs of one command: <code>cv2.putText()</code>.</div></div>')
+
+slide("Task 4", "Task 4: Show It, Again and Again",
+      '<div class="stack"><div class="card task">'
+      + table([['Question', 'Possible answers', 'This project'], ['Where shown?', 'a window, a saved file, a web page', 'a window: `cv2.imshow()`'], ['How often?', 'once, or every frame', 'every frame: `while True:`'], ['How to stop?', 'a key, a time limit', 'press `q`: `cv2.waitKey(1)`'], ['No frame arrives?', 'crash, or try again', 'open the camera again, `continue`'], ['Close at the end?', 'the camera and the window', '`camera.release()`, `cv2.destroyAllWindows()`']])
+      + '</div><div class="check">Planning the loop first tells you which Python you need: <code>while</code>, <code>if</code>, <code>break</code>, <code>continue</code>.</div></div>')
+
+slide("Basics", "Basic 1: A Video Is Pictures, One After Another",
+      '<div class="stack">' + fig("video_frames", "Three frames 0.6 seconds apart")
+      + '<div class="check">Each picture is a <b>frame</b>: this camera sends 2 to 4 a second. '
+        'A program reads one frame at a time, so tasks 1 to 3 sit inside a <b>loop</b>.</div></div>')
+
+slide("Basics", "Basic 2: A Picture Is a Grid of Pixels",
+      '<div class="stack">' + fig("pixel_grid", "A frame and a zoom into its pixels")
+      + '<div class="check">A <b>pixel</b> is one tiny square of one color: three numbers <b>(Blue, Green, Red)</b>, 0 to 255. '
+        '<code>frame.shape</code> = <code>(360, 640, 3)</code>: 360 high, 640 wide, 3 colors.</div></div>')
+
+slide("Basics", "Basic 3: Each Pixel Has an Address (x, y)",
+      '<div class="stack">' + fig("pixel_xy", "Pixel addresses on the frame")
+      + '<div class="check"><code>(0, 0)</code> is the <b>top-left</b> corner; <code>x</code> counts pixels from the left, '
+        '<code>y</code> from the top: <b>y grows down</b>. YOLO boxes and <code>putText</code> positions are pixel addresses.</div></div>')
 
 slide("Plan", "Find a Package for Each Task",
       '<div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div>'
@@ -140,6 +172,14 @@ slide("Plan", "Find a Package for Each Task",
             "**Ultralytics YOLO**: an AI model already trained by others to find cars, buses, people: task 2",
             "We use YOLO like a calculator: give it a picture, read its answer"])
       + "</div></div>")
+
+slide("Packages", "OpenCV: Read Video, Draw, Show",
+      '<div class="stack">' + fig("opencv", "OpenCV reads, draws, and shows pictures")
+      + '<div class="check">OpenCV (<code>cv2</code>) does tasks 1, 3, and 4. To OpenCV, a frame is just numbers: the pixels\' colors.</div></div>')
+
+slide("Packages", "YOLO: Picture In, Boxes Out",
+      '<div class="stack">' + fig("yolo", "YOLO takes a frame and returns boxes")
+      + '<div class="check">YOLO does task 2. We do not teach it what a car is: others already trained it. We only read its answer.</div></div>')
 
 slide("Plan", "What YOLO Gives Back for Each Car",
       '<div class="stack">' + fig("one_box", "A box, a name, and a confidence")
