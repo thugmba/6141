@@ -142,9 +142,9 @@ slide("Plan", "What YOLO Gives Back for Each Car",
         'Cameras also film people and plates: keep only the numbers, never the pictures.</div></div>')
 
 slide("Setup", "Before Class: Install; In Class: Open a Live Camera",
-      '<div class="grid2" style="grid-template-columns: 1fr 1.25fr;"><div class="card fitbox" data-start="22"><div class="tag">INSTALL AT HOME (LARGE DOWNLOAD)</div>'
-      + '<p><b>Mac:</b></p><pre class="cmd">source .venv/bin/activate\npython -m pip install ultralytics pandas</pre>'
-        '<p><b>Windows (Command Prompt):</b></p><pre class="cmd">.venv\\Scripts\\activate\npython -m pip install ultralytics pandas</pre>'
+      '<div class="grid2" style="grid-template-columns: 1fr 1.25fr;"><div class="card fitbox" data-start="22"><div class="tag">INSTALL AT HOME: ANTIGRAVITY TERMINAL</div>'
+      + '<p><b>Mac:</b></p><pre class="cmd">python3 -m pip install ultralytics pandas</pre>'
+        '<p><b>Windows (Command Prompt):</b></p><pre class="cmd">python -m pip install ultralytics pandas</pre>'
       + ul(["`ultralytics` brings OpenCV (`cv2`) with it", "`yolo11n.pt` (5.4 MB) downloads on first use"])
       + '</div><div class="card fitbox" data-start="22"><div class="tag">LIVE TAICHUNG CAMERAS (session_05_01_cameras.csv)</div>'
       + table([["Camera", "Location"], ["`C000060`", "Taiwan Blvd / Liming Rd: **Steps 1 to 3**"], ["`C000026`", "Taiwan Blvd / Minquan Rd"],
