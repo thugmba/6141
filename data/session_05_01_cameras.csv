@@ -1,0 +1,5 @@
+Camera_ID,Location,Stream_URL,Camera_Page
+C000060,Taiwan Blvd / Liming Rd (traffic to Wenxin Rd),https://tcnvr5.taichung.gov.tw/dc887d45,https://motoretag.taichung.gov.tw/ATIS_TCC/Device/Showcctv?id=C000060
+C000026,Taiwan Blvd / Minquan Rd (traffic to Taichung Station),https://tcnvr6.taichung.gov.tw/5215b60d,https://motoretag.taichung.gov.tw/ATIS_TCC/Device/Showcctv?id=C000026
+C000027,Wuquan W. Rd / Wuquan Rd (traffic to Nantun Interchange),https://tcnvr6.taichung.gov.tw/b067bfb8,https://motoretag.taichung.gov.tw/ATIS_TCC/Device/Showcctv?id=C000027
+C000015,Daya Interchange / Huanzhong Rd (traffic to Daya Interchange),https://tcnvr3.taichung.gov.tw/4ab193de,https://motoretag.taichung.gov.tw/ATIS_TCC/Device/Showcctv?id=C000015

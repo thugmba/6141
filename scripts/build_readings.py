@@ -16,7 +16,7 @@ OUT = ROOT / "handouts"
 
 FRONT = r'''---
 title: "{title}"
-subtitle: "Course 6141: Business Analytics & AI Application | Reading for Week {week}"
+subtitle: "Course 6141: Business Analytics & AI Application | Reading for {week}"
 format:
   pdf:
     # dollar amounts such as "NT$500 to NT$600" must not become LaTeX math
@@ -63,7 +63,8 @@ def sessions(text):
 
 
 def convert(module, session, title, body):
-    week = re.search(r"Week (\d+)", body).group(1)
+    found = re.search(r"Week (\d+)", body)
+    week = f"Week {found.group(1)}" if found else "an Additional Session"
     out = [FRONT.format(title=f"Session {module}.{session}: {title}", week=week)]
     in_code = False
     for line in body.splitlines():

@@ -10,7 +10,8 @@ const files = fs.readdirSync(directory)
   .filter((file) => /^session_\d{2}_\d{2}_lecture\.pdf$/.test(file))
   .sort();
 
-if (files.length !== 16) throw new Error(`Expected 16 lecture PDFs, found ${files.length}.`);
+const sessionCount = (fs.readFileSync(path.join(root, '6141.md'), 'utf8').match(/^### Session \d\.\d:/gm) || []).length;
+if (files.length !== sessionCount) throw new Error(`Expected ${sessionCount} lecture PDFs (one per session in 6141.md), found ${files.length}.`);
 
 for (const file of files) {
   const pdf = path.join(directory, file);
