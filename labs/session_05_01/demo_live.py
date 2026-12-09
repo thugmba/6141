@@ -1,5 +1,19 @@
 # Session 5.1 opening demo (instructor only): YOLO looks at a live camera.
 #
+# Before class (once, about 10 to 15 minutes):
+#   1. Python: in the Terminal, run  python3 --version  (Windows: python --version).
+#      If no version appears (on Windows the Microsoft Store may open), install
+#      Python from python.org first.
+#   2. This file: github.com/thugmba/6141 -> labs/session_05_01/demo_live.py ->
+#      the "Download raw file" button (top right). Keep it in one folder, for
+#      example Downloads.
+#   3. The campus camera's address: it is not in this file or anywhere in the
+#      repository. Bring it to the classroom computer yourself (a private note or
+#      an email to yourself); the program asks for it on the first run.
+#   4. Install, run, and click every button once (see Setup and Run below), so the
+#      model files are already downloaded on the day of the class.
+# On the day of the class: only "Run" below.
+#
 # Setup (once, in the Terminal):
 #   Mac:      python3 -m pip install ultralytics
 #   Windows:  python -m pip install ultralytics
@@ -13,9 +27,14 @@
 #     program then prints this command in the Terminal; run it once and start again:
 #   python -m pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128
 #
-# Run:
-#   Mac:      python3 demo_live.py
-#   Windows:  python demo_live.py
+# Run: first go to the folder with this file, then start it.
+#   Mac:
+#     cd ~/Downloads
+#     python3 demo_live.py
+#   Windows (Command Prompt):
+#     cd %USERPROFILE%\Downloads
+#     python demo_live.py
+#   ("No such file" means the Terminal is in another folder: check the cd line.)
 # The first run takes longer: the model files download (three of about 6 MB, one of
 # 110 MB), and the program asks for the campus camera's address (see below).
 #
@@ -27,7 +46,8 @@
 #            Segment = the exact shape of each object, pixel by pixel
 #            Pose    = the body joints and skeleton of each person
 #            Small vs Big = the small model (yolo11n, 6 MB) and the big one (yolo11x, 110 MB)
-#                      side by side: the big AI finds more far-away objects but is slower
+#                      side by side: the big AI is slower; it often finds more far-away
+#                      objects, while the small AI sometimes adds unsure (wrong) boxes
 #   Find:    People, Cars, Motorcycles, or All (all 80 kinds; Pose finds people only)
 #   Challenge (or the c key): Human vs AI
 #            1st click: the video freezes; the class has 5 seconds to count (People, Cars,
@@ -45,7 +65,7 @@
 # keeps reading frames into a buffer, and the main loop shows them at the
 # camera's own frame rate.
 
-# 1. Input: the cameras, the choices, and the three YOLO models
+# 1. Input: the cameras, the choices, and the YOLO models
 import os, shutil, time, threading, urllib.request, certifi
 from pathlib import Path
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = f"ca_file;{certifi.where()}"
