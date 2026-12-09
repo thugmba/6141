@@ -11,6 +11,12 @@
 #            Segment = the exact shape of each object, pixel by pixel
 #            Pose    = the body joints and skeleton of each person
 #   Find:    People, Cars, Motorcycles, or All (all 80 kinds; Pose finds people only)
+#   Challenge (or the c key): Human vs AI
+#            1st click: the video freezes; the class has 5 seconds to count (People, Cars,
+#                       Motorcycles, or for All: people and cars), shown by a countdown
+#            2nd click: the AI counts the same frozen picture; each object gets a number,
+#                       and the AI's time is shown next to the class's 5 seconds
+#            3rd click: back to the live video
 # Press q to stop.
 #
 # The campus camera's address is not stored in this file (the repository is public).
@@ -55,6 +61,7 @@ TARGETS = [  # button label, YOLO class numbers (None = all 80 kinds)
     ("Motorcycles", [3]),
     ("All", None),
 ]
+COUNT_SECONDS = 5  # the class's time in the Human vs AI challenge
 W, H, BAR = 1280, 720, 120  # video size and the height of the button bar (two rows)
 TITLE = "What does the AI see?"
 MAX_BUFFER = 40  # if more frames wait than this, skip the oldest ones
@@ -70,6 +77,11 @@ def load_model(file):
 
 
 models = [load_model(file) for _, file in VIEWS]
+model_names = models[0].names
+for m in models:  # warm up once, so the first answer in class is as fast as the rest
+    for _, _, _, size in CAMERAS:
+        m(np.zeros((360, 640, 3), np.uint8), imgsz=size, verbose=False)
+PLURAL = {"person": "people", "car": "cars", "motorcycle": "motorcycles"}
 VIVID = [(255, 0, 255), (0, 200, 255), (0, 255, 0), (255, 128, 0), (0, 0, 255),
          (255, 255, 0), (128, 0, 255), (0, 255, 255), (255, 0, 128), (0, 128, 255)]  # BGR
 
@@ -89,7 +101,8 @@ def draw_shapes(frame, result, names):
         x, y = int(result.boxes.xyxy[k][0]), int(result.boxes.xyxy[k][1])
         cv2.putText(picture, names[c], (x, max(30, y - 8)), cv2.FONT_HERSHEY_SIMPLEX, w / 1100, (255, 255, 255), max(2, w // 500))
     return picture
-state = {"camera": 0, "view": 0, "target": 3, "ai": False, "switch": True}
+state = {"camera": 0, "view": 0, "target": 3, "ai": False, "switch": True,
+         "challenge": None, "frozen": None, "started": 0, "answer": None}
 
 
 def read_frames(url, buffer, stop):
@@ -109,7 +122,8 @@ def read_frames(url, buffer, stop):
 def make_buttons():
     """Button rectangles (x1, y1, x2, y2) in two rows under the video, sized to their labels."""
     buttons, labels = [], []
-    rows = [[("Camera", "camera", [c[0] for c in CAMERAS]), ("", "ai", ["AI: OFF"])],
+    rows = [[("Camera", "camera", [c[0] for c in CAMERAS]), ("", "ai", ["AI: OFF"]),
+             ("", "challenge", ["Back to live"])],
             [("View", "view", [v[0] for v in VIEWS]), ("Find", "target", [t[0] for t in TARGETS])]]
     for r, groups in enumerate(rows):
         x, y1 = 10, H + 8 + r * 56
@@ -138,6 +152,8 @@ def on_mouse(event, x, y, flags, param):
                 state["camera"], state["switch"] = i, True
             elif kind == "ai":
                 state["ai"] = not state["ai"]
+            elif kind == "challenge":
+                next_challenge_step()
             else:  # a view or an object: choosing one also turns the AI on
                 state[kind], state["ai"] = i, True
 
@@ -152,6 +168,10 @@ def draw_bar(canvas):
             on = state["ai"]
             name = "AI: ON" if on else "AI: OFF"
             color = (0, 160, 0) if on else (90, 90, 90)
+        elif kind == "challenge":
+            on = state["challenge"] is not None
+            name = {None: "Challenge", "count": "Show the AI", "reveal": "Back to live"}[state["challenge"]]
+            color = (0, 120, 230) if on else (0, 90, 170)
         elif kind == "target" and pose:  # Pose finds people only
             on = TARGETS[i][0] == "People"
             color = (200, 120, 0) if on else (60, 60, 60)
@@ -165,6 +185,75 @@ def draw_bar(canvas):
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
 
 
+# Human vs AI: which objects the class counts for each Find button
+CHALLENGE = {"People": ("people", [0]), "Cars": ("cars", [2]), "Motorcycles": ("motorcycles", [3]),
+             "All": ("people and cars", [0, 2])}
+
+
+def next_challenge_step():
+    """Challenge -> count (freeze, countdown) -> reveal (the AI's answer) -> back to live."""
+    if state["challenge"] is None and state["frozen"] is not None:
+        state["challenge"], state["started"] = "count", time.time()
+    elif state["challenge"] == "count":
+        what, classes = CHALLENGE[TARGETS[state["target"]][0]]
+        imgsz = CAMERAS[state["camera"]][3]
+        start = time.time()
+        result = models[0](state["frozen"], classes=classes, imgsz=imgsz, verbose=False)[0]
+        state["answer"] = (result, (time.time() - start) * 1000)
+        state["challenge"] = "reveal"
+    else:
+        state["challenge"] = None
+        buffer.clear()  # skip the frames that piled up meanwhile: back to live at once
+
+
+def banner(picture, text, color=(255, 255, 255), bottom=False):
+    """A dark strip with text, at the top of the picture (or at the bottom)."""
+    y = H - 70 if bottom else 0
+    cv2.rectangle(picture, (0, y), (W, y + 70), (0, 0, 0), -1)
+    cv2.putText(picture, text, (15, y + 48), cv2.FONT_HERSHEY_SIMPLEX, 1.2, color, 3)
+
+
+def draw_challenge():
+    """The frozen picture with a countdown, or with the AI's numbered answer."""
+    frame = state["frozen"]
+    what, _ = CHALLENGE[TARGETS[state["target"]][0]]
+    if state["challenge"] == "count":
+        picture = cv2.resize(frame, (W, H))
+        left = COUNT_SECONDS - (time.time() - state["started"])
+        if left > 0:
+            banner(picture, f"Human vs AI: how many {what}? You have {COUNT_SECONDS} seconds!", (0, 220, 255))
+            number = str(int(left) + 1)
+            (tw, th), _ = cv2.getTextSize(number, cv2.FONT_HERSHEY_SIMPLEX, 8, 20)
+            cv2.putText(picture, number, (W - tw - 40, th + 110), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 30)
+            cv2.putText(picture, number, (W - tw - 40, th + 110), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 220, 255), 20)
+        else:
+            banner(picture, f"Time is up! How many {what} did you count?", (0, 220, 255))
+            banner(picture, "Click 'Show the AI' (or press c)", bottom=True)
+        return picture
+    result, ms = state["answer"]
+    picture = frame.copy()
+    h, w = frame.shape[:2]
+    scale = w / W  # draw at the frame's own size so the numbers stay sharp after resizing
+    found = Counter()
+    for k, (box, c) in enumerate(zip(result.boxes.xyxy.tolist(), result.boxes.cls.int().tolist())):
+        x1, y1, x2, y2 = map(int, box)
+        color = (0, 220, 255) if c == 0 else (255, 160, 0) if c == 2 else (255, 0, 255)
+        cv2.rectangle(picture, (x1, y1), (x2, y2), color, max(2, int(3 * scale)))
+        found[model_names[c]] += 1
+        tag = str(found[model_names[c]])
+        size = 0.9 * scale
+        (tw, th), _ = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, size, max(2, int(2 * scale)))
+        cv2.rectangle(picture, (x1, y1 - th - int(10 * scale)), (x1 + tw + int(10 * scale), y1), color, -1)
+        cv2.putText(picture, tag, (x1 + int(5 * scale), y1 - int(5 * scale)), cv2.FONT_HERSHEY_SIMPLEX, size, (0, 0, 0),
+                    max(2, int(2 * scale)))
+    picture = cv2.resize(picture, (W, H))
+    counts = ", ".join(f"{n} {k if n == 1 else PLURAL.get(k, k + 's')}" for k, n in found.most_common())
+    banner(picture, f"AI: {counts or 'no ' + what}  in {ms:.0f} ms", (0, 255, 0))
+    banner(picture, f"You: {COUNT_SECONDS} seconds = {COUNT_SECONDS * 1000} ms.  The AI was "
+                    f"{COUNT_SECONDS * 1000 / max(ms, 1):,.0f} times faster.", (0, 220, 255), bottom=True)
+    return picture
+
+
 canvas = np.zeros((H + BAR, W, 3), np.uint8)
 cv2.namedWindow(TITLE)
 cv2.setMouseCallback(TITLE, on_mouse)
@@ -174,6 +263,7 @@ readers = []
 while True:
     if state["switch"]:  # start (or change) the camera
         state["switch"] = False
+        state["challenge"], state["frozen"] = None, None
         for stop, _ in readers:
             stop.set()
         name, url, fps, imgsz = CAMERAS[state["camera"]]
@@ -186,10 +276,14 @@ while True:
         cv2.putText(canvas, f"Connecting to {name}...", (360, 370),
                     cv2.FONT_HERSHEY_SIMPLEX, 1.3, (255, 255, 255), 3)
 
-    if not playing and len(buffer) >= max(2, fps // 2):  # about 0.5 s collected
+    if state["challenge"]:  # Human vs AI: the video stays frozen
+        canvas[:H] = draw_challenge()
+        next_time = time.time()
+    elif not playing and len(buffer) >= max(2, fps // 2):  # about 0.5 s collected
         playing, next_time = True, time.time()
-    if playing and buffer and time.time() >= next_time:
+    if playing and not state["challenge"] and buffer and time.time() >= next_time:
         frame = buffer.popleft()
+        state["frozen"] = frame
         next_time += 1 / fps
         if time.time() - next_time > 0.5:  # fell far behind: restart the clock
             next_time = time.time()
@@ -220,6 +314,8 @@ while True:
     key = cv2.waitKey(5)
     if key == ord("a"):
         state["ai"] = not state["ai"]
+    elif key == ord("c"):
+        next_challenge_step()
     elif key == ord("q"):
         break
 
