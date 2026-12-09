@@ -359,93 +359,91 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
 <body>
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Problem</span></div>
-  <div class="title">Session 5.1: Can a Computer Count the Cars for Us?</div><div class="rule"></div>
+  <div class="title">Session 5.1: Can I Write a Program That Counts the Cars?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_problem.png" alt="Eight of Taichung&#x27;s live traffic cameras"></div><div class="check"><b>The problem:</b> Taichung has 300+ live traffic cameras, but a camera shows a picture, not a number. Nobody can count the cars on every screen all day.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Result</span></div>
-  <div class="title">The Result: A Box Around Every Car, and the Count</div><div class="rule"></div>
-  <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_count.png" alt="The camera picture with a box around each car and Cars: 11"></div><div class="card fitbox" data-start="22"><div class="tag">THE RESULT</div><ul class="tight"><li><b>Yes:</b> <code>11</code> cars in this frame, counted again 2 to 4 times a second</li><li><b>A laptop is fast enough:</b> 15 to 100 ms per frame; a new frame comes every 250 ms</li><li><b>Not perfect:</b> small cars far away are missed</li><li>Nobody wrote a rule for &quot;car&quot;: <b>YOLO</b> learned it from labeled photos</li></ul></div></div></div>
+  <div class="title">The Result: About 25 Lines of Python</div><div class="rule"></div>
+  <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_count.png" alt="The camera picture with a box around each car and Cars: 11"></div><div class="card fitbox" data-start="22"><div class="tag">WHAT YOU WILL BUILD</div><ul class="tight"><li>Opens the live camera, boxes every car, writes the count</li><li>Uses what you know: variables, <code>while</code>, <code>if</code>, <code>len()</code>, f-strings</li><li>A ready-made AI model (<b>YOLO</b>) finds the cars; your code uses its answer</li><li>The hard part is the <b>plan</b>, not the code</li></ul></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 16</span></div>
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Ideas</span></div>
-  <div class="title">Video = Frames; Each Detection Has Three Parts</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_one_box.png" alt="A box, a class, and a confidence"></div><div class="check">A video is a series of pictures (<b>frames</b>); this camera sends 2 to 4 frames per second. <b>Object detection</b> finds each object in a frame: where, what, and how sure.</div></div></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
+  <div class="title">Plan First: Split the Problem into Tasks</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_tasks.png" alt="Four tasks in order, each with its package and command"></div><div class="check">Ask: what must happen, in what order, for <b>one</b> picture? Then repeat it for every picture (a video is a series of <b>frames</b>, 2 to 4 per second).</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 16</span></div>
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Ideas</span></div>
-  <div class="title">YOLO Learned from Labeled Photos, like Session 3.1</div><div class="rule"></div>
-  <div class="body"><div class="grid2" style="grid-template-columns: 1.15fr 1fr;"><div class="card fitbox" data-start="23"><ul class="tight"><li><b>YOLO</b> = &quot;You Only Look Once&quot;: one look finds all objects, fast enough for live video</li><li>Trained on <b>COCO</b>: about 118,000 photos with a box and a name drawn for each object</li><li><b>Deep learning</b> (Session 3.1): a many-layered neural network</li><li><b>Pre-trained:</b> we only ask it questions; <b>YOLO11n</b> = nano, the smallest and fastest</li></ul></div><div class="card fitbox" data-start="23"><div class="tag">5 OF ITS 80 CLASSES</div><table class="mdtable"><thead><tr><th>Number</th><th>Class</th><th>On the road</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>person</code></td><td>pedestrians</td></tr><tr class="best"><td><code>2</code></td><td><code>car</code></td><td>cars, taxis, vans</td></tr><tr><td><code>3</code></td><td><code>motorcycle</code></td><td>scooters</td></tr><tr><td><code>5</code></td><td><code>bus</code></td><td>city buses</td></tr><tr><td><code>7</code></td><td><code>truck</code></td><td>trucks</td></tr></tbody></table></div></div></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
+  <div class="title">Find a Package for Each Task</div><div class="rule"></div>
+  <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div><ol class="tight"><li>Describe the task in plain words</li><li>Search, or ask the AI Agent Chat: <i>"Which Python package can read a live video stream from a URL? Show a 5-line example."</i></li><li>Check its page on <b>PyPI</b>: widely used, recently updated, free?</li><li>Install with <code>pip</code>, then test it on one small job (Step 1)</li></ol></div><div class="card fitbox" data-start="23"><div class="tag">TODAY&#39;S TWO PACKAGES</div><ul class="tight"><li><b>OpenCV</b> (<code>cv2</code>): reads video, draws text, shows a window: tasks 1, 3, 4</li><li><b>Ultralytics YOLO</b>: an AI model already trained by others to find cars, buses, people: task 2</li><li>We use YOLO like a calculator: give it a picture, read its answer</li></ul></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 16</span></div>
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Ideas</span></div>
-  <div class="title">The Confidence Threshold Is Session 3.1&#x27;s Threshold Again</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_confidence.png" alt="The same frame at 0.25, 0.5, and 0.75"></div><div class="check">Boxes below the cut-off are dropped (default <code>0.25</code>). Lower: more boxes, more false alarms. Higher: fewer boxes, more missed cars.</div></div></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
+  <div class="title">What YOLO Gives Back for Each Car</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_one_box.png" alt="A box, a name, and a confidence"></div><div class="check">One box per car, so <b>the number of boxes is the number of cars</b>. Cameras also film people and plates: keep only the numbers, never the pictures.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 16</span></div>
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Setup</span></div>
-  <div class="title">Before Class: Install the Packages; In Class: Open a Live Camera</div><div class="rule"></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Setup</span></div>
+  <div class="title">Before Class: Install; In Class: Open a Live Camera</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1.25fr;"><div class="card fitbox" data-start="22"><div class="tag">INSTALL AT HOME (LARGE DOWNLOAD)</div><p><b>Mac:</b></p><pre class="cmd">source .venv/bin/activate
 python -m pip install ultralytics pandas</pre><p><b>Windows (Command Prompt):</b></p><pre class="cmd">.venv\Scripts\activate
-python -m pip install ultralytics pandas</pre><ul class="tight"><li>YOLO, PyTorch, and OpenCV (<code>cv2</code>)</li><li><code>yolo11n.pt</code> (5.4 MB) downloads on first use</li></ul></div><div class="card fitbox" data-start="22"><div class="tag">LIVE TAICHUNG CAMERAS (session_05_01_cameras.csv)</div><table class="mdtable"><thead><tr><th>Camera</th><th>Location</th></tr></thead><tbody><tr class="best"><td><code>C000060</code></td><td>Taiwan Blvd / Liming Rd: <b>Steps 1 to 3</b></td></tr><tr><td><code>C000026</code></td><td>Taiwan Blvd / Minquan Rd</td></tr><tr><td><code>C000027</code></td><td>Wuquan W. Rd / Wuquan Rd</td></tr><tr><td><code>C000015</code></td><td>Daya Interchange / Huanzhong Rd</td></tr></tbody></table><p>Plus <code>session_05_01_frame.jpg</code>: one saved frame, the same for everyone.</p></div></div></div>
+python -m pip install ultralytics pandas</pre><ul class="tight"><li><code>ultralytics</code> brings OpenCV (<code>cv2</code>) with it</li><li><code>yolo11n.pt</code> (5.4 MB) downloads on first use</li></ul></div><div class="card fitbox" data-start="22"><div class="tag">LIVE TAICHUNG CAMERAS (session_05_01_cameras.csv)</div><table class="mdtable"><thead><tr><th>Camera</th><th>Location</th></tr></thead><tbody><tr class="best"><td><code>C000060</code></td><td>Taiwan Blvd / Liming Rd: <b>Steps 1 to 3</b></td></tr><tr><td><code>C000026</code></td><td>Taiwan Blvd / Minquan Rd</td></tr><tr><td><code>C000027</code></td><td>Wuquan W. Rd / Wuquan Rd</td></tr><tr><td><code>C000015</code></td><td>Daya Interchange / Huanzhong Rd</td></tr></tbody></table><p>Plus <code>session_05_01_frame.jpg</code>: one saved frame, the same for everyone.</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1</span></div>
-  <div class="title">Step 1: Is My Computer Ready?</div><div class="rule"></div>
+  <div class="title">Step 1: Check Each Tool on Its Own</div><div class="rule"></div>
   <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_1.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: the packages, one camera frame, and the model</span>
 import os, time, certifi
 os.environ[&quot;OPENCV_FFMPEG_CAPTURE_OPTIONS&quot;] = f&quot;ca_file;{certifi.where()}&quot;
-import cv2, torch, ultralytics
+import cv2, ultralytics
 from ultralytics import YOLO
 
 URL = &quot;https://tcnvr5.taichung.gov.tw/dc887d45&quot;  # Taiwan Blvd / Liming Rd
-print(&quot;ultralytics&quot;, ultralytics.__version__, &quot;| torch&quot;, torch.__version__,
-      &quot;| OpenCV&quot;, cv2.__version__)
-print(&quot;NVIDIA GPU:&quot;, torch.cuda.is_available(),
-      &quot;| Apple GPU:&quot;, torch.backends.mps.is_available())
+print(&quot;OpenCV&quot;, cv2.__version__, &quot;| ultralytics&quot;, ultralytics.__version__)
 
 camera = cv2.VideoCapture(URL)
 ok, frame = camera.read()
 print(&quot;Camera frame:&quot;, ok, frame.shape)
 
-<span class="sec"># 2. Process: time the model on the same frame 10 times</span>
+<span class="sec"># 2. Process: find the cars once, then time 10 more runs</span>
 model = YOLO(&quot;yolo11n.pt&quot;)
-model(frame, verbose=False)  # the first run is slower: warm up
+result = model(frame, classes=[2], verbose=False)[0]
 start = time.time()
 for i in range(10):
     model(frame, verbose=False)
 ms = (time.time() - start) / 10 * 1000
 
-<span class="sec"># 3. Output: the speed of this computer</span>
-print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>certifi</code> line: lets OpenCV open the city&#x27;s <code>https://</code> video; before <code>import cv2</code></li><li><code>camera.read()</code> gives <code>ok</code> and one <code>frame</code></li><li>Warm up once, then time 10 runs</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">ultralytics 8.4.231 | torch 2.15.0+cpu | OpenCV 5.1.0
-NVIDIA GPU: False | Apple GPU: False
+<span class="sec"># 3. Output: what each tool did, and the speed of this computer</span>
+print(&quot;Cars found:&quot;, len(result.boxes))
+print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li>Versions print: installed</li><li>A frame arrives: task 1 works</li><li>Cars found: task 2 works</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">OpenCV 5.1.0 | ultralytics 8.4.231
 Camera frame: True (360, 640, 3)
-One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>print(model.names[2], model.names[3], len(model.names))</code> gives <code>car motorcycle 80</code></p></div></div></div>
+Cars found: 9
+One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>model.names[2]</code> is <code>car</code>; the model knows <code>80</code> classes</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1</span></div>
-  <div class="title">Step 1: Compare Two Speeds</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="25"><table class="mdtable"><thead><tr><th></th><th>Time per frame</th><th>Frames per second</th></tr></thead><tbody><tr class="old"><td>The camera sends</td><td>about 250 ms</td><td>2 to 4</td></tr><tr class="best"><td>YOLO11n on a laptop CPU</td><td>about 20 to 100 ms</td><td>10 to 50</td></tr><tr><td>This test computer (no GPU)</td><td>14 ms</td><td>72</td></tr></tbody></table></div><div class="check">Less than 250 ms per frame: your computer keeps up with the live camera. A <b>GPU</b> (NVIDIA, or an Apple chip) is faster, but the CPU is enough today. Time only after a warm-up run.</div></div></div>
+  <div class="title">Step 1: Is This Computer Fast Enough?</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card fitbox" data-start="25"><table class="mdtable"><thead><tr><th></th><th>Time per frame</th><th>Frames per second</th></tr></thead><tbody><tr class="old"><td>The camera sends</td><td>about 250 ms</td><td>2 to 4</td></tr><tr class="best"><td>A laptop runs YOLO in</td><td>about 20 to 100 ms</td><td>10 to 50</td></tr><tr><td>This test computer (no GPU)</td><td>14 ms</td><td>72</td></tr></tbody></table></div><div class="check">Less than 250 ms per frame: your computer keeps up with the live camera. <b>Common mistake:</b> testing everything at once in the final program; when it fails, you cannot tell which task is broken.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 2</span></div>
-  <div class="title">Step 2: Find the Cars in Every Frame</div><div class="rule"></div>
+  <div class="title">Step 2: Show the Live Video with the Cars</div><div class="rule"></div>
   <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_2.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: the live camera and the YOLO model</span>
 import os, certifi
 os.environ[&quot;OPENCV_FFMPEG_CAPTURE_OPTIONS&quot;] = f&quot;ca_file;{certifi.where()}&quot;
@@ -470,22 +468,22 @@ while True:
         break
 
 camera.release()
-cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>while True:</code> read, detect, show; <code>q</code> stops</li><li>Lost frame: open the camera again (the server closes it about every 30 s)</li><li><code>classes=[2]</code>: cars only; <code>[0]</code>: the result for this frame</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">A window opens: the live camera with a box around each car.
+cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>while True:</code> read, find, show; <code>q</code> stops (<code>break</code>)</li><li>No frame: open the camera again (the stream closes about every 30 s)</li><li><code>[0]</code>: the result for this frame; <code>result.plot()</code> draws the boxes</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">A window opens: the live camera with a box around each car.
 Click the window, then press q to stop.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>classes=[2, 3, 5]</code>: scooters and buses get their own boxes</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 2</span></div>
-  <div class="title">Step 2: The Loop, Frame After Frame</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pipeline.png" alt="Read a frame, find the objects, count, show, repeat"></div><div class="check">Close cars get high confidence (<code>0.87</code>, <code>0.77</code>); small cars far away get low confidence (<code>0.27</code> to <code>0.38</code>) or no box. <b>Common mistake:</b> forgetting <code>[0]</code>: <code>model(frame)</code> returns a list.</div></div></div>
+  <div class="title">Step 2: What You See</div><div class="rule"></div>
+  <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_detect.png" alt="The live frame with a box around each car"></div><div class="card fitbox" data-start="22"><ul class="tight"><li>The picture changes 2 to 4 times a second; the boxes follow the cars</li><li>Small cars far away are sometimes missed</li><li><b>Common mistake:</b> forgetting <code>[0]</code>: <code>model(frame)</code> returns a list</li></ul></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 3</span></div>
-  <div class="title">Step 3: Count the Cars</div><div class="rule"></div>
-  <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_3.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: the live camera and the YOLO model</span>
+  <div class="title">Step 3: Write a Number on the Screen</div><div class="rule"></div>
+  <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_3.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: the live camera, the YOLO model, and a counter</span>
 import os, certifi
 os.environ[&quot;OPENCV_FFMPEG_CAPTURE_OPTIONS&quot;] = f&quot;ca_file;{certifi.where()}&quot;
 import cv2
@@ -494,61 +492,62 @@ from ultralytics import YOLO
 URL = &quot;https://tcnvr5.taichung.gov.tw/dc887d45&quot;  # Taiwan Blvd / Liming Rd
 camera = cv2.VideoCapture(URL)
 model = YOLO(&quot;yolo11n.pt&quot;)
+count = 0  # how many frames so far
 
-<span class="sec"># 2. Process: find the cars and count the boxes</span>
+<span class="sec"># 2. Process: find the cars and add 1 to the counter</span>
 while True:
     ok, frame = camera.read()
     if not ok:  # the stream closes about every 30 seconds
         camera = cv2.VideoCapture(URL)  # so open it again
         continue
     result = model(frame, classes=[2], verbose=False)[0]
-    cars = len(result.boxes)
+    count = count + 1
 
-<span class="sec">    # 3. Output: write the count on the frame; press q to stop</span>
+<span class="sec">    # 3. Output: write the number on the picture, then show it</span>
     picture = result.plot()
-    cv2.putText(picture, f&quot;Cars: {cars}&quot;, (20, 60),
+    cv2.putText(picture, f&quot;Frame: {count}&quot;, (20, 60),
                 cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 4)
     cv2.imshow(&quot;Taichung traffic camera&quot;, picture)
     if cv2.waitKey(1) == ord(&quot;q&quot;):
         break
 
 camera.release()
-cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>len(result.boxes)</code>: one box = one car</li><li><code>cv2.putText()</code> writes the count before <code>imshow()</code></li><li>Colors are <b>(Blue, Green, Red)</b>: <code>(0, 0, 255)</code> is red</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">The same window, with &quot;Cars: 11&quot; in red in the corner;
-the number changes as cars come and go.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>(0, 255, 0)</code> makes the count green</p></div></div></div>
+cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>count = 0</code> once, before the loop</li><li><code>count = count + 1</code> for every frame</li><li><code>cv2.putText()</code> writes <code>f&quot;Frame: {count}&quot;</code>, then <code>imshow()</code> shows it</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">The same window, with Frame: 1, 2, 3, ... in red,
+going up 2 to 4 times a second.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>(0, 255, 0)</code> makes the number green</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 3</span></div>
-  <div class="title">Step 3: What the Count Does and Does Not Mean</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="30"><ul class="tight"><li>The count = the number of <b>boxes</b>: missed cars are not counted; a small truck may be</li><li>It describes <b>one moment</b>: a car waiting at a red light is counted in every frame</li><li>Cars that <b>pass</b> in an hour need tracking: following each car from frame to frame</li><li><b>Use cameras responsibly:</b> keep only the numbers; never store faces or license plates (Taiwan&#x27;s Personal Data Protection Act)</li></ul></div></div></div>
+  <div class="title">Step 3: The Seven Inputs of cv2.putText()</div><div class="rule"></div>
+  <div class="body"><div class="figrow" style="grid-template-columns: 1fr 1.1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_frame_number.png" alt="The frame with Frame: 15 in red"></div><div class="card fitbox" data-start="22"><table class="mdtable"><thead><tr><th>Input</th><th>In the code</th></tr></thead><tbody><tr><td>picture</td><td><code>picture</code></td></tr><tr><td>text</td><td><code>f&quot;Frame: {count}&quot;</code></td></tr><tr><td>position</td><td><code>(20, 60)</code>: left, top</td></tr><tr><td>font</td><td><code>cv2.FONT_HERSHEY_SIMPLEX</code></td></tr><tr><td>size</td><td><code>2</code></td></tr><tr><td>color</td><td><code>(0, 0, 255)</code>: <b>(Blue, Green, Red)</b> = red</td></tr><tr><td>thickness</td><td><code>4</code></td></tr></tbody></table></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Summary</span></div>
-  <div class="title">From Pixels to a Number</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="23"><table class="mdtable"><thead><tr><th>Step</th><th>What we did</th><th>Key line</th></tr></thead><tbody><tr><td>1. Check the computer</td><td>packages, one frame, ms per frame</td><td><code>model(frame)</code> x 10</td></tr><tr><td>2. Find the objects</td><td>YOLO on every frame, boxes in a window</td><td><code>model(frame, classes=[2])[0]</code></td></tr><tr><td>3. Count them</td><td>the number of boxes on each frame</td><td><code>len(result.boxes)</code></td></tr></tbody></table></div><div class="check"><b>Where it pays off:</b> traffic light timing, free parking spaces, people passing a shop, a drive-through queue. <b>Remember:</b> the count is only as good as the model and its threshold.</div></div></div>
+  <div class="title">From Problem to Program</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_pipeline.png" alt="Read a frame, find the cars, write a number, show it, repeat"></div><div class="check"><b>Remember:</b> problem &#8594; tasks in order &#8594; a package for each task &#8594; test each tool &#8594; build one small step at a time.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 1: Guided</span></div>
-  <div class="title">Exercise 1: Cars and Scooters</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> count two kinds of vehicles, on the saved frame and then live</p><p><b>Script:</b> <code>YourName_S51_scooters.py</code></p><ul class="tight"><li><code>classes=[2, 3]</code>: cars and scooters (<code>motorcycle</code>)</li><li><code>(result.boxes.cls == 3).sum()</code> counts one class</li><li>Copy the counting lines into your Step 3 script and go live</li></ul></div><div class="check"><b>Check:</b> <code>Cars: 11 | Scooters: 2</code> on the saved frame</div></div></div>
+  <div class="title">Exercise 1: Count the Cars</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> write the number of cars on the screen</p><p><b>Script:</b> <code>YourName_S51_cars.py</code></p><ul class="tight"><li>On the saved frame: <code>cars = len(result.boxes)</code>, then <code>putText</code> and <code>imwrite</code></li><li>Go live: in your Step 3 script, write <code>f&quot;Cars: {cars}&quot;</code> instead of the frame number</li><li>Why does the live number change when no car leaves?</li></ul></div><div class="check"><b>Check:</b> <code>Cars: 11</code> and <code>Saved: cars_count.jpg</code> for the saved frame</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 2: Applied</span></div>
-  <div class="title">Exercise 2: How Sure Must the Model Be?</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> measure how the confidence threshold changes the count</p><p><b>Script:</b> <code>YourName_S51_confidence.py</code></p><ul class="tight"><li>Thresholds <code>0.25</code>, <code>0.5</code>, <code>0.75</code> on the saved frame</li><li>Print the count and the lowest confidence kept</li><li>Go live with <code>conf=0.5</code> on another camera from the CSV file</li></ul></div><div class="check"><b>Check:</b> <code>11</code>, <code>7</code>, and <code>2</code> cars; lowest kept <code>0.27</code>, <code>0.56</code>, <code>0.77</code></div></div></div>
+  <div class="title">Exercise 2: Busy or OK?</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> let the program decide: BUSY in red for 8 or more cars, OK in green otherwise</p><p><b>Script:</b> <code>YourName_S51_busy.py</code></p><ul class="tight"><li><code>traffic_status(cars)</code> returns two values: a word and a color</li><li>Test it on <code>3</code>, <code>8</code>, and <code>11</code> before using the camera</li><li>Write <code>f&quot;{status}: {cars} cars&quot;</code> in that color; then go live</li></ul></div><div class="check"><b>Check:</b> <code>3</code> OK, <code>8</code> BUSY, <code>11</code> BUSY; the saved frame shows <code>BUSY: 11 cars</code> in red</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 3: Advanced</span></div>
-  <div class="title">Exercise 3: A One-Minute Traffic Log</div><div class="rule"></div>
+  <div class="title">Exercise 3: Traffic Log</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> turn the live counts into a table and summarize it</p><p><b>Script:</b> <code>YourName_S51_log.py</code></p><ul class="tight"><li>Loop for 60 seconds; one row per frame: <code>Second</code>, <code>Cars</code></li><li>Save <code>data/traffic_log.csv</code>; print frames, average, and maximum</li><li>Average cars per 10-second block; requirements in section 13</li></ul></div><div class="check"><b>Check:</b> about 100 to 250 rows; blocks <code>0</code> to <code>50</code>; your numbers are live</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 16</span></div>
 </section>

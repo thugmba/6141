@@ -105,101 +105,99 @@ def code_slide(kicker, title, fname, code, how, out, check, start="21", width="w
 
 
 
-slide("The Problem", "Session 5.1: Can a Computer Count the Cars for Us?",
+slide("The Problem", "Session 5.1: Can I Write a Program That Counts the Cars?",
       '<div class="stack">' + fig("problem", "Eight of Taichung's live traffic cameras")
       + '<div class="check"><b>The problem:</b> Taichung has 300+ live traffic cameras, but a camera shows a picture, not a number. '
         'Nobody can count the cars on every screen all day.</div></div>')
 
-slide("The Result", "The Result: A Box Around Every Car, and the Count",
+slide("The Result", "The Result: About 25 Lines of Python",
       '<div class="figrow" style="grid-template-columns: 1.45fr 1fr;">' + fig("count", "The camera picture with a box around each car and Cars: 11")
-      + '<div class="card fitbox" data-start="22"><div class="tag">THE RESULT</div>'
-      + ul(["**Yes:** `11` cars in this frame, counted again 2 to 4 times a second",
-            "**A laptop is fast enough:** 15 to 100 ms per frame; a new frame comes every 250 ms",
-            "**Not perfect:** small cars far away are missed",
-            "Nobody wrote a rule for \"car\": **YOLO** learned it from labeled photos"])
+      + '<div class="card fitbox" data-start="22"><div class="tag">WHAT YOU WILL BUILD</div>'
+      + ul(["Opens the live camera, boxes every car, writes the count",
+            "Uses what you know: variables, `while`, `if`, `len()`, f-strings",
+            "A ready-made AI model (**YOLO**) finds the cars; your code uses its answer",
+            "The hard part is the **plan**, not the code"])
       + "</div></div>")
 
-slide("Key Ideas", "Video = Frames; Each Detection Has Three Parts",
-      '<div class="stack">' + fig("one_box", "A box, a class, and a confidence")
-      + '<div class="check">A video is a series of pictures (<b>frames</b>); this camera sends 2 to 4 frames per second. '
-        '<b>Object detection</b> finds each object in a frame: where, what, and how sure.</div></div>')
+slide("Plan", "Plan First: Split the Problem into Tasks",
+      '<div class="stack">' + fig("tasks", "Four tasks in order, each with its package and command")
+      + '<div class="check">Ask: what must happen, in what order, for <b>one</b> picture? Then repeat it for every picture '
+        '(a video is a series of <b>frames</b>, 2 to 4 per second).</div></div>')
 
-slide("Key Ideas", "YOLO Learned from Labeled Photos, like Session 3.1",
-      '<div class="grid2" style="grid-template-columns: 1.15fr 1fr;"><div class="card fitbox" data-start="23">'
-      + ul(["**YOLO** = \"You Only Look Once\": one look finds all objects, fast enough for live video",
-            "Trained on **COCO**: about 118,000 photos with a box and a name drawn for each object",
-            "**Deep learning** (Session 3.1): a many-layered neural network",
-            "**Pre-trained:** we only ask it questions; **YOLO11n** = nano, the smallest and fastest"])
-      + '</div><div class="card fitbox" data-start="23"><div class="tag">5 OF ITS 80 CLASSES</div>'
-      + table([["Number", "Class", "On the road"], ["`0`", "`person`", "pedestrians"], ["`2`", "`car`", "cars, taxis, vans"],
-               ["`3`", "`motorcycle`", "scooters"], ["`5`", "`bus`", "city buses"], ["`7`", "`truck`", "trucks"]], rowcls=[None, "best", None, None, None])
+slide("Plan", "Find a Package for Each Task",
+      '<div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div>'
+      + '<ol class="tight"><li>Describe the task in plain words</li>'
+        '<li>Search, or ask the AI Agent Chat: <i>"Which Python package can read a live video stream from a URL? Show a 5-line example."</i></li>'
+        '<li>Check its page on <b>PyPI</b>: widely used, recently updated, free?</li>'
+        '<li>Install with <code>pip</code>, then test it on one small job (Step 1)</li></ol>'
+      + '</div><div class="card fitbox" data-start="23"><div class="tag">TODAY&#39;S TWO PACKAGES</div>'
+      + ul(["**OpenCV** (`cv2`): reads video, draws text, shows a window: tasks 1, 3, 4",
+            "**Ultralytics YOLO**: an AI model already trained by others to find cars, buses, people: task 2",
+            "We use YOLO like a calculator: give it a picture, read its answer"])
       + "</div></div>")
 
-slide("Key Ideas", "The Confidence Threshold Is Session 3.1's Threshold Again",
-      '<div class="stack">' + fig("confidence", "The same frame at 0.25, 0.5, and 0.75")
-      + '<div class="check">Boxes below the cut-off are dropped (default <code>0.25</code>). '
-        'Lower: more boxes, more false alarms. Higher: fewer boxes, more missed cars.</div></div>')
+slide("Plan", "What YOLO Gives Back for Each Car",
+      '<div class="stack">' + fig("one_box", "A box, a name, and a confidence")
+      + '<div class="check">One box per car, so <b>the number of boxes is the number of cars</b>. '
+        'Cameras also film people and plates: keep only the numbers, never the pictures.</div></div>')
 
-slide("The Setup", "Before Class: Install the Packages; In Class: Open a Live Camera",
+slide("Setup", "Before Class: Install; In Class: Open a Live Camera",
       '<div class="grid2" style="grid-template-columns: 1fr 1.25fr;"><div class="card fitbox" data-start="22"><div class="tag">INSTALL AT HOME (LARGE DOWNLOAD)</div>'
       + '<p><b>Mac:</b></p><pre class="cmd">source .venv/bin/activate\npython -m pip install ultralytics pandas</pre>'
         '<p><b>Windows (Command Prompt):</b></p><pre class="cmd">.venv\\Scripts\\activate\npython -m pip install ultralytics pandas</pre>'
-      + ul(["YOLO, PyTorch, and OpenCV (`cv2`)", "`yolo11n.pt` (5.4 MB) downloads on first use"])
+      + ul(["`ultralytics` brings OpenCV (`cv2`) with it", "`yolo11n.pt` (5.4 MB) downloads on first use"])
       + '</div><div class="card fitbox" data-start="22"><div class="tag">LIVE TAICHUNG CAMERAS (session_05_01_cameras.csv)</div>'
       + table([["Camera", "Location"], ["`C000060`", "Taiwan Blvd / Liming Rd: **Steps 1 to 3**"], ["`C000026`", "Taiwan Blvd / Minquan Rd"],
                ["`C000027`", "Wuquan W. Rd / Wuquan Rd"], ["`C000015`", "Daya Interchange / Huanzhong Rd"]], rowcls=["best", None, None, None])
       + '<p>Plus <code>session_05_01_frame.jpg</code>: one saved frame, the same for everyone.</p></div></div>')
 
-code_slide("Step 1", "Step 1: Is My Computer Ready?", "YourName_S51_step_1.py", codes[0],
-           ["`certifi` line: lets OpenCV open the city's `https://` video; before `import cv2`",
-            "`camera.read()` gives `ok` and one `frame`",
-            "Warm up once, then time 10 runs"],
-           next(o for o in outs if "One frame" in o), "`print(model.names[2], model.names[3], len(model.names))` gives `car motorcycle 80`", start="19", width="w62", wrap=True)
+code_slide("Step 1", "Step 1: Check Each Tool on Its Own", "YourName_S51_step_1.py", codes[0],
+           ["Versions print: installed",
+            "A frame arrives: task 1 works",
+            "Cars found: task 2 works"],
+           next(o for o in outs if "One frame" in o), "`model.names[2]` is `car`; the model knows `80` classes", start="19", width="w62", wrap=True)
 
-slide("Step 1", "Step 1: Compare Two Speeds",
+slide("Step 1", "Step 1: Is This Computer Fast Enough?",
       '<div class="stack"><div class="card fitbox" data-start="25">'
       + table([["", "Time per frame", "Frames per second"],
                ["The camera sends", "about 250 ms", "2 to 4"],
-               ["YOLO11n on a laptop CPU", "about 20 to 100 ms", "10 to 50"],
+               ["A laptop runs YOLO in", "about 20 to 100 ms", "10 to 50"],
                ["This test computer (no GPU)", "14 ms", "72"]], rowcls=["old", "best", None])
       + '</div><div class="check">Less than 250 ms per frame: your computer keeps up with the live camera. '
-        'A <b>GPU</b> (NVIDIA, or an Apple chip) is faster, but the CPU is enough today. Time only after a warm-up run.</div></div>')
+        '<b>Common mistake:</b> testing everything at once in the final program; when it fails, you cannot tell which task is broken.</div></div>')
 
-code_slide("Step 2", "Step 2: Find the Cars in Every Frame", "YourName_S51_step_2.py", codes[1],
-           ["`while True:` read, detect, show; `q` stops",
-            "Lost frame: open the camera again (the server closes it about every 30 s)",
-            "`classes=[2]`: cars only; `[0]`: the result for this frame"],
+code_slide("Step 2", "Step 2: Show the Live Video with the Cars", "YourName_S51_step_2.py", codes[1],
+           ["`while True:` read, find, show; `q` stops (`break`)",
+            "No frame: open the camera again (the stream closes about every 30 s)",
+            "`[0]`: the result for this frame; `result.plot()` draws the boxes"],
            "A window opens: the live camera with a box around each car.\nClick the window, then press q to stop.",
            "`classes=[2, 3, 5]`: scooters and buses get their own boxes", start="19", width="w62", wrap=True)
 
-slide("Step 2", "Step 2: The Loop, Frame After Frame",
-      '<div class="stack">' + fig("pipeline", "Read a frame, find the objects, count, show, repeat")
-      + '<div class="check">Close cars get high confidence (<code>0.87</code>, <code>0.77</code>); small cars far away get low confidence '
-        '(<code>0.27</code> to <code>0.38</code>) or no box. <b>Common mistake:</b> forgetting <code>[0]</code>: <code>model(frame)</code> returns a list.</div></div>')
-
-code_slide("Step 3", "Step 3: Count the Cars", "YourName_S51_step_3.py", codes[2],
-           ["`len(result.boxes)`: one box = one car",
-            "`cv2.putText()` writes the count before `imshow()`",
-            "Colors are **(Blue, Green, Red)**: `(0, 0, 255)` is red"],
-           "The same window, with \"Cars: 11\" in red in the corner;\nthe number changes as cars come and go.",
-           "`(0, 255, 0)` makes the count green", start="19", width="w62", wrap=True)
-
-slide("Step 3", "Step 3: What the Count Does and Does Not Mean",
-      '<div class="stack"><div class="card fitbox" data-start="30">'
-      + ul(["The count = the number of **boxes**: missed cars are not counted; a small truck may be",
-            "It describes **one moment**: a car waiting at a red light is counted in every frame",
-            "Cars that **pass** in an hour need tracking: following each car from frame to frame",
-            "**Use cameras responsibly:** keep only the numbers; never store faces or license plates (Taiwan's Personal Data Protection Act)"])
+slide("Step 2", "Step 2: What You See",
+      '<div class="figrow" style="grid-template-columns: 1.45fr 1fr;">' + fig("detect", "The live frame with a box around each car")
+      + '<div class="card fitbox" data-start="22">'
+      + ul(["The picture changes 2 to 4 times a second; the boxes follow the cars",
+            "Small cars far away are sometimes missed",
+            "**Common mistake:** forgetting `[0]`: `model(frame)` returns a list"])
       + "</div></div>")
 
-slide("Summary", "From Pixels to a Number",
-      '<div class="stack"><div class="card fitbox" data-start="23">'
-      + table([["Step", "What we did", "Key line"],
-               ["1. Check the computer", "packages, one frame, ms per frame", "`model(frame)` x 10"],
-               ["2. Find the objects", "YOLO on every frame, boxes in a window", "`model(frame, classes=[2])[0]`"],
-               ["3. Count them", "the number of boxes on each frame", "`len(result.boxes)`"]])
-      + '</div><div class="check"><b>Where it pays off:</b> traffic light timing, free parking spaces, people passing a shop, a drive-through queue. '
-        '<b>Remember:</b> the count is only as good as the model and its threshold.</div></div>')
+code_slide("Step 3", "Step 3: Write a Number on the Screen", "YourName_S51_step_3.py", codes[2],
+           ["`count = 0` once, before the loop",
+            "`count = count + 1` for every frame",
+            "`cv2.putText()` writes `f\"Frame: {count}\"`, then `imshow()` shows it"],
+           "The same window, with Frame: 1, 2, 3, ... in red,\ngoing up 2 to 4 times a second.",
+           "`(0, 255, 0)` makes the number green", start="19", width="w62", wrap=True)
+
+slide("Step 3", "Step 3: The Seven Inputs of cv2.putText()",
+      '<div class="figrow" style="grid-template-columns: 1fr 1.1fr;">' + fig("frame_number", "The frame with Frame: 15 in red")
+      + '<div class="card fitbox" data-start="22">'
+      + table([["Input", "In the code"], ["picture", "`picture`"], ["text", "`f\"Frame: {count}\"`"], ["position", "`(20, 60)`: left, top"],
+               ["font", "`cv2.FONT_HERSHEY_SIMPLEX`"], ["size", "`2`"], ["color", "`(0, 0, 255)`: **(Blue, Green, Red)** = red"], ["thickness", "`4`"]])
+      + "</div></div>")
+
+slide("Summary", "From Problem to Program",
+      '<div class="stack">' + fig("pipeline", "Read a frame, find the cars, write a number, show it, repeat")
+      + '<div class="check"><b>Remember:</b> problem &#8594; tasks in order &#8594; a package for each task &#8594; test each tool &#8594; build one small step at a time.</div></div>')
 
 def ex_slide(n, level, title, goal, file, steps, check):
     slide(f"Exercise {n}: {level}", f"Exercise {n}: {title}",
@@ -214,21 +212,21 @@ def ex_slide(n, level, title, goal, file, steps, check):
 
 
 
-ex_slide(1, "Guided", "Cars and Scooters",
-         "count two kinds of vehicles, on the saved frame and then live",
-         "YourName_S51_scooters.py",
-         ["`classes=[2, 3]`: cars and scooters (`motorcycle`)",
-          "`(result.boxes.cls == 3).sum()` counts one class",
-          "Copy the counting lines into your Step 3 script and go live"],
-         "`Cars: 11 | Scooters: 2` on the saved frame")
-ex_slide(2, "Applied", "How Sure Must the Model Be?",
-         "measure how the confidence threshold changes the count",
-         "YourName_S51_confidence.py",
-         ["Thresholds `0.25`, `0.5`, `0.75` on the saved frame",
-          "Print the count and the lowest confidence kept",
-          "Go live with `conf=0.5` on another camera from the CSV file"],
-         "`11`, `7`, and `2` cars; lowest kept `0.27`, `0.56`, `0.77`")
-ex_slide(3, "Advanced", "A One-Minute Traffic Log",
+ex_slide(1, "Guided", "Count the Cars",
+         "write the number of cars on the screen",
+         "YourName_S51_cars.py",
+         ["On the saved frame: `cars = len(result.boxes)`, then `putText` and `imwrite`",
+          "Go live: in your Step 3 script, write `f\"Cars: {cars}\"` instead of the frame number",
+          "Why does the live number change when no car leaves?"],
+         "`Cars: 11` and `Saved: cars_count.jpg` for the saved frame")
+ex_slide(2, "Applied", "Busy or OK?",
+         "let the program decide: BUSY in red for 8 or more cars, OK in green otherwise",
+         "YourName_S51_busy.py",
+         ["`traffic_status(cars)` returns two values: a word and a color",
+          "Test it on `3`, `8`, and `11` before using the camera",
+          "Write `f\"{status}: {cars} cars\"` in that color; then go live"],
+         "`3` OK, `8` BUSY, `11` BUSY; the saved frame shows `BUSY: 11 cars` in red")
+ex_slide(3, "Advanced", "Traffic Log",
          "turn the live counts into a table and summarize it",
          "YourName_S51_log.py",
          ["Loop for 60 seconds; one row per frame: `Second`, `Cars`",

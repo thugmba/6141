@@ -2,8 +2,7 @@
 """Draw the Session 5.1 figures into assets/session_05_01_fig_*.png.
 
 Every detection picture runs the same YOLO model as the code in 6141.md on the saved
-camera frame data/session_05_01_frame.jpg, so the counts match the text (11 cars at the
-default confidence, 7 at 0.5, 2 at 0.75; 2 scooters). The pictures show the
+camera frame data/session_05_01_frame.jpg, so the counts match the text (11 cars). The pictures show the
 original frame's detections drawn on a 2x enlarged copy, so labels stay sharp.
 Needs: python -m pip install ultralytics matplotlib (run it inside the .venv that has YOLO).
 Usage: python scripts/make_session_05_01_figures.py [path/to/yolo11n.pt]
@@ -93,20 +92,29 @@ def detected():
     save_png(large.plot(line_width=3, font_size=22), "detect")
 
 
-# 3. Step 3 output: boxes and the count
+# 3. Exercise 1 output: boxes and the count
 def counted():
     small, large = count([2])
     save_png(label(large.plot(line_width=3, font_size=22), f"Cars: {len(small.boxes)}"), "count")
 
 
-# 4. Exercise 1 output: cars and scooters (COCO class 3, "motorcycle")
-def scooters():
-    small, large = count([2, 3])
-    cars, motos = int((small.boxes.cls == 2).sum()), int((small.boxes.cls == 3).sum())
-    save_png(label(large.plot(line_width=3, font_size=22), f"Cars: {cars}  Scooters: {motos}", scale=3, thick=7), "scooters")
+# 4. Step 3 output: a frame number written on the picture
+def frame_number():
+    _, large = count([2])
+    save_png(label(large.plot(line_width=3, font_size=22), "Frame: 15"), "frame_number")
 
 
-# 5. What one detection contains
+# 5. Exercise 2 output: a busy alert (8 or more cars = BUSY, in red)
+def busy():
+    small, large = count([2])
+    cars = len(small.boxes)
+    status, color = ("BUSY", (0, 0, 255)) if cars >= 8 else ("OK", (0, 255, 0))
+    img = large.plot(line_width=3, font_size=22)
+    cv2.putText(img, f"{status}: {cars} cars", (40, 120), cv2.FONT_HERSHEY_SIMPLEX, 4, color, 8)
+    save_png(img, "busy")
+
+
+# 6. What YOLO gives back for one car
 def one_box():
     small, _ = count([2])
     i = int(small.boxes.conf.argmax())
@@ -115,16 +123,14 @@ def one_box():
     pad = 30
     crop = rgb(frame[max(0, y1 - pad):y2 + pad, max(0, x1 - pad):x2 + pad])
     fig, ax = plt.subplots(figsize=(14.5, 4.6))
-    ax.set_xlim(0, 14.5); ax.set_ylim(0, 4.6); ax.axis("off")
+    ax.set_ylim(0, 4.6); ax.axis("off")
     h = 4.2; w = h * crop.shape[1] / crop.shape[0]
     ax.set_xlim(0, w + 9.7)
     ax.imshow(crop, extent=(0.1, 0.1 + w, 0.2, 0.2 + h))
     sx, sy = w / crop.shape[1], h / crop.shape[0]
-    bx, by = 0.1 + pad * sx, 0.2 + pad * sy
-    bw, bh = (x2 - x1) * sx, (y2 - y1) * sy
-    ax.add_patch(plt.Rectangle((bx, by), bw, bh, fill=False, ec=BLUE, lw=3))
+    ax.add_patch(plt.Rectangle((0.1 + pad * sx, 0.2 + pad * sy), (x2 - x1) * sx, (y2 - y1) * sy, fill=False, ec=BLUE, lw=3))
     rows = [("1. Box", f"where: from pixel ({x1}, {y1}) to ({x2}, {y2})"),
-            ("2. Class", "what: car (class number 2 of 80)"),
+            ("2. Name", "what: car"),
             ("3. Confidence", f"how sure: {conf:.2f} (0 to 1)")]
     for k, (head, text) in enumerate(rows):
         y = 3.4 - k * 1.25
@@ -134,44 +140,53 @@ def one_box():
     save(fig, "one_box")
 
 
-# 6. The loop: frame -> YOLO -> boxes -> count -> window, about 4 times a second
+# 7. From the problem to tasks, each with its package and its command
+def tasks():
+    fig, ax = plt.subplots(figsize=(14, 5.6))
+    ax.set_xlim(0, 14); ax.set_ylim(0, 5.6); ax.axis("off")
+    box(ax, 2.5, 4.55, 9.0, 0.9, "Problem: show how many cars the camera sees, live", "#FEF2F2", RED, size=20, weight="bold", color=RED)
+    steps = [("1. Get the video", "OpenCV (cv2)", "cv2.VideoCapture()\ncamera.read()"),
+             ("2. Find the cars", "Ultralytics YOLO", "YOLO(\"yolo11n.pt\")\nmodel(frame)"),
+             ("3. Write a number", "OpenCV (cv2)", "cv2.putText()"),
+             ("4. Show it, again\nand again", "OpenCV (cv2)\n+ while loop", "cv2.imshow()\nwhile True:")]
+    for i, (task, pkg, cmd) in enumerate(steps):
+        x = 0.1 + i * 3.5
+        box(ax, x, 2.9, 3.0, 1.0, task, "#EFF6FF", BLUE, size=18, weight="bold")
+        box(ax, x, 1.65, 3.0, 0.95, pkg, "#FEF3C7", AMBER, size=17)
+        box(ax, x, 0.1, 3.0, 1.25, cmd, "#F8FAFC", MUTED, size=15)
+        if i < 3:
+            arrow(ax, x + 3.02, 3.4, x + 3.48, 3.4)
+    ax.text(0.1, 4.25, "tasks, in order:", ha="left", va="center", fontsize=15, color=BLUE, style="italic")
+    save(fig, "tasks")
+
+
+# 8. The loop: read, find, write a number, show; repeat
 def pipeline():
-    small, large = count([2])
+    _, large = count([2])
     thumb = rgb(cv2.resize(frame, (320, 180)))
-    marked = rgb(cv2.resize(label(large.plot(line_width=3, font_size=22), f"Cars: {len(small.boxes)}"), (320, 180)))
+    marked = rgb(cv2.resize(label(large.plot(line_width=3, font_size=22), "Frame: 15"), (320, 180)))
     fig, ax = plt.subplots(figsize=(14, 4.2))
     ax.set_xlim(0, 14); ax.set_ylim(0.75, 4.95); ax.axis("off")
     ax.imshow(thumb, extent=(0.1, 3.1, 1.6, 3.3875))
     ax.text(1.6, 1.25, "1. read one frame\n(camera.read())", ha="center", va="center", fontsize=16, linespacing=1.3)
     arrow(ax, 3.2, 2.5, 4.0, 2.5)
-    box(ax, 4.05, 1.65, 2.6, 1.7, "YOLO\nlooks once", "#EFF6FF", BLUE, size=20, weight="bold")
-    ax.text(5.35, 1.25, "2. find the objects\n(model(frame))", ha="center", va="center", fontsize=16, linespacing=1.3)
+    box(ax, 4.05, 1.65, 2.6, 1.7, "YOLO\nfinds the cars", "#EFF6FF", BLUE, size=19, weight="bold")
+    ax.text(5.35, 1.25, "2. find the cars\n(model(frame))", ha="center", va="center", fontsize=16, linespacing=1.3)
     arrow(ax, 6.7, 2.5, 7.5, 2.5)
-    box(ax, 7.55, 1.65, 2.6, 1.7, f"{len(small.boxes)} boxes\n= {len(small.boxes)} cars", "#DCFCE7", GREEN, size=20, weight="bold")
-    ax.text(8.85, 1.25, "3. count the boxes\n(len(result.boxes))", ha="center", va="center", fontsize=16, linespacing=1.3)
+    box(ax, 7.55, 1.65, 2.6, 1.7, "count = count + 1\n\"Frame: 15\"", "#DCFCE7", GREEN, size=18, weight="bold")
+    ax.text(8.85, 1.25, "3. write a number\n(cv2.putText())", ha="center", va="center", fontsize=16, linespacing=1.3)
     arrow(ax, 10.2, 2.5, 10.9, 2.5)
     ax.imshow(marked, extent=(10.95, 13.95, 1.6, 3.3875))
-    ax.text(12.45, 1.25, "4. draw and show\n(cv2.imshow())", ha="center", va="center", fontsize=16, linespacing=1.3)
+    ax.text(12.45, 1.25, "4. show it\n(cv2.imshow())", ha="center", va="center", fontsize=16, linespacing=1.3)
     ax.add_patch(FancyArrowPatch((12.45, 3.5), (1.6, 3.5), connectionstyle="arc3,rad=0.12", arrowstyle="-|>",
                                  mutation_scale=22, lw=2.2, color=RED))
-    ax.text(7.0, 4.75, "repeat for the next frame: 2 to 4 frames a second from this camera",
+    ax.text(7.0, 4.75, "while True: repeat for the next frame (2 to 4 frames a second)",
             ha="center", va="center", fontsize=17, color=RED, weight="bold")
     save(fig, "pipeline")
 
 
-# 7. The confidence threshold: fewer boxes as it rises
-def confidence():
-    fig, axes = plt.subplots(1, 3, figsize=(15, 3.6))
-    for ax, c in zip(axes, [0.25, 0.5, 0.75]):
-        small, large = count([2], conf=c)
-        ax.imshow(rgb(large.plot(line_width=3, font_size=22)))
-        ax.set_title(f"conf={c}: {len(small.boxes)} cars" + (" (default)" if c == 0.25 else ""), fontsize=19,
-                     weight="bold", color=RED if c == 0.75 else INK)
-        ax.axis("off")
-    fig.tight_layout(w_pad=1.2)
-    save(fig, "confidence")
-
-
 if __name__ == "__main__":
-    problem(); detected(); counted(); scooters(); one_box(); pipeline(); confidence()
+    for old in ["scooters", "confidence"]:
+        (OUT / f"session_05_01_fig_{old}.png").unlink(missing_ok=True)
+    problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline()
     print("Wrote", len(list(OUT.glob("session_05_01_fig_*.png"))), "figures to assets/")
