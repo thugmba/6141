@@ -151,22 +151,20 @@ slide("Setup", "Before Class: Install; In Class: Open a Live Camera",
                ["`C000027`", "Wuquan W. Rd / Wuquan Rd"], ["`C000015`", "Daya Interchange / Huanzhong Rd"]], rowcls=["best", None, None, None])
       + '<p>Plus <code>session_05_01_frame.jpg</code>: one saved frame, the same for everyone.</p></div></div>')
 
-code_slide("Step 1", "Step 1: Check Each Tool on Its Own", "YourName_S51_step_1.py", codes[0],
-           ["Versions print: installed",
-            "A frame arrives: task 1 works",
-            "Cars found: task 2 works"],
-           next(o for o in outs if "One frame" in o), "`model.names[2]` is `car`; the model knows `80` classes", start="19", width="w62", wrap=True)
+code_slide("Check", "Before Step 1: Check the Computer", "YourName_S51_check.py", codes[0],
+           ["Imports work: the packages are installed",
+            "GPU `False` is fine: the main processor runs it",
+            "Under 250 ms per frame: keeps up with the camera"],
+           next(o for o in outs if "One frame" in o), "uses the saved frame, so it works without the camera", start="19", width="w62", wrap=True)
 
-slide("Step 1", "Step 1: Is This Computer Fast Enough?",
-      '<div class="stack"><div class="card fitbox" data-start="25">'
-      + table([["", "Time per frame", "Frames per second"],
-               ["The camera sends", "about 250 ms", "2 to 4"],
-               ["A laptop runs YOLO in", "about 20 to 100 ms", "10 to 50"],
-               ["This test computer (no GPU)", "14 ms", "72"]], rowcls=["old", "best", None])
-      + '</div><div class="check">Less than 250 ms per frame: your computer keeps up with the live camera. '
-        '<b>Common mistake:</b> testing everything at once in the final program; when it fails, you cannot tell which task is broken.</div></div>')
+code_slide("Step 1", "Step 1: One Frame from the Camera", "YourName_S51_step_1.py", codes[1],
+           ["`camera.read()` gives `ok` and one `frame`: task 1",
+            "`model(frame, classes=[2])[0]`: the cars: task 2",
+            "`waitKey(0)` waits for any key"],
+           "Frame arrived: True | size: (360, 640, 3)\nA window shows the frame with a box around each car.",
+           "`model.names[2]` is `car`; the model knows `80` classes", start="19", width="w62", wrap=True)
 
-code_slide("Step 2", "Step 2: Show the Live Video with the Cars", "YourName_S51_step_2.py", codes[1],
+code_slide("Step 2", "Step 2: Show the Live Video with the Cars", "YourName_S51_step_2.py", codes[2],
            ["`while True:` read, find, show; `q` stops (`break`)",
             "No frame: open the camera again (the stream closes about every 30 s)",
             "`[0]`: the result for this frame; `result.plot()` draws the boxes"],
@@ -181,7 +179,7 @@ slide("Step 2", "Step 2: What You See",
             "**Common mistake:** forgetting `[0]`: `model(frame)` returns a list"])
       + "</div></div>")
 
-code_slide("Step 3", "Step 3: Write a Number on the Screen", "YourName_S51_step_3.py", codes[2],
+code_slide("Step 3", "Step 3: Write a Number on the Screen", "YourName_S51_step_3.py", codes[3],
            ["`count = 0` once, before the loop",
             "`count = count + 1` for every frame",
             "`cv2.putText()` writes `f\"Frame: {count}\"`, then `imshow()` shows it"],

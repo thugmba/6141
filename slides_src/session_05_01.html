@@ -400,42 +400,59 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1</span></div>
-  <div class="title">Step 1: Check Each Tool on Its Own</div><div class="rule"></div>
-  <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_1.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: the packages, one camera frame, and the model</span>
-import os, time, certifi
-os.environ[&quot;OPENCV_FFMPEG_CAPTURE_OPTIONS&quot;] = f&quot;ca_file;{certifi.where()}&quot;
-import cv2, ultralytics
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Check</span></div>
+  <div class="title">Before Step 1: Check the Computer</div><div class="rule"></div>
+  <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_check.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: Python, the packages, and the saved camera frame</span>
+import sys, platform, time
+import cv2, torch, ultralytics, pandas
 from ultralytics import YOLO
 
-URL = &quot;https://tcnvr5.taichung.gov.tw/dc887d45&quot;  # Taiwan Blvd / Liming Rd
-print(&quot;OpenCV&quot;, cv2.__version__, &quot;| ultralytics&quot;, ultralytics.__version__)
-
-camera = cv2.VideoCapture(URL)
-ok, frame = camera.read()
-print(&quot;Camera frame:&quot;, ok, frame.shape)
-
-<span class="sec"># 2. Process: find the cars once, then time 10 more runs</span>
+print(&quot;Python&quot;, sys.version.split()[0], &quot;on&quot;, platform.system(), platform.machine())
+print(&quot;OpenCV&quot;, cv2.__version__, &quot;| ultralytics&quot;, ultralytics.__version__,
+      &quot;| pandas&quot;, pandas.__version__)
+frame = cv2.imread(&quot;data/session_05_01_frame.jpg&quot;)
 model = YOLO(&quot;yolo11n.pt&quot;)
-result = model(frame, classes=[2], verbose=False)[0]
+
+<span class="sec"># 2. Process: run the model once to warm up, then time 10 runs</span>
+model(frame, verbose=False)
 start = time.time()
 for i in range(10):
     model(frame, verbose=False)
 ms = (time.time() - start) / 10 * 1000
 
-<span class="sec"># 3. Output: what each tool did, and the speed of this computer</span>
-print(&quot;Cars found:&quot;, len(result.boxes))
-print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li>Versions print: installed</li><li>A frame arrives: task 1 works</li><li>Cars found: task 2 works</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">OpenCV 5.1.0 | ultralytics 8.4.231
-Camera frame: True (360, 640, 3)
-Cars found: 9
-One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>model.names[2]</code> is <code>car</code>; the model knows <code>80</code> classes</p></div></div></div>
+<span class="sec"># 3. Output: the graphics chip and the speed of this computer</span>
+print(&quot;GPU: NVIDIA&quot;, torch.cuda.is_available(), &quot;| Apple&quot;, torch.backends.mps.is_available())
+print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li>Imports work: the packages are installed</li><li>GPU <code>False</code> is fine: the main processor runs it</li><li>Under 250 ms per frame: keeps up with the camera</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Python 3.13.5 on Darwin arm64
+OpenCV 5.1.0 | ultralytics 8.4.231 | pandas 3.1.2
+GPU: NVIDIA False | Apple True
+One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> uses the saved frame, so it works without the camera</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 16</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1</span></div>
-  <div class="title">Step 1: Is This Computer Fast Enough?</div><div class="rule"></div>
-  <div class="body"><div class="stack"><div class="card fitbox" data-start="25"><table class="mdtable"><thead><tr><th></th><th>Time per frame</th><th>Frames per second</th></tr></thead><tbody><tr class="old"><td>The camera sends</td><td>about 250 ms</td><td>2 to 4</td></tr><tr class="best"><td>A laptop runs YOLO in</td><td>about 20 to 100 ms</td><td>10 to 50</td></tr><tr><td>This test computer (no GPU)</td><td>14 ms</td><td>72</td></tr></tbody></table></div><div class="check">Less than 250 ms per frame: your computer keeps up with the live camera. <b>Common mistake:</b> testing everything at once in the final program; when it fails, you cannot tell which task is broken.</div></div></div>
+  <div class="title">Step 1: One Frame from the Camera</div><div class="rule"></div>
+  <div class="body"><div class="code-panel w62 fitbox" data-start="19" data-floor="13"><div class="code-header"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span>&nbsp;YourName_S51_step_1.py<span class="ipo">Input &#8594; Process &#8594; Output</span></div><pre><span class="sec"># 1. Input: one frame from the live camera, and the YOLO model</span>
+import os, certifi
+os.environ[&quot;OPENCV_FFMPEG_CAPTURE_OPTIONS&quot;] = f&quot;ca_file;{certifi.where()}&quot;
+import cv2
+from ultralytics import YOLO
+
+URL = &quot;https://tcnvr5.taichung.gov.tw/dc887d45&quot;  # Taiwan Blvd / Liming Rd
+camera = cv2.VideoCapture(URL)
+ok, frame = camera.read()
+camera.release()
+model = YOLO(&quot;yolo11n.pt&quot;)
+
+<span class="sec"># 2. Process: find the cars in this one frame (class 2 = car)</span>
+result = model(frame, classes=[2], verbose=False)[0]
+
+<span class="sec"># 3. Output: what arrived, and the picture with boxes; press any key</span>
+print(&quot;Frame arrived:&quot;, ok, &quot;| size:&quot;, frame.shape)
+cv2.imshow(&quot;One frame&quot;, result.plot())
+cv2.waitKey(0)
+cv2.destroyAllWindows()</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li><code>camera.read()</code> gives <code>ok</code> and one <code>frame</code>: task 1</li><li><code>model(frame, classes=[2])[0]</code>: the cars: task 2</li><li><code>waitKey(0)</code> waits for any key</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Frame arrived: True | size: (360, 640, 3)
+A window shows the frame with a box around each car.</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>model.names[2]</code> is <code>car</code>; the model knows <code>80</code> classes</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 16</span></div>
 </section>
 
