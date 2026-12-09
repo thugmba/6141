@@ -2,3 +2,4 @@ node_modules/
 handouts/build/
 __pycache__/
 *.pt
+campus_camera_url.txt
