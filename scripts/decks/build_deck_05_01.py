@@ -107,7 +107,16 @@ def code_slide(kicker, title, fname, code, how, out, check, start="21", width="w
 
 
 
-slide("The Problem", "Session 5.1: Can I Write a Program That Counts the Cars?",
+slide("Live Demo", "Session 5.1: What Can AI See? A Live Demo",
+      '<div class="figrow" style="grid-template-columns: 1.45fr 1fr;">' + fig("demo_all", "A box around every object, and a count for each kind")
+      + '<div class="card fitbox" data-start="22"><div class="tag">WATCH THREE THINGS</div>'
+      + ul(["**Boxes:** one around each object",
+            "**Name + number:** what it is, and how sure the AI is (0 to 1)",
+            "**Counts** at the top, updated many times a second",
+            "Today: build a program like this, **starting from a problem**"])
+      + "</div></div>")
+
+slide("The Problem", "Can I Write a Program That Counts the Cars?",
       '<div class="stack">' + fig("problem", "Eight of Taichung's live traffic cameras")
       + '<div class="check"><b>The problem:</b> Taichung has 300+ live traffic cameras, but a camera shows a picture, not a number. '
         'Nobody can count the cars on every screen all day.</div></div>')

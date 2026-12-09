@@ -307,9 +307,20 @@ def yolo_tool():
     save(fig, "yolo")
 
 
+# 14. Opening demo: every kind of object, with a count for each
+def demo_all():
+    from collections import Counter
+    small, large = count(None)
+    found = Counter(small.names[int(c)] for c in small.boxes.cls)
+    img = large.plot(line_width=3, font_size=22)
+    cv2.rectangle(img, (0, 0), (img.shape[1], 110), (0, 0, 0), -1)
+    cv2.putText(img, "  ".join(f"{k}: {v}" for k, v in found.most_common(5)), (25, 78), cv2.FONT_HERSHEY_SIMPLEX, 2.2, (255, 255, 255), 5)
+    save_png(img, "demo_all")
+
+
 if __name__ == "__main__":
     for old in ["scooters", "confidence", "pixels"]:
         (OUT / f"session_05_01_fig_{old}.png").unlink(missing_ok=True)
     problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline()
-    video_frames(); pixel_grid(); pixel_xy(); opencv_tools(); yolo_tool()
+    video_frames(); pixel_grid(); pixel_xy(); opencv_tools(); yolo_tool(); demo_all()
     print("Wrote", len(list(OUT.glob("session_05_01_fig_*.png"))), "figures to assets/")
