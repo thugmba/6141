@@ -128,8 +128,8 @@ slide("Plan", "Find a Package for Each Task",
       '<div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div>'
       + '<ol class="tight"><li>Describe the task in plain words</li>'
         '<li>Search, or ask the AI Agent Chat: <i>"Which Python package can read a live video stream from a URL? Show a 5-line example."</i></li>'
-        '<li>Check its page on <b>PyPI</b>: widely used, recently updated, free?</li>'
-        '<li>Install with <code>pip</code>, then test it on one small job (Step 1)</li></ol>'
+        '<li>Open its page on <b>PyPI</b> (pypi.org), the free online store of Python packages where <code>pip</code> downloads from: recently updated? clear examples?</li>'
+        '<li>Install with <code>pip</code>, then test it on one small job (the computer check)</li></ol>'
       + '</div><div class="card fitbox" data-start="23"><div class="tag">TODAY&#39;S TWO PACKAGES</div>'
       + ul(["**OpenCV** (`cv2`): reads video, draws text, shows a window: tasks 1, 3, 4",
             "**Ultralytics YOLO**: an AI model already trained by others to find cars, buses, people: task 2",
