@@ -458,7 +458,7 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
 </section>
 
 <section class="slide">
-  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Plan</span></div>
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Packages</span></div>
   <div class="title">What YOLO Gives Back for Each Car</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_01_fig_one_box.png" alt="A box, a name, and a confidence"></div><div class="check">One box per car, so <b>the number of boxes is the number of cars</b>. Cameras also film people and plates: keep only the numbers, never the pictures.</div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 25</span></div>
@@ -497,7 +497,7 @@ print(&quot;GPU: NVIDIA&quot;, torch.cuda.is_available(), &quot;| Apple&quot;, t
 print(f&quot;One frame: {ms:.0f} ms, about {1000 / ms:.0f} frames per second&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">HOW IT WORKS</div><ul class="tight"><li>Imports work: the packages are installed</li><li>GPU <code>False</code> is fine: the main processor runs it</li><li>Under 250 ms per frame: keeps up with the camera</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Python 3.13.5 on Darwin arm64
 OpenCV 5.1.0 | ultralytics 8.4.231 | pandas 3.1.2
 GPU: NVIDIA False | Apple True
-One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> uses the saved frame, so it works without the camera</p></div></div></div>
+One frame: 14 ms, about 72 frames per second</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> change <code>range(10)</code> to <code>range(30)</code>: the time per frame stays about the same</p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 25</span></div>
 </section>
 
@@ -600,7 +600,7 @@ going up 2 to 4 times a second.</div></div><div class="check fitbox" data-start=
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 3</span></div>
   <div class="title">Step 3: The Seven Inputs of cv2.putText()</div><div class="rule"></div>
-  <div class="body"><div class="figrow" style="grid-template-columns: 1fr 1.1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_frame_number.png" alt="The frame with Frame: 15 in red"></div><div class="card fitbox" data-start="22"><table class="mdtable"><thead><tr><th>Input</th><th>In the code</th></tr></thead><tbody><tr><td>picture</td><td><code>picture</code></td></tr><tr><td>text</td><td><code>f&quot;Frame: {count}&quot;</code></td></tr><tr><td>position</td><td><code>(20, 60)</code>: left, top</td></tr><tr><td>font</td><td><code>cv2.FONT_HERSHEY_SIMPLEX</code></td></tr><tr><td>size</td><td><code>2</code></td></tr><tr><td>color</td><td><code>(0, 0, 255)</code>: <b>(Blue, Green, Red)</b> = red</td></tr><tr><td>thickness</td><td><code>4</code></td></tr></tbody></table></div></div></div>
+  <div class="body"><div class="figrow" style="grid-template-columns: 1fr 1.1fr;"><div class="figbox"><img src="../assets/session_05_01_fig_frame_number.png" alt="The frame with Frame: 15 in red"></div><div class="card fitbox" data-start="22"><table class="mdtable"><thead><tr><th>Input</th><th>In the code</th></tr></thead><tbody><tr><td>picture</td><td><code>picture</code></td></tr><tr><td>text</td><td><code>f&quot;Frame: {count}&quot;</code></td></tr><tr><td>position</td><td><code>(20, 60)</code>: x, y of the text&#x27;s bottom-left corner</td></tr><tr><td>font</td><td><code>cv2.FONT_HERSHEY_SIMPLEX</code></td></tr><tr><td>size</td><td><code>2</code></td></tr><tr><td>color</td><td><code>(0, 0, 255)</code>: <b>(Blue, Green, Red)</b> = red</td></tr><tr><td>thickness</td><td><code>4</code></td></tr></tbody></table></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 21 / 25</span></div>
 </section>
 

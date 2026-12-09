@@ -276,8 +276,8 @@ def opencv_tools():
     ax.text(12.6, 4.38, "Taichung traffic camera", fontsize=14, va="center")
     ax.imshow(txt, extent=(12.55, 15.8, 2.25, 4.13), zorder=1)
     ax.text(14.17, 1.85, "a window on screen", ha="center", fontsize=20)
-    box(ax, 2.2, 0.15, 11.6, 1.0, "also:  cv2.imread(\"photo.jpg\") reads a picture file;  cv2.imwrite(\"out.jpg\", picture) saves one",
-        "#FEF3C7", AMBER, size=20)
+    box(ax, 1.0, 0.15, 14.0, 1.0, "also:  cv2.imread(\"photo.jpg\") reads a picture file;  cv2.imwrite(\"out.jpg\", picture) saves one",
+        "#FEF3C7", AMBER, size=18)
     save(fig, "opencv")
 
 
@@ -287,8 +287,8 @@ def yolo_tool():
     raw = rgb(cv2.resize(frame, (320, 180)))
     out = rgb(cv2.resize(large.plot(line_width=3, font_size=26), (640, 360)))
     order = small.boxes.conf.argsort(descending=True)[:3]
-    fig, ax = plt.subplots(figsize=(16.5, 5.2))
-    ax.set_xlim(0, 16.5); ax.set_ylim(0, 5.2); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(17, 5.2))
+    ax.set_xlim(0, 17); ax.set_ylim(0, 5.2); ax.axis("off")
     ax.imshow(raw, extent=(0.1, 3.5, 2.3, 4.2125))
     ax.text(1.8, 1.9, "in: one frame", ha="center", fontsize=22)
     arrow(ax, 3.55, 3.25, 4.4, 3.25)
@@ -298,7 +298,7 @@ def yolo_tool():
     ax.imshow(out, extent=(8.5, 12.1, 2.25, 4.275))
     ax.text(10.3, 1.9, "out: the boxes", ha="center", fontsize=22)
     lines = [f"car {float(small.boxes.conf[i]):.2f} at {tuple(int(v) for v in small.boxes.xyxy[i][:2].tolist())}" for i in order]
-    box(ax, 12.3, 1.6, 4.1, 3.3, "", "#F8FAFC", MUTED)
+    box(ax, 12.3, 1.6, 4.6, 3.3, "", "#F8FAFC", MUTED)
     ax.text(12.5, 4.6, f"{len(small.boxes)} answers, e.g.:", fontsize=20, weight="bold", color=RED, va="center")
     for k, t in enumerate(lines):
         ax.text(12.45, 4.0 - k * 0.6, t, fontsize=17, family="DejaVu Sans Mono", va="center")

@@ -186,7 +186,7 @@ slide("Packages", "YOLO: Picture In, Boxes Out",
       '<div class="stack">' + fig("yolo", "YOLO takes a frame and returns boxes")
       + '<div class="check">YOLO does task 2. We do not teach it what a car is: others already trained it. We only read its answer.</div></div>')
 
-slide("Plan", "What YOLO Gives Back for Each Car",
+slide("Packages", "What YOLO Gives Back for Each Car",
       '<div class="stack">' + fig("one_box", "A box, a name, and a confidence")
       + '<div class="check">One box per car, so <b>the number of boxes is the number of cars</b>. '
         'Cameras also film people and plates: keep only the numbers, never the pictures.</div></div>')
@@ -205,7 +205,7 @@ code_slide("Check", "Before Step 1: Check the Computer", "YourName_S51_check.py"
            ["Imports work: the packages are installed",
             "GPU `False` is fine: the main processor runs it",
             "Under 250 ms per frame: keeps up with the camera"],
-           next(o for o in outs if "One frame" in o), "uses the saved frame, so it works without the camera", start="19", width="w62", wrap=True)
+           next(o for o in outs if "One frame" in o), "change `range(10)` to `range(30)`: the time per frame stays about the same", start="19", width="w62", wrap=True)
 
 code_slide("Step 1", "Step 1: One Frame from the Camera", "YourName_S51_step_1.py", codes[1],
            ["`camera.read()` gives `ok` and one `frame`: task 1",
@@ -231,7 +231,7 @@ code_slide("Step 3", "Step 3: Write a Number on the Screen", "YourName_S51_step_
 slide("Step 3", "Step 3: The Seven Inputs of cv2.putText()",
       '<div class="figrow" style="grid-template-columns: 1fr 1.1fr;">' + fig("frame_number", "The frame with Frame: 15 in red")
       + '<div class="card fitbox" data-start="22">'
-      + table([["Input", "In the code"], ["picture", "`picture`"], ["text", "`f\"Frame: {count}\"`"], ["position", "`(20, 60)`: left, top"],
+      + table([["Input", "In the code"], ["picture", "`picture`"], ["text", "`f\"Frame: {count}\"`"], ["position", "`(20, 60)`: x, y of the text's bottom-left corner"],
                ["font", "`cv2.FONT_HERSHEY_SIMPLEX`"], ["size", "`2`"], ["color", "`(0, 0, 255)`: **(Blue, Green, Red)** = red"], ["thickness", "`4`"]])
       + "</div></div>")
 
