@@ -1,7 +1,7 @@
 # Session 5.1 opening demo (instructor only): YOLO looks at a live camera.
 # Needs: python3 -m pip install ultralytics   (Windows: python -m pip install ultralytics)
 # Run: python3 demo_live.py   (Windows: python demo_live.py)
-# The three model files (about 6 MB each) download on the first run.
+# The model files download on the first run (three of about 6 MB, one of 110 MB).
 #
 # Click the buttons under the video:
 #   Camera:  Tunghai main gate (1920 x 1080, about 20 frames/s)
@@ -10,6 +10,8 @@
 #   View:    Detect  = a box around each object
 #            Segment = the exact shape of each object, pixel by pixel
 #            Pose    = the body joints and skeleton of each person
+#            Small vs Big = the small model (yolo11n, 6 MB) and the big one (yolo11x, 110 MB)
+#                      side by side: the big AI finds more far-away objects but is slower
 #   Find:    People, Cars, Motorcycles, or All (all 80 kinds; Pose finds people only)
 #   Challenge (or the c key): Human vs AI
 #            1st click: the video freezes; the class has 5 seconds to count (People, Cars,
@@ -54,6 +56,7 @@ VIEWS = [  # button label, model file
     ("Detect", "yolo11n.pt"),
     ("Segment", "yolo11n-seg.pt"),
     ("Pose", "yolo11n-pose.pt"),
+    ("Small vs Big", "yolo11x.pt"),  # the big model, side by side with the small yolo11n.pt
 ]
 TARGETS = [  # button label, YOLO class numbers (None = all 80 kinds)
     ("People", [0]),
@@ -254,6 +257,28 @@ def draw_challenge():
     return picture
 
 
+def draw_compare(frame, label, classes, imgsz):
+    """Small vs Big: the same frame through the small and the big model, side by side."""
+    picture = np.zeros((H, W, 3), np.uint8)
+    banner(picture, f"Small AI vs Big AI: {label}")
+    h, w = frame.shape[:2]
+    for k, (name, model) in enumerate([("Small AI: yolo11n (6 MB)", models[0]), ("Big AI: yolo11x (110 MB)", models[3])]):
+        result = model(frame, classes=classes, imgsz=imgsz, verbose=False)[0]
+        found = Counter(model.names[int(c)] for c in result.boxes.cls)
+        panel = cv2.resize(result.plot(labels=False, conf=False, line_width=max(2, w // 320)), (W // 2 - 10, (W // 2 - 10) * 9 // 16))
+        x = k * (W // 2) + 5
+        picture[170:170 + panel.shape[0], x:x + panel.shape[1]] = panel
+        color = (0, 220, 255) if k == 0 else (0, 255, 0)
+        cv2.putText(picture, name, (x, 150), cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2)
+        cv2.putText(picture, f"found {len(result.boxes)}  in {result.speed['inference']:.0f} ms", (x, 560),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.1, color, 3)
+        summary = ", ".join(f"{n} {c}" for c, n in found.most_common(4))
+        cv2.putText(picture, summary, (x, 605), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+    cv2.putText(picture, "Same picture, two AIs: which finds more, and which is faster?", (15, H - 40),
+                cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+    return picture
+
+
 canvas = np.zeros((H + BAR, W, 3), np.uint8)
 cv2.namedWindow(TITLE)
 cv2.setMouseCallback(TITLE, on_mouse)
@@ -295,16 +320,19 @@ while True:
             label, classes = TARGETS[state["target"]]
             if view == "Pose":
                 label, classes = "People", None  # the pose model knows people only
-            result = model(frame, classes=classes, imgsz=imgsz, verbose=False)[0]
-            found = Counter(model.names[int(c)] for c in result.boxes.cls)
-            drawn = draw_shapes(frame, result, model.names) if view == "Segment" else result.plot()
-            picture = cv2.resize(drawn, (W, H))
-            summary = "  ".join(f"{k}: {n}" for k, n in found.most_common(5))
-            cv2.rectangle(picture, (0, 0), (W, 70), (0, 0, 0), -1)
-            cv2.putText(picture, f"{view} {label} -> " + (summary or "none found"), (15, 48),
-                        cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 3)
-            cv2.putText(picture, f"AI: {result.speed['inference']:.0f} ms per frame", (930, H - 20),
-                        cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+            if view == "Small vs Big":
+                picture = draw_compare(frame, label, classes, imgsz)
+            else:
+                result = model(frame, classes=classes, imgsz=imgsz, verbose=False)[0]
+                found = Counter(model.names[int(c)] for c in result.boxes.cls)
+                drawn = draw_shapes(frame, result, model.names) if view == "Segment" else result.plot()
+                picture = cv2.resize(drawn, (W, H))
+                summary = "  ".join(f"{k}: {n}" for k, n in found.most_common(5))
+                cv2.rectangle(picture, (0, 0), (W, 70), (0, 0, 0), -1)
+                cv2.putText(picture, f"{view} {label} -> " + (summary or "none found"), (15, 48),
+                            cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 3)
+                cv2.putText(picture, f"AI: {result.speed['inference']:.0f} ms per frame", (930, H - 20),
+                            cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
         else:
             picture = cv2.resize(frame, (W, H))
         canvas[:H] = picture
