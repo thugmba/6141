@@ -13,7 +13,7 @@
 #   Find:    People, Cars, Motorcycles, or All (all 80 kinds; Pose finds people only)
 #   Challenge (or the c key): Human vs AI
 #            1st click: the video freezes; the class has 5 seconds to count (People, Cars,
-#                       Motorcycles, or for All: people and cars), shown by a countdown
+#                       Motorcycles, or for All: people, cars, and motorcycles), shown by a countdown
 #            2nd click: the AI counts the same frozen picture; each object gets a number,
 #                       and the AI's time is shown next to the class's 5 seconds
 #            3rd click: back to the live video
@@ -187,7 +187,7 @@ def draw_bar(canvas):
 
 # Human vs AI: which objects the class counts for each Find button
 CHALLENGE = {"People": ("people", [0]), "Cars": ("cars", [2]), "Motorcycles": ("motorcycles", [3]),
-             "All": ("people and cars", [0, 2])}
+             "All": ("people, cars, and motorcycles", [0, 2, 3])}
 
 
 def next_challenge_step():
