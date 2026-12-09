@@ -5,12 +5,13 @@
 #   Windows:  python -m pip install ultralytics
 #   ultralytics also installs OpenCV, numpy, certifi, and torch.
 #
-# Windows with an NVIDIA graphics card: pip installs a torch that uses only the CPU.
-# Then the Small vs Big view needs over 0.5 s per frame. Replace torch with the GPU
-# version (cu128 works for RTX 50 series cards and older ones):
+# GPU: the program checks by itself and uses an NVIDIA card (Windows, Linux), the Apple
+# GPU (Mac), or else the CPU. The button bar shows "AI runs on: ...".
+#   - With the CPU only, the campus camera is looked at in a smaller size to keep up,
+#     and the Small vs Big view is slow (the big AI needs over 0.5 s per frame).
+#   - Windows with an NVIDIA card: pip installs a torch that uses only the CPU. The
+#     program then prints this command in the Terminal; run it once and start again:
 #   python -m pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128
-# Mac and Linux need no extra step. The GPU works if "AI: ... ms per frame"
-# (bottom right) shows about 10 ms in the Detect view.
 #
 # Run:
 #   Mac:      python3 demo_live.py
@@ -40,19 +41,18 @@
 # On the first run, paste it when asked; it is saved next to this script in
 # campus_camera_url.txt, which git ignores, and read from there afterwards.
 #
-# If the AI's time per frame goes above 50 ms (no GPU), change 1280 to 960 or 640 in CAMERAS.
-#
 # Camera servers send frames in bursts. To play smoothly, a background thread
 # keeps reading frames into a buffer, and the main loop shows them at the
 # camera's own frame rate.
 
 # 1. Input: the cameras, the choices, and the three YOLO models
-import os, time, threading, urllib.request, certifi
+import os, shutil, time, threading, urllib.request, certifi
 from pathlib import Path
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = f"ca_file;{certifi.where()}"
 import cv2
 import numpy as np
 from collections import Counter, deque
+import torch
 from ultralytics import YOLO
 
 HERE = Path(__file__).resolve().parent
@@ -67,6 +67,20 @@ CAMERAS = [  # name, stream URL, frames per second, size the AI looks at (bigger
     ("Tunghai main gate", CAMPUS_URL, 20, 1280),  # 1920 x 1080 video: look at 1280 to find far people
     ("Taichung Taiwan Blvd", "https://tcnvr5.taichung.gov.tw/dc887d45", 4, 640),  # 640 x 360 video
 ]
+
+# Which processor runs the AI? The program checks by itself; nothing to set.
+if torch.cuda.is_available():  # NVIDIA graphics card (Windows or Linux)
+    DEVICE, RUNNING_ON = "cuda", torch.cuda.get_device_name(0)
+elif torch.backends.mps.is_available():  # Apple silicon Mac
+    DEVICE, RUNNING_ON = "mps", "Apple GPU"
+else:
+    DEVICE, RUNNING_ON = "cpu", "CPU only (no GPU)"
+    CAMERAS = [(name, url, fps, 640) for name, url, fps, _ in CAMERAS]  # look at a smaller picture to keep up
+    if shutil.which("nvidia-smi"):  # an NVIDIA card is there, but this torch cannot use it
+        print("This computer has an NVIDIA card, but torch was installed for the CPU only.")
+        print("To use the card, run once and start again:")
+        print("  python -m pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128")
+print("The AI runs on:", RUNNING_ON)
 VIEWS = [  # button label, model file
     ("Detect", "yolo11n.pt"),
     ("Segment", "yolo11n-seg.pt"),
@@ -98,7 +112,7 @@ models = [load_model(file) for _, file in VIEWS]
 model_names = models[0].names
 for m in models:  # warm up once, so the first answer in class is as fast as the rest
     for _, _, _, size in CAMERAS:
-        m(np.zeros((360, 640, 3), np.uint8), imgsz=size, verbose=False)
+        m(np.zeros((360, 640, 3), np.uint8), imgsz=size, device=DEVICE, verbose=False)
 PLURAL = {"person": "people", "car": "cars", "motorcycle": "motorcycles"}
 VIVID = [(255, 0, 255), (0, 200, 255), (0, 255, 0), (255, 128, 0), (0, 0, 255),
          (255, 255, 0), (128, 0, 255), (0, 255, 255), (255, 0, 128), (0, 128, 255)]  # BGR
@@ -180,6 +194,8 @@ def draw_bar(canvas):
     canvas[H:] = (40, 40, 40)
     for text, (x, y) in LABELS:
         cv2.putText(canvas, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (200, 200, 200), 2)
+    x = max(b[3][2] for b in BUTTONS if b[0] == "challenge") + 30
+    cv2.putText(canvas, f"AI runs on: {RUNNING_ON}", (x, H + 39), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 1)
     pose = VIEWS[state["view"]][0] == "Pose"
     for kind, i, name, (x1, y1, x2, y2) in BUTTONS:
         if kind == "ai":
@@ -216,7 +232,7 @@ def next_challenge_step():
         what, classes = CHALLENGE[TARGETS[state["target"]][0]]
         imgsz = CAMERAS[state["camera"]][3]
         start = time.time()
-        result = models[0](state["frozen"], classes=classes, imgsz=imgsz, verbose=False)[0]
+        result = models[0](state["frozen"], classes=classes, imgsz=imgsz, device=DEVICE, verbose=False)[0]
         state["answer"] = (result, (time.time() - start) * 1000)
         state["challenge"] = "reveal"
     else:
@@ -278,7 +294,7 @@ def draw_compare(frame, label, classes, imgsz):
     banner(picture, f"Small AI vs Big AI: {label}")
     h, w = frame.shape[:2]
     for k, (name, model) in enumerate([("Small AI: yolo11n (6 MB)", models[0]), ("Big AI: yolo11x (110 MB)", models[3])]):
-        result = model(frame, classes=classes, imgsz=imgsz, verbose=False)[0]
+        result = model(frame, classes=classes, imgsz=imgsz, device=DEVICE, verbose=False)[0]
         found = Counter(model.names[int(c)] for c in result.boxes.cls)
         panel = cv2.resize(result.plot(labels=False, conf=False, line_width=max(2, w // 320)), (W // 2 - 10, (W // 2 - 10) * 9 // 16))
         x = k * (W // 2) + 5
@@ -338,7 +354,7 @@ while True:
             if view == "Small vs Big":
                 picture = draw_compare(frame, label, classes, imgsz)
             else:
-                result = model(frame, classes=classes, imgsz=imgsz, verbose=False)[0]
+                result = model(frame, classes=classes, imgsz=imgsz, device=DEVICE, verbose=False)[0]
                 found = Counter(model.names[int(c)] for c in result.boxes.cls)
                 drawn = draw_shapes(frame, result, model.names) if view == "Segment" else result.plot()
                 picture = cv2.resize(drawn, (W, H))
