@@ -124,6 +124,11 @@ slide("Plan", "Plan First: Split the Problem into Tasks",
       + '<div class="check">Ask: what must happen, in what order, for <b>one</b> picture? Then repeat it for every picture '
         '(a video is a series of <b>frames</b>, 2 to 4 per second).</div></div>')
 
+slide("Plan", "Basics: A Video Is Pictures; a Picture Is Pixels",
+      '<div class="stack">' + fig("pixels", "Frames one after another; a grid of pixels; an address (x, y) from the top-left corner")
+      + '<div class="check">A frame from this camera: 640 x 360 pixels, each a color <b>(Blue, Green, Red)</b>. '
+        'Addresses start at <code>(0, 0)</code>, top-left; <b>y grows down</b>. The code uses them: <code>frame.shape</code>, YOLO boxes, <code>putText</code> positions.</div></div>')
+
 slide("Plan", "Find a Package for Each Task",
       '<div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div>'
       + '<ol class="tight"><li>Describe the task in plain words</li>'
@@ -170,14 +175,6 @@ code_slide("Step 2", "Step 2: Show the Live Video with the Cars", "YourName_S51_
             "`[0]`: the result for this frame; `result.plot()` draws the boxes"],
            "A window opens: the live camera with a box around each car.\nClick the window, then press q to stop.",
            "`classes=[2, 3, 5]`: scooters and buses get their own boxes", start="19", width="w62", wrap=True)
-
-slide("Step 2", "Step 2: What You See",
-      '<div class="figrow" style="grid-template-columns: 1.45fr 1fr;">' + fig("detect", "The live frame with a box around each car")
-      + '<div class="card fitbox" data-start="22">'
-      + ul(["The picture changes 2 to 4 times a second; the boxes follow the cars",
-            "Small cars far away are sometimes missed",
-            "**Common mistake:** forgetting `[0]`: `model(frame)` returns a list"])
-      + "</div></div>")
 
 code_slide("Step 3", "Step 3: Write a Number on the Screen", "YourName_S51_step_3.py", codes[3],
            ["`count = 0` once, before the loop",

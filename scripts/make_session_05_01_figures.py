@@ -4,7 +4,8 @@
 Every detection picture runs the same YOLO model as the code in 6141.md on the saved
 camera frame data/session_05_01_frame.jpg, so the counts match the text (11 cars). The pictures show the
 original frame's detections drawn on a 2x enlarged copy, so labels stay sharp.
-Needs: python -m pip install ultralytics matplotlib (run it inside the .venv that has YOLO).
+Needs: python -m pip install ultralytics matplotlib.
+The pixels figure also reads data/session_05_01_sequence.jpg: three live frames from the same camera, side by side.
 Usage: python scripts/make_session_05_01_figures.py [path/to/yolo11n.pt]
 """
 import sys
@@ -185,8 +186,67 @@ def pipeline():
     save(fig, "pipeline")
 
 
+# 9. Basics: a video is frames, a frame is pixels, a pixel has an address (x, y)
+def pixels():
+    seq = cv2.imread(str(ROOT / "data" / "session_05_01_sequence.jpg"))
+    frames = [seq[:, i * 640:(i + 1) * 640] for i in range(3)]
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.6), gridspec_kw={"width_ratios": [1.05, 1, 1.05], "wspace": 0.16})
+
+    # 1. a video = frames, one after another
+    ax = axes[0]; ax.set_xlim(0, 10); ax.set_ylim(0, 7.2); ax.axis("off")
+    for k, f in enumerate(frames):
+        x, y = 0.2 + k * 1.75, 3.9 - k * 1.25
+        ax.imshow(rgb(f), extent=(x, x + 5.6, y, y + 3.15), zorder=k + 1)
+        ax.add_patch(plt.Rectangle((x, y), 5.6, 3.15, fill=False, ec=INK, lw=1.5, zorder=k + 1))
+        ax.text(x + 5.75, y + 2.9 if k < 2 else y + 1.6, f"Frame {k + 1}", fontsize=17, weight="bold", color=BLUE, va="center", zorder=5)
+    arrow(ax, 0.6, 0.75, 8.6, 0.75, RED)
+    ax.text(4.6, 0.25, "time: about 4 frames each second", ha="center", fontsize=17, color=RED, weight="bold")
+    ax.set_title("1. A video = pictures (frames)\none after another", fontsize=20, weight="bold", color=INK)
+
+    # 2. a frame = a grid of pixels, each one color (zoom into the orange shop sign)
+    ax = axes[1]; ax.axis("off")
+    x0, y0, w, h = 118, 8, 14, 9
+    crop = frames[2][y0:y0 + h, x0:x0 + w]
+    ax.imshow(rgb(crop), interpolation="nearest", extent=(0, w, h, 0))
+    for i in range(w + 1):
+        ax.plot([i, i], [0, h], color="white", lw=1.2)
+    for j in range(h + 1):
+        ax.plot([0, w], [j, j], color="white", lw=1.2)
+    px, py = 3, 2
+    ax.add_patch(plt.Rectangle((px, py), 1, 1, fill=False, ec=BLUE, lw=4))
+    b, g, r = [int(v) for v in crop[py, px]]
+    ax.set_xlim(-0.3, w + 0.3); ax.set_ylim(h + 5.3, -0.3)
+    thumb = rgb(frames[2])
+    ax.imshow(thumb, extent=(0, 6.4, h + 5.1, h + 1.5))
+    sx, sy = 6.4 / 640, 3.6 / 360
+    ax.add_patch(plt.Rectangle((x0 * sx - 0.2, h + 1.5 + y0 * sy - 0.05), 0.55, 0.45, fill=False, ec=RED, lw=3.5, zorder=6, clip_on=False))
+    ax.text(6.9, h + 2.2, "zoomed from the\nred square", fontsize=16, color=RED, va="center", linespacing=1.2)
+    ax.text(6.9, h + 4.2, f"blue pixel: (B, G, R)\n= ({b}, {g}, {r})", fontsize=16, color=BLUE, weight="bold", va="center", linespacing=1.2)
+    ax.set_title("2. A frame = a grid of pixels\neach pixel is one color", fontsize=20, weight="bold", color=INK)
+
+    # 3. each pixel has an address (x, y), counted from the top-left corner
+    ax = axes[2]
+    ax.imshow(rgb(frame), extent=(0, 640, 360, 0))
+    ax.set_xlim(0, 640); ax.set_ylim(360, 0)
+    ax.xaxis.tick_top(); ax.set_xticks([0, 160, 320, 480, 640]); ax.set_yticks([0, 90, 180, 270, 360])
+    ax.tick_params(labelsize=14)
+    ax.add_patch(plt.Rectangle((188, 113), 86, 59, fill=False, ec=BLUE, lw=3))
+    lab = dict(fc="white", ec="none", pad=2)
+    ax.plot([188, 274], [113, 172], "o", color=BLUE, ms=8, ls="none")
+    ax.text(196, 100, "(188, 113)", fontsize=16, weight="bold", color=BLUE, va="center", bbox=lab)
+    ax.text(282, 190, "(274, 172)", fontsize=16, weight="bold", color=BLUE, va="center", bbox=lab)
+    ax.plot(20, 60, "o", color=RED, ms=9)
+    ax.text(30, 42, "(20, 60)", fontsize=16, weight="bold", color=RED, va="center", bbox=lab)
+    ax.annotate("", xy=(200, 330), xytext=(15, 330), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3, mutation_scale=22))
+    ax.text(210, 330, "x grows to the right", color=RED, fontsize=15, weight="bold", va="center", bbox=lab)
+    ax.annotate("", xy=(618, 300), xytext=(618, 110), arrowprops=dict(arrowstyle="-|>", color=RED, lw=3, mutation_scale=22))
+    ax.text(600, 205, "y grows\ndown", color=RED, fontsize=15, weight="bold", ha="right", va="center", bbox=lab)
+    ax.set_title("3. Each pixel has an address (x, y)\n(0, 0) is the top-left corner", fontsize=20, weight="bold", color=INK, pad=30)
+    save(fig, "pixels")
+
+
 if __name__ == "__main__":
     for old in ["scooters", "confidence"]:
         (OUT / f"session_05_01_fig_{old}.png").unlink(missing_ok=True)
-    problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline()
+    problem(); detected(); counted(); frame_number(); busy(); one_box(); tasks(); pipeline(); pixels()
     print("Wrote", len(list(OUT.glob("session_05_01_fig_*.png"))), "figures to assets/")
