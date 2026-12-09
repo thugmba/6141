@@ -171,16 +171,12 @@ slide("Basics", "Basic 3: Each Pixel Has an Address (x, y)",
         '<code>y</code> from the top: <b>y grows down</b>. YOLO boxes and <code>putText</code> positions are pixel addresses.</div></div>')
 
 slide("Plan", "Find a Package for Each Task",
-      '<div class="grid2" style="grid-template-columns: 1fr 1fr;"><div class="card fitbox" data-start="23"><div class="tag">HOW TO FIND ONE</div>'
-      + '<ol class="tight"><li>Describe the task in plain words</li>'
+      '<div class="stack"><div class="card fitbox" data-start="26"><div class="tag">HOW TO FIND ONE</div>'
+      + '<ol class="tight"><li>Describe the task in plain words: <i>"read live video from a web address in Python"</i></li>'
         '<li>Search, or ask the AI Agent Chat: <i>"Which Python package can read a live video stream from a URL? Show a 5-line example."</i></li>'
         '<li>Open its page on <b>PyPI</b> (pypi.org), the free online store of Python packages where <code>pip</code> downloads from: recently updated? clear examples?</li>'
         '<li>Install with <code>pip</code>, then test it on one small job (the computer check)</li></ol>'
-      + '</div><div class="card fitbox" data-start="23"><div class="tag">TODAY&#39;S TWO PACKAGES</div>'
-      + ul(["**OpenCV** (`cv2`): reads video, draws text, shows a window: tasks 1, 3, 4",
-            "**Ultralytics YOLO**: an AI model already trained by others to find cars, buses, people: task 2",
-            "We use YOLO like a calculator: give it a picture, read its answer"])
-      + "</div></div>")
+      + '</div><div class="check">Today this gives two packages: <b>OpenCV</b> for tasks 1, 3, and 4, and <b>Ultralytics YOLO</b> for task 2.</div></div>')
 
 slide("Packages", "OpenCV: Read Video, Draw, Show",
       '<div class="stack">' + fig("opencv", "OpenCV reads, draws, and shows pictures")
