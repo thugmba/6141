@@ -1,7 +1,22 @@
 # Session 5.1 opening demo (instructor only): YOLO looks at a live camera.
-# Needs: python3 -m pip install ultralytics   (Windows: python -m pip install ultralytics)
-# Run: python3 demo_live.py   (Windows: python demo_live.py)
-# The model files download on the first run (three of about 6 MB, one of 110 MB).
+#
+# Setup (once, in the Terminal):
+#   Mac:      python3 -m pip install ultralytics
+#   Windows:  python -m pip install ultralytics
+#   ultralytics also installs OpenCV, numpy, certifi, and torch.
+#
+# Windows with an NVIDIA graphics card: pip installs a torch that uses only the CPU.
+# Then the Small vs Big view needs over 0.5 s per frame. Replace torch with the GPU
+# version (cu128 works for RTX 50 series cards and older ones):
+#   python -m pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# Mac and Linux need no extra step. The GPU works if "AI: ... ms per frame"
+# (bottom right) shows about 10 ms in the Detect view.
+#
+# Run:
+#   Mac:      python3 demo_live.py
+#   Windows:  python demo_live.py
+# The first run takes longer: the model files download (three of about 6 MB, one of
+# 110 MB), and the program asks for the campus camera's address (see below).
 #
 # Click the buttons under the video:
 #   Camera:  Tunghai main gate (1920 x 1080, about 20 frames/s)
