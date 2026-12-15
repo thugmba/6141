@@ -143,7 +143,7 @@ slide("Setup", "Nothing New to Install; Four Photos",
       '<div class="grid2" style="grid-template-columns: 1fr 1.3fr;"><div class="card fitbox" data-start="22"><div class="tag">READY FROM SESSION 5.1</div>'
       + ul(["Same packages (`ultralytics`), same `yolo11n.pt`",
             "**No live camera:** saved photos, so everyone gets the same numbers",
-            "Scripts: `YourName_S52_queue.py`, `..._scooters.py`, `..._fruit.py`",
+            "**One new file per task:** copy, rename, change only the copy",
             "Photos of people are personal data: keep the numbers, not the photos"])
       + '</div><div class="card fitbox" data-start="22"><div class="tag">THE PHOTOS (data folder)</div>'
       + ul(["`queue.jpg`: Step 1 (CC0)", "`scooters.jpg`: Step 2 (CC0)",
@@ -243,7 +243,7 @@ def ex_slide(n, level, title, goal, file, steps, check):
 
 ex_slide(1, "Guided", "Change the Rules",
          "change only the business numbers; the counts stay the same",
-         "your three Step scripts",
+         "four new files: `YourName_S52_ex1_queue.py`, `..._ex1_scooters.py`, `..._ex1_fruit.py`, `..._ex1_full.py`",
          ["Lunch rush: `wait = people * 0.75` (45 s per person)",
           "Repairs: `SPACES = 15`; restock earlier: `LIMIT = 6`",
           "`SPACES = 10`: add an `if` so the picture says `FULL`"],
@@ -259,7 +259,7 @@ ex_slide(3, "Advanced", "Your Own Business",
          "choose a business, a photo, what to count, and a rule; then check the AI",
          "`YourName_S52_my_business.py`, `YourName_S52_my_business.docx` (Word)",
          ["Your own photo: drink fridge, YouBike station, free chairs, ... (objects, not faces)",
-          "Copy the closest Step script; make the three changes; save `my_business.jpg`",
+          "Copy the closest Step script as `YourName_S52_my_business.py`; make the three changes; save `my_business.jpg`",
           "Memo: problem, AI result, check (your own count), decision"],
          "a box around each object, the decision on the picture, one named business setting")
 

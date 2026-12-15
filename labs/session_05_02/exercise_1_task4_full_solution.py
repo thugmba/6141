@@ -1,9 +1,7 @@
-# Session 5.2, Exercise 1 (reference solution, instructor): Change the Rules
-# Steps 1 to 3 only change one number in each Step script:
-#   YourName_S52_queue.py:    wait = people * 0.75  -> People: 13 | Wait: 9.75 minutes
-#   YourName_S52_scooters.py: SPACES = 15           -> Scooters: 12 | Free spaces: 3
-#   YourName_S52_fruit.py:    LIMIT = 6             -> Restock: ['oranges', 'bananas']
-# Step 4 (below): SPACES = 10 and an if, so the picture says FULL.
+# Session 5.2, Exercise 1, Task 4 (reference solution, instructor): A Full Parking Area
+# Student file: YourName_S52_ex1_full.py, a copy of YourName_S52_ex1_scooters.py.
+# Change: SPACES = 10 and an if, so the picture says FULL; saved as ex1_full.jpg
+# Expected: Scooters: 12 | Free spaces: -2 | FULL
 # Run it from the course folder (with data/ and yolo11n.pt next to it).
 
 # 1. Input: the photo, the YOLO model, and the size of the parking area
@@ -27,5 +25,5 @@ print("Scooters:", scooters, "| Free spaces:", free, "|", message)
 picture = result.plot()
 cv2.putText(picture, message, (20, 60),
             cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 4)
-cv2.imwrite("scooters_free.jpg", picture)
-print("Saved: scooters_free.jpg")
+cv2.imwrite("ex1_full.jpg", picture)
+print("Saved: ex1_full.jpg")
