@@ -122,7 +122,8 @@ slide("Change 2", "What to Count Is a Class Number",
                ["`39` / `41`", "`bottle` / `cup`", "drink fridges, drink shops"],
                ["`46`, `47`, `49`", "`banana`, `apple`, `orange`", "fruit shops, cafeterias"],
                ["`56`", "`chair`", "free seats in a library or cafe"]])
-      + '</div><div class="check">Only <b>80 classes</b> (<code>print(model.names)</code>): no bubble tea, no guava. A drink is a <code>cup</code>.</div></div>')
+      + '</div><div class="check"><code>yolo11n.pt</code> knows the <b>80 COCO classes</b> (<code>print(model.names)</code>): no bubble tea, no mango; a drink is a <code>cup</code>. '
+        'Other models know other lists: <code>yolov8n-oiv7.pt</code> knows 601.</div></div>')
 
 slide("Change 3", "A Rule Turns a Number into a Decision",
       '<div class="stack"><div class="card big">'
@@ -153,13 +154,31 @@ slide("Setup", "Nothing New to Install; Four Photos",
 code_slide("Step 1", "Step 1: How Long Is the Wait?", "YourName_S52_queue.py", codes[0],
            ["Photo: `session_05_02_queue.jpg`",
             "Count: `classes=[0]`: people",
-            "Rule: `wait = people * 0.5` (30 s per person)"],
+            "Rule: `wait = people * 0.5` (30 s per person)",
+            "Name: `NAME = \"YourName\"`: your own name on the picture"],
            outs[1], "change `0.5` to `1`: `Wait: 13 minutes`; the count stays 13")
 
 fig_slide("Step 1", "Step 1: Look at the Picture", "queue", "The line with a box around each person and Wait: about 6.5 min",
           "CHECK THE COUNT", ["AI: **13** people; counting yourself: **13 or 14**",
                               "Close enough for a waiting time: here the AI can be trusted",
                               "Keep business numbers in one place, with a comment"])
+
+slide("Step 1: Extra", "Extra Practice: Other Lines from the Internet",
+      '<div class="grid2" style="grid-template-columns: 1fr 1.15fr;"><div class="card fitbox" data-start="22"><div class="tag">TRY IT</div>'
+      + '<p><b>Script:</b> copy Step 1 as <code>YourName_S52_other_lines.py</code></p>'
+      + '<ol class="tight"><li>Search: <i>people waiting in line</i>, <i>restaurant queue</i>, <i>bubble tea queue</i>, ...</li>'
+        '<li>Pick <b>five photos</b>, one of each kind on the right</li>'
+        '<li><b>Save image as</b> into <code>data</code>: <code>line_1.jpg</code> to <code>line_5.jpg</code></li>'
+        '<li>Change the names: <code>imread("data/line_1.jpg")</code>, <code>imwrite("line_1_wait.jpg", ...)</code>; run</li>'
+        '<li>AI count vs. your count: what <b>rule</b> do you find?</li></ol>'
+      + '</div><div class="card fitbox" data-start="22"><div class="tag">FIVE PHOTOS: WHEN IS THE COUNT WRONG?</div>'
+      + table([["Photo", "What it shows", "Result"],
+               ["1", "one line, seen from the side", "**close**"],
+               ["2", "packed: people behind others", "**too few**"],
+               ["3", "far away, or seen from above", "**too few**"],
+               ["4", "staff or people walking past", "**too many**"],
+               ["5", "posters, mannequins, reflections", "**too many**"]])
+      + '<p>Use the photos for practice only: do not share them again.</p></div></div>')
 
 code_slide("Step 2", "Step 2: How Many Spaces Are Free?", "YourName_S52_scooters.py", codes[1],
            ["Photo: `session_05_02_scooters.jpg`",
@@ -168,6 +187,23 @@ code_slide("Step 2", "Step 2: How Many Spaces Are Free?", "YourName_S52_scooters
            outs[2], "`SPACES = 15`: `Free spaces: 3`")
 
 step3 = codes[2].split("restock = []\n")
+slide("Step 2: Extra", "Extra Practice: YouBike, Which Angle Counts Best?",
+      '<div class="grid2" style="grid-template-columns: 1fr 1.15fr;"><div class="card fitbox" data-start="22"><div class="tag">TRY IT</div>'
+      + '<p><b>Script:</b> copy Step 2 as <code>YourName_S52_youbike.py</code></p>'
+      + '<ol class="tight"><li>Find <b>five YouBike station photos</b>, one for each angle on the right</li>'
+        '<li><b>Save image as</b> into <code>data</code>: <code>bike_1.jpg</code> to <code>bike_5.jpg</code></li>'
+        '<li>Change: <code>imread("data/bike_1.jpg")</code>, <code>imwrite("bike_1_free.jpg", ...)</code></li>'
+        '<li>Count bikes: <code>classes=[1]</code>; <code>SPACES</code> = docks in the photo</li>'
+        '<li>AI count vs. your count: what <b>rule</b> do you find?</li></ol>'
+      + '</div><div class="card fitbox" data-start="22"><div class="tag">FIVE PHOTOS: WHICH ANGLE?</div>'
+      + table([["Photo", "Camera angle", "Result"],
+               ["1", "front of the row, a little to one side", "**close**"],
+               ["2", "end of the row, looking along it", "**too few**"],
+               ["3", "far away", "**too few**"],
+               ["4", "high above, looking down", "**too few**"],
+               ["5", "at night, or against the light", "**too few**"]])
+      + '<p>Tell the operator: where should the station camera be?</p></div></div>')
+
 code_slide("Step 3", "Step 3: Which Fruit Is Running Out? (1/2) Count Each Kind", "YourName_S52_fruit.py (first half)", step3[0],
            ["Count three kinds: `classes=[46, 47, 49]`",
             "`result.boxes.cls`: the class number of each box",

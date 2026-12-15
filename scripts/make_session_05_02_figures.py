@@ -66,7 +66,9 @@ def step_1():
     people = len(result.boxes)
     wait = people * 0.5
     assert people == 13, people
-    return write(result.plot(), f"Wait: about {wait} min")
+    picture = write(result.plot(), f"Wait: about {wait} min")
+    cv2.putText(picture, "YourName", (20, 120), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 4)
+    return picture
 
 
 def step_2():
