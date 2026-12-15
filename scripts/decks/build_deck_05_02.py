@@ -172,8 +172,8 @@ code_slide("Step 3", "Step 3: Which Fruit Is Running Out? (1/2) Count Each Kind"
            ["Count three kinds: `classes=[46, 47, 49]`",
             "`result.boxes.cls`: the class number of each box",
             "`model.names[int(c)]`: number to name; then `names.count(\"apple\")`"],
-           "names = ['banana', 'banana', 'orange', ...]\napples = 6, oranges = 5, bananas = 2",
-           "with one kind, `len(result.boxes)` was enough; why not here?", width="w62")
+           "Nothing is printed yet. The variables now hold:\nnames = ['banana', 'banana', 'orange', ...]\napples = 6, oranges = 5, bananas = 2",
+           "add `print(names)` at the end: the list has 13 names, starting `['banana', 'banana', 'orange', ...]`", width="w62")
 
 code_slide("Step 3", "Step 3: Which Fruit Is Running Out? (2/2) The Rule", "YourName_S52_fruit.py (second half)", "restock = []\n" + step3[1],
            ["Rule: three `if` lines; each fruit below `LIMIT` joins `restock`",

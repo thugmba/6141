@@ -478,8 +478,9 @@ for c in result.boxes.cls:
     names.append(model.names[int(c)])  # the name of each box
 apples = names.count(&quot;apple&quot;)
 oranges = names.count(&quot;orange&quot;)
-bananas = names.count(&quot;banana&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Count three kinds: <code>classes=[46, 47, 49]</code></li><li><code>result.boxes.cls</code>: the class number of each box</li><li><code>model.names[int(c)]</code>: number to name; then <code>names.count(&quot;apple&quot;)</code></li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">names = [&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]
-apples = 6, oranges = 5, bananas = 2</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> with one kind, <code>len(result.boxes)</code> was enough; why not here?</p></div></div></div>
+bananas = names.count(&quot;banana&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Count three kinds: <code>classes=[46, 47, 49]</code></li><li><code>result.boxes.cls</code>: the class number of each box</li><li><code>model.names[int(c)]</code>: number to name; then <code>names.count(&quot;apple&quot;)</code></li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Nothing is printed yet. The variables now hold:
+names = [&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]
+apples = 6, oranges = 5, bananas = 2</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> add <code>print(names)</code> at the end: the list has 13 names, starting <code>[&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]</code></p></div></div></div>
   <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 18</span></div>
 </section>
 
