@@ -344,63 +344,83 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
 .card p { margin: .04in 0; }
 .mdtable.files code { white-space: nowrap; }
 .big .mdtable th, .big .mdtable td { font-size: 20pt !important; padding: .08in .12in; }
+.slide.cover .cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: .3in 0 .35in; }
+.cover .sans { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
+.cover .course { color: #64748B; font-size: 14pt; letter-spacing: .14em; text-transform: uppercase; }
+.cover .accent { width: 1.1in; height: 5px; background: #2251FF; margin-bottom: .32in; }
+.cover .session-title { font-family: Georgia, "Times New Roman", serif; color: #051C2C; font-size: 60pt; line-height: 1.05; font-weight: normal; margin: 0 0 .26in; max-width: 12in; }
+.cover .subtitle { color: #334155; font-size: 24pt; line-height: 1.3; max-width: 11in; }
+.cover .meta { display: flex; gap: .5in; color: #051C2C; font-size: 15pt; border-top: 1px solid #CBD5E1; padding-top: .16in; }
+.cover .meta b { color: #2251FF; font-weight: bold; margin-right: .08in; }
 </style>
 </head>
 <body>
+<section class="slide cover">
+  <div class="cover-body"><div class="course sans">Business Analytics and AI Application&nbsp;&nbsp;|&nbsp;&nbsp;Course 6141</div><div><div class="accent"></div><div class="session-title">Examples of AI Business Applications</div><div class="subtitle sans">Counting people, scooters, and fruit to make decisions</div></div><div class="meta sans"><span><b>Module 5</b>Computer Vision: AI That Sees</span><span><b>Session 5.2</b>3 periods: lecture and lab</span></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 22</span></div>
+</section>
+
+<section class="slide">
+  <div><span class="eyebrow">MODULE 5</span><span class="kicker">Framework</span></div>
+  <div class="title">Applying AI in a Business: Deming&#x27;s PDCA Cycle</div><div class="rule"></div>
+  <div class="body"><div class="stack"><div class="figbox"><svg viewBox="0 0 1460 600" role="img" aria-labelledby="pdca52-title pdca52-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><title id="pdca52-title">Deming's PDCA cycle for applying AI</title><desc id="pdca52-desc">Plan, Do, Check, and Act, with what to consider at each step when a business applies AI: the problem, model, and success level; the data and decision rule; comparing with a person, error types, and error cost; then use the AI or change it.</desc><defs><marker id="pdca-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon points="0,1 8,5 0,9" fill="#475569"/></marker></defs><path d="M 652 125.0 L 806 125.0" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pdca-arrow)"/><path d="M 1140.0 262 L 1140.0 336" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pdca-arrow)"/><path d="M 808 475.0 L 654 475.0" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pdca-arrow)"/><path d="M 320.0 338 L 320.0 264" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pdca-arrow)"/><circle cx="730.0" cy="300.0" r="62" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/><text x="730.0" y="302.0" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="26" fill="#18181B">PDCA</text><text x="730.0" y="328.0" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="19" fill="#475569">Deming</text><rect x="1" y="1" width="638" height="248" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/><rect x="22" y="20" width="44" height="44" rx="3" fill="#18181B"/><text x="44" y="52" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">P</text><text x="82" y="52" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="30" fill="#18181B">Plan<tspan font-weight="400" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#475569" dx="16">What will we decide with AI?</tspan></text><circle cx="32" cy="104" r="4" fill="#18181B"/><text x="48" y="112" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Problem:</tspan> who decides what?</text><circle cx="32" cy="150" r="4" fill="#18181B"/><text x="48" y="158" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Model:</tspan> knows our objects? speed, accuracy, cost</text><circle cx="32" cy="196" r="4" fill="#18181B"/><text x="48" y="204" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Success level:</tspan> set it before testing</text><rect x="821" y="1" width="638" height="248" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/><rect x="842" y="20" width="44" height="44" rx="3" fill="#18181B"/><text x="864" y="52" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">D</text><text x="902" y="52" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="30" fill="#18181B">Do<tspan font-weight="400" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#475569" dx="16">Try it on a small scale</tspan></text><circle cx="852" cy="104" r="4" fill="#18181B"/><text x="868" y="112" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Data:</tspan> the same as the real situation?</text><circle cx="852" cy="150" r="4" fill="#18181B"/><text x="868" y="158" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Decision rule:</tspan> turn the AI&#x27;s output into an action</text><rect x="821" y="351" width="638" height="248" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.6"/><rect x="842" y="370" width="44" height="44" rx="3" fill="#991B1B"/><text x="864" y="402" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">C</text><text x="902" y="402" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="30" fill="#991B1B">Check<tspan font-weight="400" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#475569" dx="16">Is it good enough to decide?</tspan></text><circle cx="852" cy="454" r="4" fill="#991B1B"/><text x="868" y="462" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Compare:</tspan> the AI&#x27;s answer with a person&#x27;s</text><circle cx="852" cy="500" r="4" fill="#991B1B"/><text x="868" y="508" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Error types:</tspan> missed, or wrongly found</text><circle cx="852" cy="546" r="4" fill="#991B1B"/><text x="868" y="554" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Error cost:</tspan> which mistake costs more?</text><rect x="1" y="351" width="638" height="248" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/><rect x="22" y="370" width="44" height="44" rx="3" fill="#18181B"/><text x="44" y="402" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">A</text><text x="82" y="402" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="30" fill="#18181B">Act<tspan font-weight="400" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#475569" dx="16">Use it, or fix it?</tspan></text><circle cx="32" cy="454" r="4" fill="#18181B"/><text x="48" y="462" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Good enough:</tspan> use it, and keep watching</text><circle cx="32" cy="500" r="4" fill="#18181B"/><text x="48" y="508" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#18181B"><tspan font-weight="700">Not yet:</tspan> change the data, settings, or model</text></svg></div><div class="check"><b>PDCA</b> (Plan, Do, Check, Act) is W. Edwards Deming's cycle for improving quality, step by step. Today we run it for three businesses.</div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 22</span></div>
+</section>
+
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Problem</span></div>
   <div class="title">Last Week&#x27;s Car Counter, Three New Businesses</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_02_fig_problem.png" alt="A restaurant line, a scooter parking area, and a fruit shelf"></div><div class="check">Each owner decides by <b>looking and counting</b>, but nobody can count all day. <b>Can last week's car counter answer their questions too?</b></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 1 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">The Result</span></div>
   <div class="title">The Result: One Program, Three Answers</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_02_fig_results.png" alt="Wait: about 6.5 min, Free spaces: 8, Restock: bananas"></div><div class="check"><b>Yes.</b> The code is Session 5.1's Exercise 1 program. The new part is the <b>business thinking</b>: what to count, which rule, and can we trust the count?</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 2 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Idea</span></div>
   <div class="title">One Program, Three Changes</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_02_fig_three_changes.png" alt="The same program with three red slots"></div><div class="check">Programmers rarely start from an empty file: they take code that works and <b>change as little as possible</b>.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 3 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Idea</span></div>
   <div class="title">The Three Changes, Business by Business</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card big"><table class="mdtable"><thead><tr><th>Change</th><th>Traffic (5.1)</th><th>Restaurant</th><th>Scooter parking</th><th>Fruit shop</th></tr></thead><tbody><tr><td><b>1. Photo</b></td><td>traffic camera</td><td><code>queue.jpg</code></td><td><code>scooters.jpg</code></td><td><code>fruit.jpg</code></td></tr><tr><td><b>2. Count</b></td><td><code>[2]</code> cars</td><td><code>[0]</code> people</td><td><code>[3]</code> scooters</td><td><code>[46, 47, 49]</code> fruit</td></tr><tr><td><b>3. Rule</b></td><td>8 or more: BUSY</td><td>0.5 min per person</td><td>20 spaces - scooters</td><td>fewer than 3: restock</td></tr></tbody></table></div><div class="check">Everything else stays: <code>imread</code>, <code>YOLO(...)</code>, <code>model(...)[0]</code>, <code>len(result.boxes)</code>, <code>putText</code>, <code>imwrite</code>.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 4 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Change 2</span></div>
   <div class="title">What to Count Is a Class Number</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card big"><table class="mdtable"><thead><tr><th>Number</th><th>Class</th><th>Who might count it</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>person</code></td><td>restaurant lines, shops, bus stops</td></tr><tr><td><code>1</code></td><td><code>bicycle</code></td><td>YouBike stations</td></tr><tr><td><code>2</code></td><td><code>car</code></td><td>parking lots, drive-throughs</td></tr><tr><td><code>3</code></td><td><code>motorcycle</code></td><td>scooter parking (scooters are &quot;motorcycle&quot;)</td></tr><tr><td><code>39</code> / <code>41</code></td><td><code>bottle</code> / <code>cup</code></td><td>drink fridges, drink shops</td></tr><tr><td><code>46</code>, <code>47</code>, <code>49</code></td><td><code>banana</code>, <code>apple</code>, <code>orange</code></td><td>fruit shops, cafeterias</td></tr><tr><td><code>56</code></td><td><code>chair</code></td><td>free seats in a library or cafe</td></tr></tbody></table></div><div class="check"><code>yolo11n.pt</code> knows the <b>80 COCO classes</b> (<code>print(model.names)</code>): no bubble tea, no mango; a drink is a <code>cup</code>. Other models know other lists: <code>yolov8n-oiv7.pt</code> knows 601.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 5 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Change 3</span></div>
   <div class="title">A Rule Turns a Number into a Decision</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card big"><table class="mdtable"><thead><tr><th>Count</th><th>Rule</th><th>Decision</th></tr></thead><tbody><tr><td>13 people in line</td><td>13 x 0.5 minutes</td><td>&quot;Wait: about 6.5 min&quot; at the door</td></tr><tr><td>12 scooters</td><td>20 spaces - 12</td><td>&quot;Free spaces: 8&quot; at the entrance</td></tr><tr><td>2 bananas</td><td>fewer than 3?</td><td>&quot;Restock: bananas&quot; to the manager</td></tr></tbody></table></div><div class="check">0.5 minutes, 20 spaces, 3 fruits are <b>business choices</b>: keep each in one named line, such as <code>SPACES = 20</code>, so the owner can change it.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 6 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Key Idea</span></div>
   <div class="title">Can We Trust the AI&#x27;s Count?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="figbox"><img src="../assets/session_05_02_fig_trust.png" alt="Crowded scooters: AI 9, real more than 100. Apples: AI 6, real 5"></div><div class="check">Counts well: <b>separate, large, fully visible</b>. Counts badly: <b>packed, small, far, hidden</b>. <b>Look at the picture before you trust the number.</b></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 7 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Setup</span></div>
   <div class="title">Nothing New to Install; Four Photos</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1.3fr;"><div class="card fitbox" data-start="22"><div class="tag">READY FROM SESSION 5.1</div><ul class="tight"><li>Same packages (<code>ultralytics</code>), same <code>yolo11n.pt</code></li><li><b>No live camera:</b> saved photos, so everyone gets the same numbers</li><li><b>One new file per task:</b> copy, rename, change only the copy</li><li>Photos of people are personal data: keep the numbers, not the photos</li></ul></div><div class="card fitbox" data-start="22"><div class="tag">THE PHOTOS (data folder)</div><ul class="tight"><li><code>queue.jpg</code>: Step 1 (CC0)</li><li><code>scooters.jpg</code>: Step 2 (CC0)</li><li><code>fruit.jpg</code>: Step 3 (AI-generated for the course)</li><li><code>scooter_sea.jpg</code>: Exercise 2 (CC BY-SA 2.0, Joe Lewis)</li></ul><p>All names start with <code>session_05_02_</code>.</p><p>Credits: <code>session_05_02_photo_credits.csv</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 8 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 22</span></div>
 </section>
 
 <section class="slide">
@@ -428,21 +448,21 @@ cv2.putText(picture, NAME, (20, 120),
 cv2.imwrite(&quot;queue_wait.jpg&quot;, picture)
 print(&quot;Saved: queue_wait.jpg&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Photo: <code>session_05_02_queue.jpg</code></li><li>Count: <code>classes=[0]</code>: people</li><li>Rule: <code>wait = people * 0.5</code> (30 s per person)</li><li>Name: <code>NAME = &quot;YourName&quot;</code>: your own name on the picture</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">People: 13 | Wait: 6.5 minutes
 Saved: queue_wait.jpg</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> change <code>0.5</code> to <code>1</code>: <code>Wait: 13 minutes</code>; the count stays 13</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 9 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1</span></div>
   <div class="title">Step 1: Look at the Picture</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_02_fig_queue.png" alt="The line with a box around each person and Wait: about 6.5 min"></div><div class="card fitbox" data-start="22"><div class="tag">CHECK THE COUNT</div><ul class="tight"><li>AI: <b>13</b> people; counting yourself: <b>13 or 14</b></li><li>Close enough for a waiting time: here the AI can be trusted</li><li>Keep business numbers in one place, with a comment</li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 10 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 1: Extra</span></div>
   <div class="title">Extra Practice: Other Lines from the Internet</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1.15fr;"><div class="card fitbox" data-start="22"><div class="tag">TRY IT</div><p><b>Script:</b> copy Step 1 as <code>YourName_S52_other_lines.py</code></p><ol class="tight"><li>Search: <i>people waiting in line</i>, <i>restaurant queue</i>, <i>bubble tea queue</i>, ...</li><li>Pick <b>five photos</b>, one of each kind on the right</li><li><b>Save image as</b> into <code>data</code>: <code>line_1.jpg</code> to <code>line_5.jpg</code></li><li>Change the names: <code>imread("data/line_1.jpg")</code>, <code>imwrite("line_1_wait.jpg", ...)</code>; run</li><li>AI count vs. your count: what <b>rule</b> do you find?</li></ol></div><div class="card fitbox" data-start="22"><div class="tag">FIVE PHOTOS: WHEN IS THE COUNT WRONG?</div><table class="mdtable"><thead><tr><th>Photo</th><th>What it shows</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td>one line, seen from the side</td><td><b>close</b></td></tr><tr><td>2</td><td>packed: people behind others</td><td><b>too few</b></td></tr><tr><td>3</td><td>far away, or seen from above</td><td><b>too few</b></td></tr><tr><td>4</td><td>staff or people walking past</td><td><b>too many</b></td></tr><tr><td>5</td><td>posters, mannequins, reflections</td><td><b>too many</b></td></tr></tbody></table><p>Use the photos for practice only: do not share them again.</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 11 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 22</span></div>
 </section>
 
 <section class="slide">
@@ -468,14 +488,14 @@ cv2.putText(picture, f&quot;Free spaces: {free}&quot;, (20, 60),
 cv2.imwrite(&quot;scooters_free.jpg&quot;, picture)
 print(&quot;Saved: scooters_free.jpg&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Photo: <code>session_05_02_scooters.jpg</code></li><li>Count: <code>classes=[3]</code>: scooters are <code>motorcycle</code></li><li>Rule: <code>free = SPACES - scooters</code>, with <code>SPACES = 20</code> at the top</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Scooters: 12 | Free spaces: 8
 Saved: scooters_free.jpg</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>SPACES = 15</code>: <code>Free spaces: 3</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 12 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 2: Extra</span></div>
   <div class="title">Extra Practice: YouBike, Which Angle Counts Best?</div><div class="rule"></div>
   <div class="body"><div class="grid2" style="grid-template-columns: 1fr 1.15fr;"><div class="card fitbox" data-start="22"><div class="tag">TRY IT</div><p><b>Script:</b> copy Step 2 as <code>YourName_S52_youbike.py</code></p><ol class="tight"><li>Find <b>five YouBike station photos</b>, one for each angle on the right</li><li><b>Save image as</b> into <code>data</code>: <code>bike_1.jpg</code> to <code>bike_5.jpg</code></li><li>Change: <code>imread("data/bike_1.jpg")</code>, <code>imwrite("bike_1_free.jpg", ...)</code></li><li>Count bikes: <code>classes=[1]</code>; <code>SPACES</code> = docks in the photo</li><li>AI count vs. your count: what <b>rule</b> do you find?</li></ol></div><div class="card fitbox" data-start="22"><div class="tag">FIVE PHOTOS: WHICH ANGLE?</div><table class="mdtable"><thead><tr><th>Photo</th><th>Camera angle</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td>front of the row, a little to one side</td><td><b>close</b></td></tr><tr><td>2</td><td>end of the row, looking along it</td><td><b>too few</b></td></tr><tr><td>3</td><td>far away</td><td><b>too few</b></td></tr><tr><td>4</td><td>high above, looking down</td><td><b>too few</b></td></tr><tr><td>5</td><td>at night, or against the light</td><td><b>too few</b></td></tr></tbody></table><p>Tell the operator: where should the station camera be?</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 13 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 22</span></div>
 </section>
 
 <section class="slide">
@@ -495,10 +515,11 @@ for c in result.boxes.cls:
     names.append(model.names[int(c)])  # the name of each box
 apples = names.count(&quot;apple&quot;)
 oranges = names.count(&quot;orange&quot;)
-bananas = names.count(&quot;banana&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Count three kinds: <code>classes=[46, 47, 49]</code></li><li><code>result.boxes.cls</code>: the class number of each box</li><li><code>model.names[int(c)]</code>: number to name; then <code>names.count(&quot;apple&quot;)</code></li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Nothing is printed yet. The variables now hold:
-names = [&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]
-apples = 6, oranges = 5, bananas = 2</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> add <code>print(names)</code> at the end: the list has 13 names, starting <code>[&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]</code></p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 14 / 20</span></div>
+bananas = names.count(&quot;banana&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Count three kinds: <code>classes=[46, 47, 49]</code></li><li><code>result.boxes.cls</code>: class number per box</li><li><code>model.names[int(c)]</code>: number to name; <code>.count()</code> counts one kind</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Not printed yet. The variables:
+names = [&#x27;banana&#x27;, &#x27;banana&#x27;, ...]
+apples = 6, oranges = 5
+bananas = 2</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> add <code>print(names)</code> at the end: the list has 13 names, starting <code>[&#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;orange&#x27;, ...]</code></p></div></div></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 22</span></div>
 </section>
 
 <section class="slide">
@@ -522,42 +543,42 @@ cv2.imwrite(&quot;fruit_restock.jpg&quot;, picture)
 print(&quot;Saved: fruit_restock.jpg&quot;)</pre></div><div class="notes"><div class="card fitbox how" data-start="21"><div class="tag">WHAT CHANGED</div><ul class="tight"><li>Rule: three <code>if</code> lines; each fruit below <code>LIMIT</code> joins <code>restock</code></li><li><code>&quot;, &quot;.join(restock)</code> makes one text: <code>bananas</code></li><li><code>LIMIT = 3</code> sits at the top with the photo and the model</li></ul></div><div class="card fitbox out" data-start="21"><div class="tag">OUTPUT</div><div class="outbox wrap">Apples: 6 | Oranges: 5 | Bananas: 2
 Restock: [&#x27;bananas&#x27;]
 Saved: fruit_restock.jpg</div></div><div class="check fitbox" data-start="20"><p><b>Quick Check:</b> <code>LIMIT = 6</code>: <code>Restock: [&#x27;oranges&#x27;, &#x27;bananas&#x27;]</code>; apples are missing. Why?</p></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 15 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Step 3</span></div>
   <div class="title">Step 3: Five Apples, but the AI Says 6</div><div class="rule"></div>
   <div class="body"><div class="figrow" style="grid-template-columns: 1.45fr 1fr;"><div class="figbox"><img src="../assets/session_05_02_fig_fruit.png" alt="The fruit shelf with one extra box around the row of apples"></div><div class="card fitbox" data-start="22"><div class="tag">LOOK AT THE PICTURE</div><ul class="tight"><li>One large box around the <b>whole row</b> of apples</li><li>Limit 3: no harm (6 and 5 are both above 3)</li><li>Limit 6: the extra box <b>changes the decision</b>: no apples ordered</li><li>Always open the saved picture, not only the Terminal</li></ul></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 16 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 18 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Summary</span></div>
-  <div class="title">Same Code, New Business</div><div class="rule"></div>
+  <div class="title">One Program, Many Businesses</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card big"><table class="mdtable"><thead><tr><th>Business</th><th>Count</th><th>Rule</th><th>Answer</th></tr></thead><tbody><tr><td>Traffic office (5.1)</td><td>cars <code>[2]</code></td><td>8 or more: BUSY</td><td><code>BUSY: 11 cars</code></td></tr><tr><td>Restaurant</td><td>people <code>[0]</code></td><td>0.5 min per person</td><td><code>Wait: about 6.5 min</code></td></tr><tr><td>Scooter parking</td><td>scooters <code>[3]</code></td><td>20 spaces - scooters</td><td><code>Free spaces: 8</code></td></tr><tr><td>Fruit shop</td><td>fruit <code>[46, 47, 49]</code></td><td>fewer than 3: restock</td><td><code>Restock: bananas</code></td></tr></tbody></table></div><div class="check"><b>Remember:</b> photo, class numbers, rule: three changes make a new business tool. Then look at the picture before you trust the number.</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 17 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 19 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 1: Guided</span></div>
   <div class="title">Exercise 1: Change the Rules</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> change only the business numbers; the counts stay the same</p><p><b>Files:</b> four new files: <code>YourName_S52_ex1_queue.py</code>, <code>..._ex1_scooters.py</code>, <code>..._ex1_fruit.py</code>, <code>..._ex1_full.py</code></p><ul class="tight"><li>Lunch rush: <code>wait = people * 0.75</code> (45 s per person)</li><li>Repairs: <code>SPACES = 15</code>; restock earlier: <code>LIMIT = 6</code></li><li><code>SPACES = 10</code>: add an <code>if</code> so the picture says <code>FULL</code></li></ul></div><div class="check"><b>Check:</b> <code>Wait: 9.75 minutes</code>, <code>Free spaces: 3</code>, <code>[&#x27;oranges&#x27;, &#x27;bananas&#x27;]</code>, and <code>FULL</code></div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 18 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 20 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 2: Applied</span></div>
   <div class="title">Exercise 2: Can We Trust the Number?</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> check the scooter counter on a crowded parking area before anyone builds a sign</p><p><b>Files:</b> <code>YourName_S52_trust.py</code>, <code>YourName_S52_trust.docx</code> (Word)</p><ul class="tight"><li>Run it on <code>session_05_02_scooter_sea.jpg</code>; then estimate the real number yourself</li><li>Compare with the Step 2 and Step 3 pictures: where is the AI right, and where not?</li><li>Three-line memo to the manager: result, reason, advice</li></ul></div><div class="check"><b>Check:</b> AI <code>Scooters: 9</code>, your estimate 100 to 200: do <b>not</b> use this count for an exact sign</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 19 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 21 / 22</span></div>
 </section>
 
 <section class="slide">
   <div><span class="eyebrow">MODULE 5</span><span class="kicker">Exercise 3: Advanced</span></div>
   <div class="title">Exercise 3: Your Own Business</div><div class="rule"></div>
   <div class="body"><div class="stack"><div class="card fitbox" data-start="24"><p><b>Goal:</b> choose a business, a photo, what to count, and a rule; then check the AI</p><p><b>Files:</b> <code>YourName_S52_my_business.py</code>, <code>YourName_S52_my_business.docx</code> (Word)</p><ul class="tight"><li>Your own photo: drink fridge, YouBike station, free chairs, ... (objects, not faces)</li><li>Copy the closest Step script as <code>YourName_S52_my_business.py</code>; make the three changes; save <code>my_business.jpg</code></li><li>Memo: problem, AI result, check (your own count), decision</li></ul></div><div class="check"><b>Check:</b> a box around each object, the decision on the picture, one named business setting</div></div></div>
-  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 20 / 20</span></div>
+  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide 22 / 22</span></div>
 </section>
 
 <script>

@@ -1,4 +1,7 @@
 """Hand-built story-order deck for Session 5.2: three businesses, one program, three changes, then: can we trust the count?"""
+import sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
+from cycle_05_02 import svg as cycle_svg
 import html
 import re
 from pathlib import Path
@@ -29,6 +32,14 @@ pre.cmd { font: 0.85em "DejaVu Sans Mono", monospace; background: #F1F5F9; borde
 .card p { margin: .04in 0; }
 .mdtable.files code { white-space: nowrap; }
 .big .mdtable th, .big .mdtable td { font-size: 20pt !important; padding: .08in .12in; }
+.slide.cover .cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: .3in 0 .35in; }
+.cover .sans { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
+.cover .course { color: #64748B; font-size: 14pt; letter-spacing: .14em; text-transform: uppercase; }
+.cover .accent { width: 1.1in; height: 5px; background: #2251FF; margin-bottom: .32in; }
+.cover .session-title { font-family: Georgia, "Times New Roman", serif; color: #051C2C; font-size: 60pt; line-height: 1.05; font-weight: normal; margin: 0 0 .26in; max-width: 12in; }
+.cover .subtitle { color: #334155; font-size: 24pt; line-height: 1.3; max-width: 11in; }
+.cover .meta { display: flex; gap: .5in; color: #051C2C; font-size: 15pt; border-top: 1px solid #CBD5E1; padding-top: .16in; }
+.cover .meta b { color: #2251FF; font-weight: bold; margin-right: .08in; }
 """
 md = (ROOT / "6141.md").read_text()
 sec = md[md.index('<a id="session-05-02"></a>'):]
@@ -88,6 +99,13 @@ def fig_slide(kicker, title, name, alt, card_tag, items, cols="1.45fr 1fr"):
           f'<div class="figrow" style="grid-template-columns: {cols};">' + fig(name, alt)
           + f'<div class="card fitbox" data-start="22"><div class="tag">{card_tag}</div>' + ul(items) + "</div></div>")
 
+
+slide("", "", "", "cover")  # title slide
+
+slide("Framework", "Applying AI in a Business: Deming's PDCA Cycle",
+      '<div class="stack"><div class="figbox">' + cycle_svg() + '</div>'
+      '<div class="check"><b>PDCA</b> (Plan, Do, Check, Act) is W. Edwards Deming\'s cycle for improving quality, step by step. '
+      'Today we run it for three businesses.</div></div>')
 
 slide("The Problem", "Last Week's Car Counter, Three New Businesses",
       '<div class="stack">' + fig("problem", "A restaurant line, a scooter parking area, and a fruit shelf")
@@ -206,9 +224,9 @@ slide("Step 2: Extra", "Extra Practice: YouBike, Which Angle Counts Best?",
 
 code_slide("Step 3", "Step 3: Which Fruit Is Running Out? (1/2) Count Each Kind", "YourName_S52_fruit.py (first half)", step3[0],
            ["Count three kinds: `classes=[46, 47, 49]`",
-            "`result.boxes.cls`: the class number of each box",
-            "`model.names[int(c)]`: number to name; then `names.count(\"apple\")`"],
-           "Nothing is printed yet. The variables now hold:\nnames = ['banana', 'banana', 'orange', ...]\napples = 6, oranges = 5, bananas = 2",
+            "`result.boxes.cls`: class number per box",
+            "`model.names[int(c)]`: number to name; `.count()` counts one kind"],
+           "Not printed yet. The variables:\nnames = ['banana', 'banana', ...]\napples = 6, oranges = 5\nbananas = 2",
            "add `print(names)` at the end: the list has 13 names, starting `['banana', 'banana', 'orange', ...]`", width="w62")
 
 code_slide("Step 3", "Step 3: Which Fruit Is Running Out? (2/2) The Rule", "YourName_S52_fruit.py (second half)", "restock = []\n" + step3[1],
@@ -223,7 +241,7 @@ fig_slide("Step 3", "Step 3: Five Apples, but the AI Says 6", "fruit", "The frui
                                   "Limit 6: the extra box **changes the decision**: no apples ordered",
                                   "Always open the saved picture, not only the Terminal"])
 
-slide("Summary", "Same Code, New Business",
+slide("Summary", "One Program, Many Businesses",
       '<div class="stack"><div class="card big">'
       + table([["Business", "Count", "Rule", "Answer"],
                ["Traffic office (5.1)", "cars `[2]`", "8 or more: BUSY", "`BUSY: 11 cars`"],
@@ -266,6 +284,15 @@ ex_slide(3, "Advanced", "Your Own Business",
 N = len(slides)
 parts = []
 for i, (kicker, title, body, cls) in enumerate(slides, 1):
+    if cls == "cover":
+        parts.append('<section class="slide cover">\n  <div class="cover-body">'
+                     '<div class="course sans">Business Analytics and AI Application&nbsp;&nbsp;|&nbsp;&nbsp;Course 6141</div>'
+                     '<div><div class="accent"></div>'
+                     '<div class="session-title">Examples of AI Business Applications</div>'
+                     '<div class="subtitle sans">Counting people, scooters, and fruit to make decisions</div></div>'
+                     '<div class="meta sans"><span><b>Module 5</b>Computer Vision: AI That Sees</span><span><b>Session 5.2</b>3 periods: lecture and lab</span></div></div>\n'
+                     f'  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide {i} / {N}</span></div>\n</section>\n')
+        continue
     parts.append(f'<section class="slide">\n  <div><span class="eyebrow">MODULE 5</span><span class="kicker">{e(kicker)}</span></div>\n'
                  f'  <div class="title">{e(title)}</div><div class="rule"></div>\n  <div class="{cls}">{body}</div>\n'
                  f'  <div class="footer"><span>Business Analytics &amp; AI Application | Course 6141</span><span>Slide {i} / {N}</span></div>\n</section>\n')

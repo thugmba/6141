@@ -16,7 +16,7 @@ if (files.length !== sessionCount) throw new Error(`Expected ${sessionCount} lec
 for (const file of files) {
   const pdf = path.join(directory, file);
   const source = path.join(root, 'slides_src', file.replace('_lecture.pdf', '.html'));
-  const expected = (fs.readFileSync(source, 'utf8').match(/<section class="slide"/g) || []).length;
+  const expected = (fs.readFileSync(source, 'utf8').match(/<section class="slide[" ]/g) || []).length;
   const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
   const images = execFileSync('pdfimages', ['-list', pdf], { encoding: 'utf8' });
   if (!new RegExp(`Pages:\\s+${expected}\\b`).test(info)) throw new Error(`${file}: expected ${expected} pages to match its HTML source.`);
